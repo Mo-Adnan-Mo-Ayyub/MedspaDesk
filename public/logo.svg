@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0f9f6e"/>
+      <stop offset="1" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#g)"/>
+  <path d="M20 22.5C20 19.4624 22.4624 17 25.5 17H38.5C41.5376 17 44 19.4624 44 22.5V34.5C44 37.5376 41.5376 40 38.5 40H31L24.8 45.2C24.1467 45.7467 23.16 45.282 23.16 44.43V40H25.5H25.5C22.4624 40 20 37.5376 20 34.5V22.5Z" fill="white" fill-opacity="0.22"/>
+  <path d="M21 23.5C21 20.4624 23.4624 18 26.5 18H37.5C40.5376 18 43 20.4624 43 23.5V33.5C43 36.5376 40.5376 39 37.5 39H31.2L26.2 43.2C25.86 43.485 25.33 43.243 25.33 42.8V39H26.5C23.4624 39 21 36.5376 21 33.5V23.5Z" stroke="white" stroke-width="1.6"/>
+  <path d="M28 26.5H36" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M28 31H33.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="39.5" cy="39.5" r="7.5" fill="#ECFDF5"/>
+  <path d="M36.5 39.5L38.7 41.7L42.8 37.5" stroke="#047857" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
