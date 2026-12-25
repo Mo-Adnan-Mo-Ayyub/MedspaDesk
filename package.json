@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:unit": "tsc -p tsconfig.test.json && node .test-build/scripts/chat-tests.js",
+    "test:smoke": "node scripts/smoke.mjs",
+    "test": "npm run test:unit && npm run build && npm run test:smoke"
   },
   "dependencies": {
     "next": "16.5.3",

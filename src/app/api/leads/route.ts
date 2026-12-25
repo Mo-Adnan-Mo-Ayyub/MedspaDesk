@@ -1,48 +1,29 @@
 import { NextRequest, NextResponse } from "next/server";
-import { addLead, readLeads, updateLead } from "@/lib/leads-store";
+import { addLead, readLeads, updateLead, LeadPatch } from "@/lib/leads-store";
 import { sendNewLeadNotification } from "@/lib/notify";
-import { getServiceValue } from "@/lib/demo-business";
+import { sendClinicSmsAlert } from "@/lib/sms";
+import { createCalendarEvent, deleteCalendarEvent } from "@/lib/calendar";
+import { getBusinessHoursStatus, getServiceValue } from "@/lib/demo-business";
+import { getClinicBySlug, DEMO_SLUG } from "@/lib/clinic-config";
+import { nextStageForLead } from "@/lib/followups";
+import { allowRequest, clientKey } from "@/lib/rate-limit";
+import { getSession, isAuthConfigured } from "@/lib/auth";
 import { LeadInput, LeadStatus } from "@/lib/types";
-
-function isValidPhone(phone: string) {
-  const trimmed = phone.trim();
-  if (/[a-zA-Z]/.test(trimmed)) return false;
-  if (!/^[\d\s+\-().]+$/.test(trimmed)) return false;
-  const digits = trimmed.replace(/\D/g, "");
-  let d = digits;
-  if (digits.length === 11 && digits.startsWith("1")) d = digits.slice(1);
-  if (d.length !== 10) return false;
-  if (d[0] === "0" || d[0] === "1") return false;
-  if (d[3] === "0" || d[3] === "1") return false;
-  if (/^(\d)\1{9}$/.test(d)) return false;
-  if (d === "1234567890" || d === "0123456789" || d === "9876543210") return false;
-  return true;
-}
-
-function isValidEmail(email: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
-}
-
-function isValidName(name: string) {
-  const t = name.trim().replace(/\s+/g, " ");
-  if (t.length < 2 || t.length > 60) return false;
-  if (!/^[a-zA-Z\s'.-]+$/.test(t)) return false;
-  const letters = t.match(/[a-zA-Z]/g) || [];
-  if (letters.length < 2) return false;
-  if (/\d/.test(t)) return false;
-  const parts = t.split(" ").filter(Boolean);
-  if (parts.length < 2) return false;
-  if (parts.some((p) => p.replace(/[^a-zA-Z]/g, "").length < 2)) return false;
-  return true;
-}
-
-function clean(value: unknown, max = 200) {
-  return typeof value === "string" ? value.trim().slice(0, max) : "";
-}
+import { cleanText, isValidEmail, isValidName, isValidPhone, isValidTime } from "@/lib/validation";
 
 const ALLOWED_STATUSES: LeadStatus[] = ["new", "contacted", "booked", "completed", "cancelled", "no_show"];
+const clean = cleanText;
+
+function validIso(value: string): boolean {
+  if (!value) return true;
+  const d = new Date(value);
+  return !isNaN(d.getTime());
+}
 
 export async function POST(req: NextRequest) {
+  if (!allowRequest(`leads:${clientKey(req)}`)) {
+    return NextResponse.json({ error: "Too many requests. Please try again shortly." }, { status: 429 });
+  }
   try {
     const body = (await req.json()) as Partial<LeadInput>;
     const name = clean(body.name, 80);
@@ -52,22 +33,23 @@ export async function POST(req: NextRequest) {
     const preferredTime = clean(body.preferredTime, 120);
     const notes = clean(body.notes, 500);
     const source = clean(body.source, 40) || "website-chat";
+    const clinicSlug = clean(body.clinicSlug, 60) || DEMO_SLUG;
+    const smsConsent = body.smsConsent === true;
 
-    if (!isValidName(name)) {
-      return NextResponse.json({ error: "Please provide a valid full name" }, { status: 400 });
-    }
-    if (!isValidPhone(phone)) {
-      return NextResponse.json({ error: "Please provide a valid US phone number" }, { status: 400 });
-    }
-    if (!service) {
-      return NextResponse.json({ error: "Please select a service" }, { status: 400 });
-    }
-    if (!preferredTime) {
-      return NextResponse.json({ error: "Please provide a preferred time" }, { status: 400 });
-    }
-    if (email && !isValidEmail(email)) {
-      return NextResponse.json({ error: "Please provide a valid email address" }, { status: 400 });
-    }
+    if (!isValidName(name)) return NextResponse.json({ error: "Please provide a valid full name" }, { status: 400 });
+    if (!isValidPhone(phone)) return NextResponse.json({ error: "Please provide a valid US phone number" }, { status: 400 });
+    if (!service) return NextResponse.json({ error: "Please select a service" }, { status: 400 });
+    if (!isValidTime(preferredTime)) return NextResponse.json({ error: "Please provide a valid preferred day and time" }, { status: 400 });
+    if (email && !isValidEmail(email)) return NextResponse.json({ error: "Please provide a valid email address" }, { status: 400 });
+
+    const config = await getClinicBySlug(clinicSlug);
+    const hours = getBusinessHoursStatus(new Date(), config);
+    const transcript = Array.isArray(body.transcript)
+      ? body.transcript
+          .filter((m: any) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
+          .slice(-40)
+          .map((m: any) => ({ role: m.role, content: m.content.slice(0, 2000) }))
+      : [];
 
     const lead = await addLead({
       name,
@@ -77,17 +59,20 @@ export async function POST(req: NextRequest) {
       preferredTime,
       notes,
       source,
-      estimatedValue: getServiceValue(service),
-      transcript: Array.isArray(body.transcript) ? body.transcript.slice(-40) : [],
+      clinicSlug: config.slug,
+      afterHours: !hours.open,
+      smsConsent,
+      estimatedValue: getServiceValue(service, config),
+      transcript,
     });
 
-    // Fire-and-wait notification (but don't fail the lead capture if email fails)
-    const notify = await sendNewLeadNotification(lead).catch((e) => {
+    const notify = await sendNewLeadNotification(lead, config).catch((e) => {
       console.error("[leads] notify error", e);
-      return { ok: false, error: "notify_failed" as const };
+      return { ok: false, error: "notify_failed" };
     });
+    const sms = await sendClinicSmsAlert(lead.name, lead.service, config.smsAlertsTo).catch(() => ({ ok: false, error: "sms_failed" }));
 
-    return NextResponse.json({ ok: true, lead, notified: notify.ok });
+    return NextResponse.json({ ok: true, lead, notified: notify.ok, smsAlerted: sms.ok }, { status: 201 });
   } catch (err) {
     console.error("Lead save error", err);
     return NextResponse.json({ error: "Failed to save lead" }, { status: 500 });
@@ -100,30 +85,65 @@ export async function PATCH(req: NextRequest) {
     const id = clean(body.id, 100);
     if (!id) return NextResponse.json({ error: "Missing lead id" }, { status: 400 });
 
-    const patch: Record<string, unknown> = {};
+    const patch: LeadPatch = {};
     if (body.status !== undefined) {
-      if (!ALLOWED_STATUSES.includes(body.status)) {
-        return NextResponse.json({ error: "Invalid status" }, { status: 400 });
-      }
+      if (!ALLOWED_STATUSES.includes(body.status)) return NextResponse.json({ error: "Invalid status" }, { status: 400 });
       patch.status = body.status;
     }
     if (body.internalNotes !== undefined) patch.internalNotes = clean(body.internalNotes, 1000);
     if (body.notes !== undefined) patch.notes = clean(body.notes, 1000);
     if (body.preferredTime !== undefined) patch.preferredTime = clean(body.preferredTime, 120);
     if (body.service !== undefined) patch.service = clean(body.service, 80);
-    if (body.confirmedValue !== undefined) {
-      const n = Number(body.confirmedValue);
-      if (!Number.isFinite(n) || n < 0) return NextResponse.json({ error: "Invalid confirmed value" }, { status: 400 });
-      patch.confirmedValue = Math.round(n);
+    if (body.appointmentAt !== undefined) {
+      const value = clean(body.appointmentAt, 40);
+      if (!validIso(value)) return NextResponse.json({ error: "Invalid appointment time" }, { status: 400 });
+      patch.appointmentAt = value ? new Date(value).toISOString() : "";
     }
-    if (body.estimatedValue !== undefined) {
-      const n = Number(body.estimatedValue);
-      if (!Number.isFinite(n) || n < 0) return NextResponse.json({ error: "Invalid estimated value" }, { status: 400 });
-      patch.estimatedValue = Math.round(n);
+    for (const field of ["confirmedValue", "estimatedValue"] as const) {
+      if (body[field] !== undefined) {
+        const n = Number(body[field]);
+        if (!Number.isFinite(n) || n < 0 || n > 1_000_000) {
+          return NextResponse.json({ error: `Invalid ${field}` }, { status: 400 });
+        }
+        patch[field] = Math.round(n);
+      }
     }
 
-    const updated = await updateLead(id, patch as any);
+    const existing = (await readLeads()).find((l) => l.id === id);
+    if (!existing) return NextResponse.json({ error: "Lead not found" }, { status: 404 });
+    const config = await getClinicBySlug(existing.clinicSlug);
+
+    // Calendar write-back when Google Calendar is configured and a confirmed slot is set.
+    let calendarEventId = existing.calendarEventId;
+    if (patch.status === "cancelled" && calendarEventId) {
+      await deleteCalendarEvent(calendarEventId, config).catch((e) => console.error("[calendar] delete failed", e));
+      calendarEventId = "";
+      patch.calendarEventId = "";
+    } else if ((patch.status === "booked" || patch.appointmentAt) && patch.appointmentAt) {
+      const merged = { ...existing, ...patch, calendarEventId: "" } as typeof existing;
+      if (merged.status !== "cancelled") {
+        const eventId = await createCalendarEvent(merged, config).catch((e) => {
+          console.error("[calendar] create failed", e);
+          return null;
+        });
+        if (eventId) {
+          calendarEventId = eventId;
+          patch.calendarEventId = eventId;
+        }
+      }
+    }
+
+    const updated = await updateLead(id, patch);
     if (!updated) return NextResponse.json({ error: "Lead not found" }, { status: 404 });
+
+    // Recompute follow-up schedule when status or appointment time changes.
+    if (patch.status !== undefined || patch.appointmentAt !== undefined) {
+      const next = nextStageForLead({ ...updated, calendarEventId });
+      if (next.stage !== updated.followupStage || next.nextAt !== updated.followupNextAt) {
+        const refreshed = await updateLead(id, { followupStage: next.stage, followupNextAt: next.nextAt });
+        if (refreshed) return NextResponse.json({ ok: true, lead: { ...refreshed, calendarEventId } });
+      }
+    }
     return NextResponse.json({ ok: true, lead: updated });
   } catch (err) {
     console.error("Lead update error", err);
@@ -131,7 +151,17 @@ export async function PATCH(req: NextRequest) {
   }
 }
 
-export async function GET() {
-  const leads = await readLeads();
+export async function GET(req: NextRequest) {
+  const clinic = req.nextUrl.searchParams.get("clinic") || undefined;
+  let scope: string | undefined = clinic;
+  const authConfigured = isAuthConfigured();
+  if (authConfigured) {
+    const session = await getSession();
+    if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (session.role === "clinic" && process.env.CLINIC_SCOPE_SLUG) {
+      scope = process.env.CLINIC_SCOPE_SLUG;
+    }
+  }
+  const leads = await readLeads(scope);
   return NextResponse.json({ leads });
 }

@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "MedspaDesk — Turn website visitors into booked appointments",
   description:
-    "MedspaDesk is an AI booking assistant for med spas and aesthetic clinics. Capture leads 24/7, answer questions, and book more appointments automatically.",
+    "24/7 front-desk assistant for US med spas. Answers questions, captures booking requests after hours, alerts your team, and tracks recovered revenue.",
 };
 
 export default function RootLayout({

@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": ".test-build",
+    "rootDir": ".",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "files": [
+    "scripts/chat-tests.ts",
+    "src/lib/clinic-shared.ts",
+    "src/lib/chat.ts",
+    "src/lib/demo-business.ts",
+    "src/lib/types.ts"
+  ]
+}

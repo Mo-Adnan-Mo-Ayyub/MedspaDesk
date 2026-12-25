@@ -1,47 +1,54 @@
-import { business, getBusinessHoursStatus } from "./demo-business";
+import { ClinicConfig, DEMO_CLINIC } from "./clinic-shared";
+import { getBusinessHoursStatus, getServiceValue } from "./demo-business";
 import { ChatMessage } from "./types";
+import { formatPhone, isValidEmail, isValidName, isValidPhone, isValidTime } from "./validation";
 
-export type ChatReply = {
-  reply: string;
-  lead?: {
-    name: string;
-    phone: string;
-    email: string;
-    service: string;
-    preferredTime: string;
-    notes: string;
-  };
+export type ChatLead = {
+  name: string;
+  phone: string;
+  email: string;
+  service: string;
+  preferredTime: string;
+  notes: string;
+  smsConsent: boolean;
 };
 
-type Field = "service" | "name" | "phone" | "time" | "email" | "notes" | "confirm";
+export type ChatReply = { reply: string; lead?: ChatLead };
+
+type Field = "service" | "name" | "phone" | "time" | "email" | "notes" | "sms" | "confirm";
 type Step = { field: Field; prompt: string };
 
-const STEPS: Step[] = [
-  {
-    field: "service",
-    prompt: `Which service are you interested in? We offer: ${business.services
-      .map((s) => s.name)
-      .join(", ")}.`,
-  },
-  { field: "name", prompt: "Great choice. What's your full name?" },
-  {
-    field: "phone",
-    prompt: "What's the best mobile number to reach you at? (US number, e.g. 305-555-0148)",
-  },
-  {
-    field: "time",
-    prompt: "What day and time works best for you? (e.g., \"Tomorrow 2pm\" or \"Saturday morning\")",
-  },
-  {
-    field: "email",
-    prompt: "What's your email address? (I'll send the booking details there. You can type 'skip' to skip.)",
-  },
-  {
-    field: "notes",
-    prompt: "Anything we should know before your visit? (type 'no' if nothing)",
-  },
-  { field: "confirm", prompt: "" },
-];
+export function bookingSteps(config: ClinicConfig = DEMO_CLINIC): Step[] {
+  return [
+    {
+      field: "service",
+      prompt: `Which service are you interested in? We offer: ${config.services.map((s) => s.name).join(", ")}.`,
+    },
+    { field: "name", prompt: "Great choice. What's your full name?" },
+    {
+      field: "phone",
+      prompt: "What's the best mobile number to reach you at? (US number, e.g. 305-555-0148)",
+    },
+    {
+      field: "time",
+      prompt: 'What day and time works best for you? (e.g., "Tomorrow 2pm" or "Saturday morning")',
+    },
+    {
+      field: "email",
+      prompt: "What's your email address? (I'll send the booking details there. You can type 'skip' to skip.)",
+    },
+    {
+      field: "notes",
+      prompt: "Anything we should know before your visit? (type 'no' if nothing)",
+    },
+    {
+      field: "sms",
+      prompt:
+        'May we text you a quick appointment reminder? Reply "YES" or "NO" (standard message rates may apply).',
+    },
+    { field: "confirm", prompt: "" },
+  ];
+}
 
 export type BookingState = {
   active: boolean;
@@ -53,6 +60,7 @@ export type BookingState = {
     time: string;
     email: string;
     notes: string;
+    smsConsent: boolean;
   };
 };
 
@@ -60,7 +68,7 @@ export function initialBookingState(): BookingState {
   return {
     active: false,
     stepIndex: 0,
-    data: { service: "", name: "", phone: "", time: "", email: "", notes: "" },
+    data: { service: "", name: "", phone: "", time: "", email: "", notes: "", smsConsent: false },
   };
 }
 
@@ -83,30 +91,35 @@ function matchesWord(text: string, words: string[]) {
 
 function isGreeting(text: string) {
   const t = normalize(text).trim();
-  // Match whole-message greetings or messages that start with a greeting
-  const greetingPatterns = [
-    /^(hi|hello|hey|yo)\b/,
-    /^good (morning|afternoon|evening|day)\b/,
-    /^(howdy|hiya)\b/,
-  ];
+  const greetingPatterns = [/^(hi|hello|hey|yo)\b/, /^good (morning|afternoon|evening|day)\b/, /^(howdy|hiya)\b/];
   if (greetingPatterns.some((p) => p.test(t))) return true;
-  // Very short greeting-only messages like "hi!" "hey there"
   if (t.length <= 20 && matchesWord(t, ["hi", "hello", "hey", "yo", "howdy", "hiya"])) return true;
   return false;
 }
 
 function wantsBooking(text: string) {
   const t = normalize(text);
-  // explicit booking actions
-  if (includesAny(t, ["book", "appointment", "schedule", "reserve", "sign up", "book me"])) return true;
-  // "come in" / "set up" / "slot" / "opening" only when not phrased as a question
-  const isQuestion = /\?|^(what|when|where|how|do|does|are|is|can|could)\b/.test(t);
+  if (includesAny(t, ["book", "appointment", "schedule", "reserve", "sign up"])) return true;
+  const isQuestion = /\?|^(what|when|where|how|do|does|are|is|can|could|any)\b/.test(t);
   if (!isQuestion && includesAny(t, ["come in", "set up", "slot", "opening", "available"])) return true;
   return false;
 }
 
 function asksServices(text: string) {
-  return includesAny(text, ["service", "services", "offer", "treatment", "treatments", "menu", "price", "pricing", "cost", "how much", "rate", "rates"]);
+  return includesAny(text, [
+    "service",
+    "services",
+    "offer",
+    "treatment",
+    "treatments",
+    "menu",
+    "price",
+    "pricing",
+    "cost",
+    "how much",
+    "rate",
+    "rates",
+  ]);
 }
 
 function asksHours(text: string) {
@@ -114,103 +127,50 @@ function asksHours(text: string) {
 }
 
 function asksAvailability(text: string) {
-  return includesAny(text, ["availability", "available today", "fully booked", "any openings", "any opening", "slot today", "spots today"]);
+  return includesAny(text, [
+    "availability",
+    "available",
+    "fully booked",
+    "any openings",
+    "any opening",
+    "slot today",
+    "spots today",
+  ]);
 }
 
 function asksLocation(text: string) {
   return includesAny(text, ["where", "location", "address", "located", "directions"]);
 }
 
-function matchService(text: string): string | null {
+function matchService(text: string, config: ClinicConfig): string | null {
   const t = normalize(text);
-  for (const s of business.services) {
-    const name = s.name.toLowerCase();
-    if (t.includes(name) || (name === "botox" && t.includes("botox"))) return s.name;
+  for (const s of config.services) {
+    if (t.includes(s.name.toLowerCase())) return s.name;
   }
-  if (t.includes("lip") || t.includes("filler")) return "Dermal Fillers";
-  if (t.includes("laser")) return "Laser Hair Removal";
-  if (t.includes("facial")) return "Hydrafacial";
-  if (t.includes("needle")) return "Microneedling";
-  if (t.includes("consult")) return "Free Consultation";
+  if (t.includes("lip") || t.includes("filler")) {
+    return config.services.find((s) => /filler/i.test(s.name))?.name || null;
+  }
+  if (t.includes("laser")) return config.services.find((s) => /laser/i.test(s.name))?.name || null;
+  if (t.includes("facial")) return config.services.find((s) => /facial/i.test(s.name))?.name || null;
+  if (t.includes("needle")) return config.services.find((s) => /microneedle/i.test(s.name))?.name || null;
+  if (t.includes("consult")) return config.services.find((s) => /consult/i.test(s.name))?.name || null;
   return null;
 }
 
-function validPhone(text: string) {
-  const trimmed = text.trim();
-  // reject letters or invalid characters
-  if (/[a-zA-Z]/.test(trimmed)) return false;
-  if (!/^[\d\s+\-().+]+$/.test(trimmed)) return false;
-  const digits = trimmed.replace(/\D/g, "");
-  // US numbers: 10 digits, or 11 starting with 1 (e.g. +1)
-  let d = digits;
-  if (digits.length === 11 && digits.startsWith("1")) d = digits.slice(1);
-  if (d.length !== 10) return false;
-  // basic US rules: area code and exchange cannot start with 0 or 1
-  if (d[0] === "0" || d[0] === "1") return false;
-  if (d[3] === "0" || d[3] === "1") return false;
-  // reject obviously fake numbers (all same digit)
-  if (/^(\d)\1{9}$/.test(d)) return false;
-  // reject simple sequential patterns
-  if (d === "1234567890" || d === "0123456789" || d === "9876543210") return false;
-  return true;
+function servicesList(config: ClinicConfig) {
+  return config.services.map((s) => `• ${s.name} — ${s.price} (${s.duration})`).join("\n");
 }
 
-function formatPhone(text: string) {
-  const digits = text.replace(/\D/g, "");
-  const d = digits.length === 11 && digits.startsWith("1") ? digits.slice(1) : digits;
-  if (d.length === 10) return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
-  return text.trim();
-}
-
-function validEmail(text: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(text.trim());
-}
-
-function validName(text: string) {
-  const t = text.trim().replace(/\s+/g, " ");
-  if (t.length < 2 || t.length > 60) return false;
-  // letters, spaces, hyphens, apostrophes, periods only
-  if (!/^[a-zA-Z\s'.-]+$/.test(t)) return false;
-  // must contain at least 2 letters
-  const letters = t.match(/[a-zA-Z]/g) || [];
-  if (letters.length < 2) return false;
-  // no digits
-  if (/\d/.test(t)) return false;
-  // require first and last name (at least two words)
-  const parts = t.split(" ").filter(Boolean);
-  if (parts.length < 2) return false;
-  if (parts.some((p) => p.replace(/[^a-zA-Z]/g, "").length < 2)) return false;
-  return true;
-}
-
-function validTime(text: string) {
-  const t = text.trim();
-  if (t.length < 3 || t.length > 80) return false;
-  // require a day/time hint so we get something actionable
-  const hasTimeHint =
-    /\d/.test(t) ||
-    /\b(tomorrow|today|monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|wed|thu|fri|sat|sun|morning|afternoon|evening|noon|asap|soon|next|week|weekend|anytime)\b/i.test(
-      t,
-    );
-  return hasTimeHint;
-}
-
-function servicesList() {
-  return business.services
-    .map((s) => `• ${s.name} — ${s.price} (${s.duration})`)
-    .join("\n");
-}
-
-function faqAnswer(text: string): string | null {
+function faqAnswer(text: string, config: ClinicConfig): string | null {
   const t = normalize(text);
-  for (const f of business.faqs) {
+  for (const f of config.faqs) {
     const words = f.q.toLowerCase().split(/\W+/).filter((w) => w.length > 4);
     const hits = words.filter((w) => t.includes(w)).length;
     if (hits >= 2) return f.a;
   }
-  if (t.includes("consult")) return business.faqs[0].a;
-  if (t.includes("cancel")) return business.faqs[3].a;
-  if (t.includes("new client")) return business.faqs[2].a;
+  if (t.includes("consult") && config.faqs[0]) return config.faqs[0].a;
+  if (t.includes("cancel") && config.faqs[3]) return config.faqs[3].a;
+  if (t.includes("new client") && config.faqs[2]) return config.faqs[2].a;
   return null;
 }
 
@@ -222,20 +182,22 @@ function summary(data: BookingState["data"]) {
     `Service: ${data.service}`,
     `Preferred time: ${data.time}`,
     `Notes: ${data.notes || "None"}`,
+    `Appointment text reminders: ${data.smsConsent ? "Yes" : "No"}`,
   ].join("\n");
 }
 
 export function handleMessage(
   messages: ChatMessage[],
   state: BookingState,
-): { reply: string; state: BookingState; lead?: ChatReply["lead"] } {
+  config: ClinicConfig = DEMO_CLINIC,
+): { reply: string; state: BookingState; lead?: ChatLead } {
+  const STEPS = bookingSteps(config);
   const last = messages[messages.length - 1];
   const text = (last?.content || "").trim();
   const lower = normalize(text);
 
-  // Handle active booking flow
   if (state.active) {
-    const step = STEPS[state.stepIndex];
+    const step = STEPS[Math.min(state.stepIndex, STEPS.length - 1)];
     const next = { ...state, data: { ...state.data } };
 
     if (lower === "cancel" || lower === "stop" || lower === "never mind") {
@@ -247,13 +209,16 @@ export function handleMessage(
 
     switch (step.field) {
       case "service": {
-        const svc = matchService(text) || text;
+        const svc = matchService(text, config) || text.trim().slice(0, 80);
+        if (svc.length < 2) {
+          return { reply: "Which service would you like? Please choose from our list.", state };
+        }
         next.data.service = svc;
         next.stepIndex++;
         return { reply: STEPS[next.stepIndex].prompt, state: next };
       }
       case "name": {
-        if (!validName(text)) {
+        if (!isValidName(text)) {
           return { reply: "Please enter your full name (for example: Sarah Miller) so we can confirm your appointment.", state };
         }
         next.data.name = text.trim().replace(/\s+/g, " ");
@@ -261,7 +226,7 @@ export function handleMessage(
         return { reply: STEPS[next.stepIndex].prompt, state: next };
       }
       case "phone": {
-        if (!validPhone(text)) {
+        if (!isValidPhone(text)) {
           return {
             reply:
               "That doesn't look like a valid US phone number. Please enter a 10-digit number (e.g., 305-555-0148 or (305) 555-0148).",
@@ -273,10 +238,10 @@ export function handleMessage(
         return { reply: STEPS[next.stepIndex].prompt, state: next };
       }
       case "time": {
-        if (!validTime(text)) {
+        if (!isValidTime(text)) {
           return {
             reply:
-              "Please share a preferred day and time so our team can confirm (for example: \"Tomorrow 2pm\", \"Friday morning\", or \"Next Tuesday at 11:30am\").",
+              'Please share a preferred day and time so our team can confirm (for example: "Tomorrow 2pm", "Friday morning", or "Next Tuesday at 11:30am").',
             state,
           };
         }
@@ -286,7 +251,7 @@ export function handleMessage(
       }
       case "email": {
         if (lower !== "skip") {
-          if (!validEmail(text)) {
+          if (!isValidEmail(text)) {
             return { reply: "That doesn't look like a valid email address. Please enter a valid email (like name@example.com), or type 'skip'.", state };
           }
           next.data.email = text.trim().toLowerCase();
@@ -295,93 +260,106 @@ export function handleMessage(
         return { reply: STEPS[next.stepIndex].prompt, state: next };
       }
       case "notes": {
-        next.data.notes = lower === "no" || lower === "none" || lower === "nope" ? "" : text;
-        next.stepIndex++; // move to confirm
+        next.data.notes = ["no", "none", "nope", "skip"].includes(lower) ? "" : text.slice(0, 500);
+        next.stepIndex++;
+        return { reply: STEPS[next.stepIndex].prompt, state: next };
+      }
+      case "sms": {
+        if (["yes", "yep", "yeah", "sure", "ok", "okay"].some((w) => lower.includes(w))) {
+          next.data.smsConsent = true;
+        } else if (["no", "nope", "skip", "don't", "dont"].some((w) => lower.includes(w))) {
+          next.data.smsConsent = false;
+        } else {
+          return { reply: 'Please reply "YES" or "NO" so we know whether to text you a reminder.', state };
+        }
+        next.stepIndex++;
         const confirmText =
           `Perfect! Here's your request:\n\n${summary(next.data)}\n\n` +
-          `Reply "YES" to submit this request, or "cancel" to stop. Our team will confirm your appointment shortly. ` +
-          `You can also book instantly here: ${business.bookingUrl}`;
+          'Reply "YES" to submit this request, or "cancel" to stop. Our team will confirm your appointment shortly. ' +
+          `You can also book instantly here: ${config.bookingUrl}`;
         return { reply: confirmText, state: next };
       }
       case "confirm": {
         if (includesAny(lower, ["yes", "yep", "yeah", "confirm", "submit", "sure", "ok", "okay"])) {
-          const lead = {
+          const lead: ChatLead = {
             name: next.data.name,
             phone: next.data.phone,
             email: next.data.email,
             service: next.data.service,
             preferredTime: next.data.time,
             notes: next.data.notes,
+            smsConsent: next.data.smsConsent,
           };
           return {
             reply:
-              `You're all set, ${next.data.name.split(" ")[0]}! 🎉\n\n` +
+              `You're all set, ${next.data.name.split(" ")[0]}!\n\n` +
               `We received your request for **${next.data.service}** (${next.data.time}). ` +
               `Our team will confirm availability and reach out shortly to lock it in. ` +
-              `If you'd like, you can also book directly here: ${business.bookingUrl}\n\n` +
-              `Anything else I can help with?`,
+              `If you'd like, you can also book directly here: ${config.bookingUrl}\n\n` +
+              "Anything else I can help with?",
             state: initialBookingState(),
             lead,
           };
         }
         if (lower === "cancel" || lower === "no") {
-          return { reply: "No problem — request cancelled. If you'd like to start over, just say \"book\".", state: initialBookingState() };
+          return { reply: 'No problem — request cancelled. If you\'d like to start over, just say "book".', state: initialBookingState() };
         }
-        return { reply: "Please reply with \"YES\" to submit your request, or \"cancel\" to stop.", state: next };
+        return { reply: 'Please reply with "YES" to submit your request, or "cancel" to stop.', state: next };
       }
     }
   }
 
-  // Non-booking intents: check specific intents BEFORE greeting to avoid false positives
-  // (e.g. "your" contains "yo", "which" contains "hi")
+  // Check specific intents before greetings to avoid substring false positives ("your" contains "yo").
   const greeting = isGreeting(text);
   const bookingIntent = wantsBooking(text);
   const servicesIntent = asksServices(text);
   const hoursIntent = asksHours(text);
+  const availabilityIntent = asksAvailability(text);
   const locationIntent = asksLocation(text);
-  const svcMention = matchService(text);
-  const faq = faqAnswer(text);
+  const svcMention = matchService(text, config);
+  const faq = faqAnswer(text, config);
+
+  if (hoursIntent || availabilityIntent) {
+    const status = getBusinessHoursStatus(new Date(), config);
+    const extra = config.bookingPaused ? `\n\n${config.bookingPausedMessage}` : "";
+    const link = ` You can also book directly here: ${config.bookingUrl}`;
+    return {
+      reply: `${status.message}${extra}\n\nWant to request an appointment? Just say "book" and I'll take your details.${link}`,
+      state,
+    };
+  }
 
   if (bookingIntent) {
-    const next: BookingState = { active: true, stepIndex: 0, data: { ...initialBookingState().data } };
-    const status = getBusinessHoursStatus();
+    const next: BookingState = { active: true, stepIndex: 0, data: initialBookingState().data };
+    const status = getBusinessHoursStatus(new Date(), config);
     const closedNote = !status.open
-      ? `\n\nJust a heads up: we're currently closed (${business.hoursDisplay}). I can still take your request now and the team will confirm the exact time when we're back.`
+      ? `\n\nJust a heads up: we're currently closed (${config.hoursDisplay}). I can still take your request now and the team will confirm the exact time when we're back.`
       : "";
-    const pausedNote = business.bookingPaused ? `\n\n${business.bookingPausedMessage}` : "";
+    const pausedNote = config.bookingPaused ? `\n\n${config.bookingPausedMessage}` : "";
     if (svcMention) {
       next.data.service = svcMention;
-      next.stepIndex = 1; // already got service
+      next.stepIndex = 1;
       return {
-        reply: `Great — I can help you book ${svcMention}.${closedNote}${pausedNote} ${STEPS[1].prompt}`,
+        reply: `Great — I can help you book ${svcMention}.${closedNote}${pausedNote} ${bookingSteps(config)[1].prompt}`,
         state: next,
       };
     }
     return {
-      reply: `I can help you book an appointment.${closedNote}${pausedNote} ${STEPS[0].prompt}`,
+      reply: `I can help you book an appointment.${closedNote}${pausedNote} ${bookingSteps(config)[0].prompt}`,
       state: next,
-    };
-  }
-
-  if (hoursIntent || asksAvailability(text)) {
-    const status = getBusinessHoursStatus();
-    const extra = business.bookingPaused ? `\n\n${business.bookingPausedMessage}` : "";
-    return {
-      reply: `${status.message}${extra}\n\nWant to request an appointment? Just say "book" and I'll take your details.`,
-      state,
     };
   }
 
   if (servicesIntent) {
     return {
-      reply: `Here are our services:\n\n${servicesList()}\n\nWant to book one? Just say "book" and I'll get you set up in under a minute.`,
+      reply: `Here are our services:\n\n${servicesList(config)}\n\nWant to book one? Just say "book" and I'll get you set up in under a minute.`,
       state,
     };
   }
 
   if (locationIntent) {
     return {
-      reply: `We're located in ${business.city}. The exact address is shared after booking. Want to schedule a visit? Just say "book".`,
+      reply: `We're located in ${config.city}. The exact address is shared after booking. Want to schedule a visit? Just say "book".`,
       state,
     };
   }
@@ -400,15 +378,18 @@ export function handleMessage(
   if (greeting) {
     return {
       reply:
-        `Hi! Welcome to ${business.name} in ${business.city} 👋\n\n` +
-        `I can help you with our services, pricing, hours, or book an appointment. How can I help you today?`,
+        `Hi! Welcome to ${config.name} in ${config.city}. I'm the assistant here — I can answer questions or book your appointment in under a minute. How can I help?`,
       state,
     };
   }
 
   return {
     reply:
-      `I can help with:\n• Booking an appointment (reply "book")\n• Our services & pricing\n• Hours & location\n\nWhat would you like to know?`,
+      'I can help with:\n• Booking an appointment (reply "book")\n• Our services & pricing\n• Hours & location\n\nWhat would you like to know?',
     state,
   };
+}
+
+export function getChatServiceValue(service: string, config: ClinicConfig = DEMO_CLINIC) {
+  return getServiceValue(service, config);
 }

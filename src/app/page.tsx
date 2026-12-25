@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import ChatWidget from "@/components/ChatWidget";
-import { business } from "@/lib/demo-business";
+import { DEMO_CLINIC } from "@/lib/clinic-shared";
 
 const painPoints = [
   {
@@ -19,24 +19,23 @@ const painPoints = [
 ];
 
 const features = [
-  { title: "24/7 AI chat assistant", desc: "Answers FAQs about services, pricing, and hours instantly — day or night." },
-  { title: "Books appointments", desc: "Captures name, phone, service, and preferred time, then pushes the lead to you." },
-  { title: "Lead capture that sticks", desc: "Every conversation is saved so you never lose a lead again." },
-  { title: "Works on your website", desc: "A simple widget you can add to any site. No app download for your clients." },
-  { title: "Built for med spas", desc: "Pre-trained for aesthetic clinics: Botox, fillers, facials, laser, and more." },
-  { title: "You stay in control", desc: "You confirm the booking. The assistant handles the repetitive front-desk work." },
+  { title: "24/7 front-desk assistant", desc: "Answers FAQs about services, pricing, and hours instantly — day or night." },
+  { title: "Booking request intake", desc: "Captures name, phone, service, preferred time, and SMS reminder consent." },
+  { title: "Instant lead alerts", desc: "New leads land in your inbox and dashboard with the full conversation." },
+  { title: "Works on your website", desc: "One paste-in script adds the widget to any site. No app download for clients." },
+  { title: "Built for med spas", desc: "Configured for your actual services, hours, closed dates, and booking link." },
+  { title: "You stay in control", desc: "You confirm the appointment and track booked revenue. No fake auto-confirmations." },
 ];
 
 const steps = [
-  { n: "1", title: "We install the widget", desc: "Add one snippet to your website. We customize it for your services and hours." },
-  { n: "2", title: "Visitors chat & book", desc: "The assistant answers questions and collects booking details 24/7." },
-  { n: "3", title: "You get qualified leads", desc: "New leads land in your inbox/dashboard. You confirm and fill your calendar." },
+  { n: "1", title: "We install the widget", desc: "Add one snippet to your website. We configure it with your services, hours, and booking link." },
+  { n: "2", title: "Visitors chat anytime", desc: "The assistant answers questions and captures booking requests 24/7, including after hours." },
+  { n: "3", title: "You confirm & measure", desc: "Leads arrive in your inbox and dashboard. See after-hours captures, bookings, and revenue recovered." },
 ];
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
-      {/* Nav */}
       <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
           <div className="flex items-center gap-2">
@@ -55,17 +54,16 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Hero */}
       <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-16 md:grid-cols-2 md:items-center md:pt-24">
         <div>
           <p className="mb-4 inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200">
-            Built for med spas & aesthetic clinics
+            Built for US med spas & aesthetic clinics
           </p>
           <h1 className="text-4xl font-semibold leading-tight tracking-tight text-slate-950 md:text-5xl">
             Turn website visitors into <span className="text-emerald-700">booked appointments</span>.
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-8 text-slate-600">
-            MedspaDesk is an AI front-desk assistant that replies instantly, answers questions, and captures booking requests 24/7 — so you never lose another lead.
+            MedspaDesk is a 24/7 front-desk assistant that replies instantly, answers questions, and captures booking requests — so after-hours leads don&apos;t go to your competition.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a href="#demo" className="rounded-full bg-emerald-700 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-800">
@@ -82,10 +80,10 @@ export default function Home() {
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <p className="text-sm font-semibold text-slate-900">This week&apos;s recovered leads</p>
-                <p className="text-xs text-slate-500">Example results for a med spa</p>
+                <p className="text-sm font-semibold text-slate-900">What your dashboard tracks</p>
+                <p className="text-xs text-slate-500">Example weekly report for a med spa</p>
               </div>
-              <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-800">+32%</span>
+              <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-800">Proof, not guesses</span>
             </div>
             <div className="grid grid-cols-3 gap-4">
               <div className="rounded-xl bg-slate-50 p-4">
@@ -94,32 +92,32 @@ export default function Home() {
               </div>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="text-2xl font-semibold text-slate-900">19</p>
-                <p className="mt-1 text-xs text-slate-500">Bookings requested</p>
+                <p className="mt-1 text-xs text-slate-500">Bookings confirmed</p>
               </div>
               <div className="rounded-xl bg-emerald-50 p-4">
                 <p className="text-2xl font-semibold text-emerald-800">$8.4k</p>
-                <p className="mt-1 text-xs text-emerald-700">Est. value</p>
+                <p className="mt-1 text-xs text-emerald-700">Revenue recovered</p>
               </div>
             </div>
             <div className="mt-5 space-y-3">
               {[
-                { name: "Sarah M.", svc: "Botox", time: "Sat 11:00 AM", status: "New lead" },
-                { name: "Jessica R.", svc: "Hydrafacial", time: "Tomorrow 2:00 PM", status: "New lead" },
-                { name: "Amanda K.", svc: "Free Consultation", time: "Fri 4:00 PM", status: "Confirmed" },
+                { name: "Sarah M.", svc: "Botox", time: "Sat 11:00 AM", status: "After hours", tag: "bg-amber-100 text-amber-800" },
+                { name: "Jessica R.", svc: "Hydrafacial", time: "Tomorrow 2:00 PM", status: "New lead", tag: "bg-amber-100 text-amber-800" },
+                { name: "Amanda K.", svc: "Free Consultation", time: "Fri 4:00 PM", status: "Booked", tag: "bg-emerald-100 text-emerald-800" },
               ].map((l, i) => (
                 <div key={i} className="flex items-center justify-between rounded-lg border border-slate-100 px-3 py-2.5">
                   <div className="flex items-center gap-3">
                     <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100 text-[11px] font-semibold text-emerald-800">
-                      {l.name.split(" ").map(n => n[0]).join("")}
+                      {l.name.split(" ").map((n) => n[0]).join("")}
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-slate-900">{l.name} <span className="font-normal text-slate-400">· {l.svc}</span></p>
+                      <p className="text-sm font-medium text-slate-900">
+                        {l.name} <span className="font-normal text-slate-400">· {l.svc}</span>
+                      </p>
                       <p className="text-xs text-slate-500">{l.time}</p>
                     </div>
                   </div>
-                  <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${l.status === "Confirmed" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}`}>
-                    {l.status}
-                  </span>
+                  <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${l.tag}`}>{l.status}</span>
                 </div>
               ))}
             </div>
@@ -127,7 +125,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Pain */}
       <section className="border-y border-slate-100 bg-slate-50">
         <div className="mx-auto max-w-6xl px-5 py-16">
           <h2 className="text-center text-2xl font-semibold tracking-tight text-slate-950 md:text-3xl">Your med spa is losing bookings you never see</h2>
@@ -146,7 +143,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* How it works */}
       <section id="how" className="mx-auto max-w-6xl px-5 py-16">
         <h2 className="text-center text-2xl font-semibold tracking-tight text-slate-950 md:text-3xl">How it works</h2>
         <div className="mt-10 grid gap-8 md:grid-cols-3">
@@ -160,7 +156,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Features */}
       <section id="features" className="border-y border-slate-100 bg-slate-50">
         <div className="mx-auto max-w-6xl px-5 py-16">
           <h2 className="text-center text-2xl font-semibold tracking-tight text-slate-950 md:text-3xl">Everything your front desk wishes it had</h2>
@@ -178,38 +173,36 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Live Demo */}
       <section id="demo" className="mx-auto max-w-6xl px-5 py-16">
         <div className="grid gap-10 md:grid-cols-2 md:items-start">
           <div>
             <p className="mb-3 inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200">Live demo</p>
             <h2 className="text-2xl font-semibold tracking-tight text-slate-950 md:text-3xl">Try it like a real client would</h2>
             <p className="mt-4 text-slate-600 leading-7">
-              This is a demo for <span className="font-medium text-slate-900">{business.name}</span> (a sample med spa). 
-              Ask about services, pricing, hours — or type <span className="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">book</span> to go through the booking flow.
+              This is a sample configuration for <span className="font-medium text-slate-900">{DEMO_CLINIC.name}</span> ({DEMO_CLINIC.city}).
+              Ask about services, pricing, or hours — or type <span className="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">book</span> to walk through the booking flow.
             </p>
             <ul className="mt-6 space-y-3 text-sm text-slate-700">
-              <li className="flex gap-2"><span className="text-emerald-700">✓</span> Answers common questions instantly</li>
-              <li className="flex gap-2"><span className="text-emerald-700">✓</span> Captures name, phone, service & preferred time</li>
-              <li className="flex gap-2"><span className="text-emerald-700">✓</span> Saves the lead to your dashboard</li>
-              <li className="flex gap-2"><span className="text-emerald-700">✓</span> Works 24/7 on your website</li>
+              <li className="flex gap-2"><span className="text-emerald-700">•</span> Answers common questions instantly</li>
+              <li className="flex gap-2"><span className="text-emerald-700">•</span> Captures name, phone, service, preferred time & SMS consent</li>
+              <li className="flex gap-2"><span className="text-emerald-700">•</span> Saves the lead and alerts the clinic</li>
+              <li className="flex gap-2"><span className="text-emerald-700">•</span> Works 24/7 on your website</li>
             </ul>
             <p className="mt-6 text-sm text-slate-500">
-              Tip: after submitting a test booking, the lead is saved to the dashboard (accessible to you and the clinic owner via secure login).
+              Honest v1: the assistant captures a <strong>booking request</strong>. Your team confirms the exact slot — no fake calendar confirmations.
             </p>
           </div>
           <div className="mx-auto w-full max-w-md">
-            <ChatWidget embedded />
+            <ChatWidget embedded config={DEMO_CLINIC} />
           </div>
         </div>
       </section>
 
-      {/* Contact / CTA */}
       <section id="contact" className="border-t border-slate-100 bg-emerald-700">
         <div className="mx-auto max-w-6xl px-5 py-16 text-center text-white">
           <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Want this on your med spa&apos;s website?</h2>
           <p className="mx-auto mt-4 max-w-2xl text-emerald-100 leading-7">
-            We&apos;ll set up a custom demo for your clinic and install it on your site. You only keep it if it brings you leads.
+            We&apos;ll configure a demo for your clinic and install it on your site. You only keep it if it brings you leads.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <a href="mailto:hello@medspadesk.com?subject=MedspaDesk%20Demo%20Request&body=Hi%2C%20I%27d%20like%20a%20demo%20for%20my%20med%20spa.%0A%0AClinic%20name%3A%0AWebsite%3A%0ACity%3A%0ABest%20phone%20number%3A" className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-emerald-800 hover:bg-emerald-50">
@@ -236,8 +229,7 @@ export default function Home() {
         </div>
       </footer>
 
-      {/* Floating widget (on the marketing site too) */}
-      <ChatWidget />
+      <ChatWidget config={DEMO_CLINIC} />
     </div>
   );
 }

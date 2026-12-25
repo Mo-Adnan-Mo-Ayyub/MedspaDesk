@@ -7,10 +7,26 @@ export type ChatMessage = {
 
 export type LeadStatus = "new" | "contacted" | "booked" | "completed" | "cancelled" | "no_show";
 
+export type FollowupStage =
+  | "none"
+  | "lead_5m"
+  | "lead_2h"
+  | "reminder_24h"
+  | "review_request"
+  | "done";
+
 export type Lead = {
   id: string;
   createdAt: string;
   updatedAt: string;
+  clinicSlug: string;
+  afterHours: boolean;
+  smsConsent: boolean;
+  appointmentAt: string; // ISO datetime set when clinic confirms a slot
+  calendarEventId: string;
+  followupStage: FollowupStage;
+  followupNextAt: string;
+  followupLog: { at: string; stage: string; channel: string; status: string }[];
   name: string;
   phone: string;
   email: string;
@@ -25,8 +41,26 @@ export type Lead = {
   transcript: ChatMessage[];
 };
 
-export type LeadInput = Omit<Lead, "id" | "createdAt" | "updatedAt" | "status" | "estimatedValue" | "confirmedValue" | "internalNotes"> & {
+export type LeadInput = Omit<
+  Lead,
+  | "id"
+  | "createdAt"
+  | "updatedAt"
+  | "status"
+  | "estimatedValue"
+  | "confirmedValue"
+  | "internalNotes"
+  | "afterHours"
+  | "appointmentAt"
+  | "calendarEventId"
+  | "followupStage"
+  | "followupNextAt"
+  | "followupLog"
+> & {
   estimatedValue?: number;
+  afterHours?: boolean;
+  smsConsent?: boolean;
+  appointmentAt?: string;
 };
 
 export const LEAD_STATUSES: { value: LeadStatus; label: string; color: string }[] = [

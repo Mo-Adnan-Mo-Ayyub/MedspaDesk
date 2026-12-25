@@ -60,10 +60,15 @@ function timingSafeEqual(a: string, b: string): boolean {
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // Only protect dashboard and leads API (POST /api/leads stays public for the chat widget)
+  // Protect dashboard, clinic config, CSV export and reads/updates of leads.
+  // POST /api/leads stays public for the embeddable chat widget.
   const isProtected =
     pathname.startsWith("/dashboard") ||
-    (pathname.startsWith("/api/leads") && req.method !== "POST");
+    pathname.startsWith("/clinics") ||
+    pathname.startsWith("/install") ||
+    pathname.startsWith("/api/clinics") ||
+    pathname.startsWith("/api/leads/export") ||
+    (pathname === "/api/leads" && req.method !== "POST");
 
   if (!isProtected) return NextResponse.next();
 
@@ -88,5 +93,11 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/api/leads"],
+  matcher: [
+    "/dashboard/:path*",
+    "/clinics/:path*",
+    "/install/:path*",
+    "/api/leads/:path*",
+    "/api/clinics/:path*",
+  ],
 };

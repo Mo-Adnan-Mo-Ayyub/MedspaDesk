@@ -64,11 +64,19 @@ export function verifySessionToken(token: string | undefined | null): Session | 
   }
 }
 
+function safeEqual(a: string, b: string): boolean {
+  const ba = Buffer.from(a);
+  const bb = Buffer.from(b);
+  if (ba.length !== bb.length) return false;
+  return crypto.timingSafeEqual(ba, bb);
+}
+
 export function authenticatePassword(password: string): Role | null {
   const { admin, clinic } = getPasswords();
-  if (admin && password === admin) return "admin";
-  if (clinic && password === clinic) return "clinic";
-  return null;
+  let matched: Role | null = null;
+  if (admin && safeEqual(password, admin)) matched = "admin";
+  if (clinic && safeEqual(password, clinic)) matched = "clinic";
+  return matched;
 }
 
 export async function getSession(): Promise<Session | null> {

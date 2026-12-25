@@ -1,13 +1,13 @@
+import { ClinicConfig, DEMO_CLINIC } from "./clinic-shared";
 import { Lead } from "./types";
-import { business } from "./demo-business";
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
-const NOTIFY_TO_EMAIL = process.env.NOTIFY_TO_EMAIL; // clinic/owner inbox (comma-separated ok)
+const NOTIFY_TO_EMAIL = process.env.NOTIFY_TO_EMAIL;
 const NOTIFY_FROM_EMAIL = process.env.NOTIFY_FROM_EMAIL || "MedspaDesk <onboarding@resend.dev>";
-const NOTIFY_BCC = process.env.NOTIFY_BCC; // optional, e.g. your own email
+const NOTIFY_BCC = process.env.NOTIFY_BCC;
 
 function escapeHtml(s: string) {
-  return s
+  return String(s)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -16,36 +16,45 @@ function escapeHtml(s: string) {
 }
 
 export function isNotifyConfigured() {
-  return !!(RESEND_API_KEY && NOTIFY_TO_EMAIL);
+  return !!(RESEND_API_KEY && (NOTIFY_TO_EMAIL || NOTIFY_BCC));
 }
 
-export async function sendNewLeadNotification(lead: Lead): Promise<{ ok: boolean; error?: string }> {
-  if (!isNotifyConfigured()) {
-    console.log("[notify] Email notification skipped (RESEND_API_KEY/NOTIFY_TO_EMAIL not set). Lead:", lead.id, lead.name, lead.phone);
+export async function sendNewLeadNotification(
+  lead: Lead,
+  config: ClinicConfig = DEMO_CLINIC,
+): Promise<{ ok: boolean; error?: string }> {
+  const recipients = (config.notifyEmail || NOTIFY_TO_EMAIL || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const bcc = (NOTIFY_BCC || "").split(",").map((s) => s.trim()).filter(Boolean);
+  if (!RESEND_API_KEY || (recipients.length === 0 && bcc.length === 0)) {
+    console.log("[notify] Email notification skipped (not configured). Lead:", lead.id, lead.name);
     return { ok: false, error: "not_configured" };
   }
 
-  const to = NOTIFY_TO_EMAIL!.split(",").map((s) => s.trim()).filter(Boolean);
-  const subject = `New lead: ${lead.name} — ${lead.service} (${business.name})`;
-  const dashboardUrl = process.env.NEXT_PUBLIC_BASE_URL
-    ? `${process.env.NEXT_PUBLIC_BASE_URL}/dashboard`
-    : "/dashboard";
+  const subject = `New ${lead.afterHours ? "after-hours " : ""}lead: ${lead.name} — ${lead.service} (${config.name})`;
+  const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL || "").replace(/\/$/, "");
+  const dashboardUrl = baseUrl ? `${baseUrl}/dashboard?clinic=${encodeURIComponent(config.slug)}` : "/dashboard";
 
   const rows: [string, string][] = [
+    ["Clinic", config.name],
     ["Name", lead.name],
     ["Phone", lead.phone],
     ["Email", lead.email || "(not provided)"],
     ["Service", lead.service],
     ["Preferred time", lead.preferredTime],
     ["Notes", lead.notes || "(none)"],
+    ["SMS reminders", lead.smsConsent ? "Consent given" : "Declined / not given"],
+    ["Captured", new Date(lead.createdAt).toLocaleString("en-US", { timeZone: config.timezone })],
+    ["After hours", lead.afterHours ? "Yes" : "No"],
     ["Source", lead.source],
-    ["Captured", new Date(lead.createdAt).toLocaleString("en-US", { timeZone: business.timezone })],
   ];
 
   const html = `
   <div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:0 auto;color:#0f172a">
-    <h2 style="margin:0 0 8px">New booking request</h2>
-    <p style="margin:0 0 16px;color:#475569">A new lead was captured by your MedspaDesk assistant for <strong>${escapeHtml(business.name)}</strong>.</p>
+    <h2 style="margin:0 0 8px">New booking request${lead.afterHours ? " (after hours)" : ""}</h2>
+    <p style="margin:0 0 16px;color:#475569">A new lead was captured by your MedspaDesk assistant for <strong>${escapeHtml(config.name)}</strong>.</p>
     <table style="width:100%;border-collapse:collapse;font-size:14px">
       ${rows
         .map(
@@ -62,26 +71,22 @@ export async function sendNewLeadNotification(lead: Lead): Promise<{ ok: boolean
     <p style="margin:6px 0 0;color:#64748b;font-size:12px">Dashboard: ${escapeHtml(dashboardUrl)}</p>
   </div>`;
 
-  const text = `New booking request — ${business.name}\n\n${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nCall: ${lead.phone}\nDashboard: ${dashboardUrl}`;
+  const text = `New booking request — ${config.name}\n\n${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nCall: ${lead.phone}\nDashboard: ${dashboardUrl}`;
 
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${RESEND_API_KEY}`,
-        "Content-Type": "application/json",
-      },
+      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: NOTIFY_FROM_EMAIL,
-        to,
-        ...(NOTIFY_BCC ? { bcc: NOTIFY_BCC.split(",").map((s) => s.trim()).filter(Boolean) } : {}),
+        ...(recipients.length ? { to: recipients } : {}),
+        ...(bcc.length ? { bcc } : {}),
         subject,
         html,
         text,
         reply_to: lead.email || undefined,
       }),
     });
-
     if (!res.ok) {
       const errText = await res.text().catch(() => "");
       console.error("[notify] Resend error", res.status, errText);

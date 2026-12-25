@@ -1,70 +1,19 @@
-export const business = {
-  name: "Glow Aesthetics Med Spa",
-  city: "Miami, FL",
-  timezone: "America/New_York", // clinic's local timezone (IANA)
-  tagline: "Look refreshed. Feel confident.",
-  phone: "(305) 555-0148",
-  email: "hello@glowaesthetics.demo",
-  hoursDisplay: "Mon–Fri 9:00 AM – 6:00 PM, Sat 10:00 AM – 3:00 PM (Sun closed)",
-  bookingUrl: "https://calendly.com/your-clinic/consult", // replace with your real booking link
+import { ClinicConfig, DEMO_CLINIC } from "./clinic-shared";
 
-  // Weekly schedule (0=Sun ... 6=Sat). Times are 24h "HH:MM" in the clinic timezone.
-  schedule: {
-    0: null, // Sun closed
-    1: { open: "09:00", close: "18:00" },
-    2: { open: "09:00", close: "18:00" },
-    3: { open: "09:00", close: "18:00" },
-    4: { open: "09:00", close: "18:00" },
-    5: { open: "09:00", close: "18:00" },
-    6: { open: "10:00", close: "15:00" },
-  } as Record<number, { open: string; close: string } | null>,
+/** Backwards-compatible demo clinic export. Prefer ClinicConfig throughout new code. */
+export const business = DEMO_CLINIC;
 
-  // Closed dates (YYYY-MM-DD) for holidays/special closures
-  closedDates: [] as string[],
-
-  // When true, the bot tells visitors bookings are paused (still captures leads)
-  bookingPaused: false,
-  bookingPausedMessage:
-    "We're currently fully booked for the next few days, but I can still take your details and we'll reach out to confirm the earliest opening.",
-
-  services: [
-    { name: "Botox", price: "from $12/unit", duration: "20–30 min", value: 300 },
-    { name: "Dermal Fillers", price: "from $650", duration: "45 min", value: 650 },
-    { name: "Hydrafacial", price: "$199", duration: "45 min", value: 199 },
-    { name: "Laser Hair Removal", price: "from $99/session", duration: "15–45 min", value: 150 },
-    { name: "Microneedling", price: "$299", duration: "45 min", value: 299 },
-    { name: "Free Consultation", price: "Free", duration: "15 min", value: 0 },
-  ],
-
-  faqs: [
-    {
-      q: "Do you offer free consultations?",
-      a: "Yes — we offer a free 15-minute consultation to understand your goals and recommend the right treatment.",
-    },
-    {
-      q: "Where are you located?",
-      a: "We're in Miami, FL. The exact address is shared after you book so we can prepare for your visit.",
-    },
-    {
-      q: "Do you accept new clients?",
-      a: "Absolutely. We welcome new clients and have openings this week.",
-    },
-    {
-      q: "What's your cancellation policy?",
-      a: "We ask for 24 hours' notice for cancellations or rescheduling so we can offer the spot to another client.",
-    },
-  ],
-};
-
-export function getServiceValue(serviceName: string): number {
-  const s = business.services.find((x) => x.name.toLowerCase() === serviceName.toLowerCase());
+export function getServiceValue(serviceName: string, config: ClinicConfig = DEMO_CLINIC): number {
+  const s = config.services.find((x) => x.name.toLowerCase() === serviceName.toLowerCase());
   return s?.value ?? 0;
 }
 
-export function getBusinessHoursStatus(now = new Date()): { open: boolean; message: string } {
-  // compute time in clinic timezone
+export function getBusinessHoursStatus(
+  now = new Date(),
+  config: ClinicConfig = DEMO_CLINIC,
+): { open: boolean; message: string; dayKey: string } {
   const fmt = new Intl.DateTimeFormat("en-US", {
-    timeZone: business.timezone,
+    timeZone: config.timezone,
     weekday: "short",
     year: "numeric",
     month: "2-digit",
@@ -75,25 +24,32 @@ export function getBusinessHoursStatus(now = new Date()): { open: boolean; messa
   });
   const parts = fmt.formatToParts(now);
   const get = (type: string) => parts.find((p) => p.type === type)?.value || "";
-  const hour = parseInt(get("hour"), 10);
+  let hour = parseInt(get("hour"), 10);
+  if (hour === 24) hour = 0;
   const minute = parseInt(get("minute"), 10);
   const y = get("year");
   const m = get("month");
   const d = get("day");
-  const dateKey = `${y}-${m}-${d}`; // YYYY-MM-DD
+  const dayKey = `${y}-${m}-${d}`;
 
-  // day of week (0 Sun..6 Sat) from the date in that timezone
-  const dayStr = get("weekday");
   const dayMap: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-  const dow = dayMap[dayStr] ?? now.getDay();
+  const dow = dayMap[get("weekday")] ?? now.getDay();
 
-  if (business.closedDates.includes(dateKey)) {
-    return { open: false, message: `We're closed today for a special closure. Our normal hours are: ${business.hoursDisplay}.` };
+  if (config.closedDates.includes(dayKey)) {
+    return {
+      open: false,
+      message: `We're closed today for a special closure. Our normal hours are: ${config.hoursDisplay}.`,
+      dayKey,
+    };
   }
 
-  const sched = business.schedule[dow];
+  const sched = config.schedule[dow];
   if (!sched) {
-    return { open: false, message: `We're currently closed. Our hours are: ${business.hoursDisplay}.` };
+    return {
+      open: false,
+      message: `We're currently closed. Our hours are: ${config.hoursDisplay}.`,
+      dayKey,
+    };
   }
 
   const nowMins = hour * 60 + minute;
@@ -103,9 +59,17 @@ export function getBusinessHoursStatus(now = new Date()): { open: boolean; messa
   const closeMins = ch * 60 + cm;
 
   if (nowMins >= openMins && nowMins < closeMins) {
-    return { open: true, message: `We're open now. Hours today: ${format12(oh, om)} – ${format12(ch, cm)}.` };
+    return {
+      open: true,
+      message: `We're open now. Hours today: ${format12(oh, om)} – ${format12(ch, cm)}.`,
+      dayKey,
+    };
   }
-  return { open: false, message: `We're currently closed. Our hours are: ${business.hoursDisplay}.` };
+  return {
+    open: false,
+    message: `We're currently closed. Our hours are: ${config.hoursDisplay}.`,
+    dayKey,
+  };
 }
 
 function format12(h: number, m: number) {
