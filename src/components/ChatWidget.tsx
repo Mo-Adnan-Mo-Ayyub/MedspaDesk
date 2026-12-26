@@ -165,7 +165,9 @@ export default function ChatWidget({
   const panel = (
     <div
       className={`flex flex-col bg-white text-slate-900 ${
-        embedded || widgetMode
+        embedded
+          ? "h-[560px] w-full rounded-2xl border border-slate-200 shadow-xl"
+          : widgetMode
           ? "h-full w-full rounded-2xl border border-slate-200 shadow-xl"
           : "h-[560px] w-[360px] max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200 shadow-2xl"
       }`}
@@ -195,7 +197,7 @@ export default function ChatWidget({
         </div>
       </div>
 
-      <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-slate-50 px-3 py-4">
+      <div ref={listRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-slate-50 px-3 py-4">
         {messages.map((m, i) => (
           <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
             <div
