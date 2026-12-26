@@ -10,14 +10,17 @@ export async function POST(req: NextRequest) {
   }
   try {
     const body = await req.json();
-    const password = typeof body.password === "string" ? body.password : "";
+    const password = typeof body.password === "string" ? body.password.trim() : "";
     const role = authenticatePassword(password);
     if (!role) {
       return NextResponse.json({ error: "Invalid password" }, { status: 401 });
     }
     const token = createSessionToken(role);
     if (!token) {
-      return NextResponse.json({ error: "Auth not configured" }, { status: 500 });
+      return NextResponse.json(
+        { error: "AUTH_SECRET is missing. Set AUTH_SECRET in environment variables." },
+        { status: 500 },
+      );
     }
     const res = NextResponse.json({ ok: true, role });
     res.cookies.set(sessionCookie.name, token, sessionCookie.options);

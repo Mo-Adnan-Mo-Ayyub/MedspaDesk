@@ -43,7 +43,7 @@ function LoginForm() {
         <Image src="/logo.svg" alt="MedspaDesk" width={48} height={48} className="mb-4 h-12 w-12" />
         <h1 className="text-xl font-semibold text-slate-950">Sign in to MedspaDesk</h1>
         <p className="mt-2 text-sm text-slate-600">
-          Dashboard access is restricted to the clinic owner and MedspaDesk admin.
+          Dashboard access is restricted to the clinic owner and MedspaDesk admin. Use the admin password for full access, or the clinic-owner password for clinic access.
         </p>
       </div>
 

@@ -29,16 +29,19 @@ function headers() {
 }
 
 async function ensureFile() {
-  await fs.mkdir(DATA_DIR, { recursive: true });
   try {
-    await fs.access(CLINICS_FILE);
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    try {
+      await fs.access(CLINICS_FILE);
+    } catch {
+      await fs.writeFile(CLINICS_FILE, JSON.stringify([DEMO_CLINIC], null, 2), "utf8");
+    }
   } catch {
-    await fs.writeFile(CLINICS_FILE, JSON.stringify([DEMO_CLINIC], null, 2), "utf8");
+    // Read-only filesystem (e.g. Vercel). File fallback is dev-only.
   }
 }
 
 async function readFileClinics(): Promise<ClinicConfig[]> {
-  await ensureFile();
   try {
     const parsed = JSON.parse(await fs.readFile(CLINICS_FILE, "utf8"));
     const list = Array.isArray(parsed) ? parsed : [];

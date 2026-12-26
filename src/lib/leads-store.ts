@@ -101,18 +101,21 @@ function toDbCore(lead: Lead) {
 }
 
 async function ensureStore() {
-  await fs.mkdir(DATA_DIR, { recursive: true });
   try {
-    await fs.access(DATA_FILE);
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    try {
+      await fs.access(DATA_FILE);
+    } catch {
+      await fs.writeFile(DATA_FILE, "[]", "utf8");
+    }
   } catch {
-    await fs.writeFile(DATA_FILE, "[]", "utf8");
+    // Read-only filesystem (e.g. Vercel). File fallback is dev-only.
   }
 }
 
 async function readLeadsFile(): Promise<Lead[]> {
-  await ensureStore();
-  const raw = await fs.readFile(DATA_FILE, "utf8");
   try {
+    const raw = await fs.readFile(DATA_FILE, "utf8");
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed.map(normalizeLead) : [];
   } catch {

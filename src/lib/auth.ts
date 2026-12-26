@@ -71,12 +71,20 @@ function safeEqual(a: string, b: string): boolean {
   return crypto.timingSafeEqual(ba, bb);
 }
 
+function matches(input: string, configured: string | null): boolean {
+  if (!configured) return false;
+  if (safeEqual(input, configured)) return true;
+  const trimmedConfigured = configured.trim();
+  if (trimmedConfigured !== configured && safeEqual(input, trimmedConfigured)) return true;
+  return false;
+}
+
 export function authenticatePassword(password: string): Role | null {
   const { admin, clinic } = getPasswords();
-  let matched: Role | null = null;
-  if (admin && safeEqual(password, admin)) matched = "admin";
-  if (clinic && safeEqual(password, clinic)) matched = "clinic";
-  return matched;
+  // Prefer admin when passwords are identical.
+  if (matches(password, admin)) return "admin";
+  if (matches(password, clinic)) return "clinic";
+  return null;
 }
 
 export async function getSession(): Promise<Session | null> {
