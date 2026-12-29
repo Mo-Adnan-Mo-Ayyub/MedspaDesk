@@ -1021,5 +1021,20 @@
     "source": "volume-send",
     "evidence_url": "https://www.legacymedspa.com/",
     "messageId": "<202612292049.15088702001@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:51:14.269Z",
+    "scheduled_for": "2026-12-29T20:51:14.269Z",
+    "lead_id": "VOL-026",
+    "clinic_name": "Kennesaw Botox Clinic",
+    "city": "Kennesaw",
+    "state": "GA",
+    "to": "info@viva-atlanta.com",
+    "template": "volume300",
+    "subject": "Who answers Kennesaw Botox Clinic's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://viva-atlanta.com/botox/",
+    "messageId": "<202612292050.21938034181@smtp-relay.mailin.fr>"
   }
 ]
