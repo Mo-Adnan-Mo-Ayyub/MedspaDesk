@@ -1006,5 +1006,20 @@
     "source": "volume-send",
     "evidence_url": "https://juliekimbrows.com/vive-med-spa",
     "messageId": "<202612292048.35730061692@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:50:13.293Z",
+    "scheduled_for": "2026-12-29T20:50:13.293Z",
+    "lead_id": "VOL-025",
+    "clinic_name": "Legacy Med Spa",
+    "city": "Sugar Hill",
+    "state": "GA",
+    "to": "info@legacymedspa.com",
+    "template": "volume300",
+    "subject": "Who answers Legacy Med Spa's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://www.legacymedspa.com/",
+    "messageId": "<202612292049.15088702001@smtp-relay.mailin.fr>"
   }
 ]
