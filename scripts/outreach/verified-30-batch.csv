@@ -1,0 +1,391 @@
+lead_id,clinic_name,city,state,front_desk_email,website_url,evidence_url,tier,status,subject,email_body,verified_source,evidence
+V30-001,Austin Med Spa,Austin,TX,,https://austinmedspa.com/contact,https://austinmedspa.com/contact,A,ready,Quick question about Austin Med Spa's after-hours consult requests,"Hi Austin Med Spa team — I came across Austin Med Spa (Austin, TX) and noticed independently owned since 2004 with Botox, dermal fillers, PicoSure laser, HydraFacial and Emsculpt. I also saw closed Saturday and Sunday, with weekday hours 9:00 AM–5:00 PM.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Austin Med Spa version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://austinmedspa.com/contact,"independently owned since 2004 with Botox, dermal fillers, PicoSure laser, HydraFacial and Emsculpt | closed Saturday and Sunday, with weekday hours 9:00 AM–5:00 PM"
+V30-002,Fresh Aesthetics,Austin,TX,,https://westlakefreshaesthetics.com/,https://westlakefreshaesthetics.com/,A,ready,Quick question about Fresh Aesthetics's after-hours consult requests,"Hi Fresh Aesthetics team — I came across Fresh Aesthetics (Austin, TX) and noticed offers injectables, Sculptra, PRP and medical weight loss (semaglutide/tirzepatide). I also saw sends online booking through PatientNow with no visible live chat for after-hours questions.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Fresh Aesthetics version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://westlakefreshaesthetics.com/,"offers injectables, Sculptra, PRP and medical weight loss (semaglutide/tirzepatide) | sends online booking through PatientNow with no visible live chat for after-hours questions"
+V30-003,Piel Aesthetics,Austin,TX,,http://pielaesthetics.net/,http://pielaesthetics.net/,A,ready,Quick question about Piel Aesthetics's after-hours consult requests,"Hi Piel Aesthetics team — I came across Piel Aesthetics (Austin, TX) and noticed specializes in Botox, fillers and the Skinny Shot. I also saw publishes a free virtual consultation alongside online booking.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Piel Aesthetics version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",http://pielaesthetics.net/,"specializes in Botox, fillers and the Skinny Shot | publishes a free virtual consultation alongside online booking"
+V30-004,Modern Beauty,Austin,TX,,https://www.modernbeautyatx.com/,https://www.modernbeautyatx.com/,A,ready,Quick question about Modern Beauty's after-hours consult requests,"Hi Modern Beauty team — I came across Modern Beauty (Austin, TX) and noticed led by RN founders Leslie Laverty and Melissa Petterson, focused on Botox/Dysport, fillers and PRP. I also saw closed Tuesday, Saturday and Sunday, and open 9:00 AM–4:00 PM the other days.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Modern Beauty version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://www.modernbeautyatx.com/,"led by RN founders Leslie Laverty and Melissa Petterson, focused on Botox/Dysport, fillers and PRP | closed Tuesday, Saturday and Sunday, and open 9:00 AM–4:00 PM the other days"
+V30-005,Beautiful Day Med Spa,Bee Cave,TX,,https://beautifuldaymedspa.com/,https://beautifuldaymedspa.com/,A,ready,Quick question about Beautiful Day Med Spa's after-hours consult requests,"Hi Beautiful Day Med Spa team — I came across Beautiful Day Med Spa (Bee Cave, TX) and noticed focuses on Botox, wrinkle relaxers and fillers. I also saw notes that earlier or later hours can be accommodated upon request, which suggests scheduling friction after hours.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Beautiful Day Med Spa version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://beautifuldaymedspa.com/,"focuses on Botox, wrinkle relaxers and fillers | notes that earlier or later hours can be accommodated upon request, which suggests scheduling friction after hours"
+V30-006,Dang Aesthetics Med Spa,Austin,TX,,http://dangaesthetics.com/,http://dangaesthetics.com/,A,ready,Quick question about Dang Aesthetics Med Spa's after-hours consult requests,"Hi Dang Aesthetics Med Spa team — I came across Dang Aesthetics Med Spa (Austin, TX) and noticed boutique facial aesthetics practice offering Botox/Dysport, filler, Sculptra, PRP/PRF and PDO thread lift. I also saw lists weekday-only hours (Monday–Friday 9:30 AM–5:30 PM).
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Dang Aesthetics Med Spa version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",http://dangaesthetics.com/,"boutique facial aesthetics practice offering Botox/Dysport, filler, Sculptra, PRP/PRF and PDO thread lift | lists weekday-only hours (Monday–Friday 9:30 AM–5:30 PM)"
+V30-007,Simple Radiance Medspa,Austin,TX,,http://simpleradiancemedspa.com/,http://simpleradiancemedspa.com/,A,ready,Quick question about Simple Radiance Medspa's after-hours consult requests,"Hi Simple Radiance Medspa team — I came across Simple Radiance Medspa (Austin, TX) and noticed offers Botox, Dysport, Daxxify, Restylane, Juvederm and Emsculpt. I also saw publishes online booking and no visible live chat for after-hours consult questions.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Simple Radiance Medspa version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",http://simpleradiancemedspa.com/,"offers Botox, Dysport, Daxxify, Restylane, Juvederm and Emsculpt | publishes online booking and no visible live chat for after-hours consult questions"
+V30-008,Calia Wellness & Aesthetics,Austin,TX,,http://caliawellnessandaesthetics.com/,http://caliawellnessandaesthetics.com/,A,ready,Quick question about Calia Wellness & Aesthetics's after-hours consult requests,"Hi Calia Wellness & Aesthetics team — I came across Calia Wellness & Aesthetics (Austin, TX) and noticed private NP-led practice offering tox, filler, Sculptra and IV iron infusions. I also saw lists most days as by appointment with Thursday, Saturday and Sunday 10:00 AM–6:00 PM.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Calia Wellness & Aesthetics version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",http://caliawellnessandaesthetics.com/,"private NP-led practice offering tox, filler, Sculptra and IV iron infusions | lists most days as by appointment with Thursday, Saturday and Sunday 10:00 AM–6:00 PM"
+V30-009,Joliet Aesthetics Med Spa,Scottsdale,AZ,,http://jolietaestheticsmedspa.com/,http://jolietaestheticsmedspa.com/,A,ready,Quick question about Joliet Aesthetics Med Spa's after-hours consult requests,"Hi Cindy — I came across Joliet Aesthetics Med Spa (Scottsdale, AZ) and noticed co-owned med spa offering Botox, Dysport, dermal fillers and laser skin rejuvenation. I also saw lists weekday-only hours (Monday–Friday 10:00 AM–5:00 PM).
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Joliet Aesthetics Med Spa version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",http://jolietaestheticsmedspa.com/,"co-owned med spa offering Botox, Dysport, dermal fillers and laser skin rejuvenation | lists weekday-only hours (Monday–Friday 10:00 AM–5:00 PM)"
+V30-010,Love Aesthetics & Wellness,Scottsdale,AZ,,https://www.loveaestheticswellness.com/,https://www.loveaestheticswellness.com/,A,ready,Quick question about Love Aesthetics & Wellness's after-hours consult requests,"Hi Cheryl — I came across Love Aesthetics & Wellness (Scottsdale, AZ) and noticed led by Cheryl Schaaf, FNP-BC, with Botox and dermal fillers. I also saw open Tuesday–Friday 10:00 AM–6:00 PM, Saturday 10:00 AM–2:00 PM, closed Sunday.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Love Aesthetics & Wellness version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://www.loveaestheticswellness.com/,"led by Cheryl Schaaf, FNP-BC, with Botox and dermal fillers | open Tuesday–Friday 10:00 AM–6:00 PM, Saturday 10:00 AM–2:00 PM, closed Sunday"
+V30-011,Scottsdale Med Spa,Scottsdale,AZ,,https://scottsdalemedspa.beauty/contact,https://scottsdalemedspa.beauty/contact,A,ready,Quick question about Scottsdale Med Spa's after-hours consult requests,"Hi Scottsdale Med Spa team — I came across Scottsdale Med Spa (Scottsdale, AZ) and noticed Old Town Scottsdale med spa with injectables, lasers and facials. I also saw closed Sunday and Monday, open Tuesday–Saturday 9:30 AM–6:00 PM.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Scottsdale Med Spa version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://scottsdalemedspa.beauty/contact,"Old Town Scottsdale med spa with injectables, lasers and facials | closed Sunday and Monday, open Tuesday–Saturday 9:30 AM–6:00 PM"
+V30-012,Institute of Aesthetics,Scottsdale,AZ,,http://www.instituteofaesthetics.com/,http://www.instituteofaesthetics.com/,A,ready,Quick question about Institute of Aesthetics's after-hours consult requests,"Hi Jennifer — I came across Institute of Aesthetics (Scottsdale, AZ) and noticed under clinical leadership of Jennifer Prince, FNP-C, focusing on Botox, Dysport, fillers and Sculptra. I also saw uses an anatomy-based consultation model where after-hours visitors have questions before booking.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Institute of Aesthetics version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",http://www.instituteofaesthetics.com/,"under clinical leadership of Jennifer Prince, FNP-C, focusing on Botox, Dysport, fillers and Sculptra | uses an anatomy-based consultation model where after-hours visitors have questions before booking"
+V30-013,Skin Savvy Aesthetics,Scottsdale,AZ,,https://skinsavvyscottsdale.com/,https://skinsavvyscottsdale.com/,A,ready,Quick question about Skin Savvy Aesthetics's after-hours consult requests,"Hi Skin Savvy Aesthetics team — I came across Skin Savvy Aesthetics (Scottsdale, AZ) and noticed offers Botox, Dysport, dermal fillers and laser treatments. I also saw open Monday–Friday 9:30 AM–6:00 PM and closed Saturday and Sunday.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Skin Savvy Aesthetics version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://skinsavvyscottsdale.com/,"offers Botox, Dysport, dermal fillers and laser treatments | open Monday–Friday 9:30 AM–6:00 PM and closed Saturday and Sunday"
+V30-014,Esthetic Solutions,Scottsdale,AZ,,https://estheticsolutions.com/,https://estheticsolutions.com/,A,ready,Quick question about Esthetic Solutions's after-hours consult requests,"Hi Emily — I came across Esthetic Solutions (Scottsdale, AZ) and noticed led by Emily Tryon, RN, specializing in Botox, fillers, Sculptra, weight management and peptide therapy. I also saw lists Tuesday–Friday 9:00 AM–5:00 PM hours and a ""request an appointment"" contact flow.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Esthetic Solutions version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://estheticsolutions.com/,"led by Emily Tryon, RN, specializing in Botox, fillers, Sculptra, weight management and peptide therapy | lists Tuesday–Friday 9:00 AM–5:00 PM hours and a ""request an appointment"" contact flow"
+V30-015,R3 Anti-Aging & Medspa Scottsdale,Scottsdale,AZ,,https://r3antiaging.com/scottsdale,https://r3antiaging.com/scottsdale,A,ready,Quick question about R3 Anti-Aging & Medspa Scottsdale's after-hours consult requests,"Hi Debbie — I came across R3 Anti-Aging & Medspa Scottsdale (Scottsdale, AZ) and noticed physician-supervised Botox, dermal fillers and PRP led by founder Debbie Greene. I also saw open Monday–Friday 9:00 AM–5:00 PM and closed Saturday and Sunday.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a R3 Anti-Aging & Medspa Scottsdale version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://r3antiaging.com/scottsdale,"physician-supervised Botox, dermal fillers and PRP led by founder Debbie Greene | open Monday–Friday 9:00 AM–5:00 PM and closed Saturday and Sunday"
+V30-016,Blue Divine Aesthetics,Atlanta,GA,,http://www.bluedivine.com/,http://www.bluedivine.com/,A,ready,Quick question about Blue Divine Aesthetics's after-hours consult requests,"Hi Kalen — I came across Blue Divine Aesthetics (Atlanta, GA) and noticed founder/CEO Kalen Wheeler with NP Ashley handling weight loss and facial aesthetics. I also saw separates general questions from appointment requests across two published email addresses.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Blue Divine Aesthetics version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",http://www.bluedivine.com/,founder/CEO Kalen Wheeler with NP Ashley handling weight loss and facial aesthetics | separates general questions from appointment requests across two published email addresses
+V30-017,VIVA MD,Atlanta,GA,,https://vivamd.org/,https://vivamd.org/,A,ready,Quick question about VIVA MD's after-hours consult requests,"Hi VIVA MD team — I came across VIVA MD (Atlanta, GA) and noticed owned by Dr. Mehwish K. Khan, personally guiding Botox, Dysport, Letybo, Jeuveau and fillers. I also saw lists clinic hours Monday–Friday 10:00 AM–5:00 PM.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a VIVA MD version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://vivamd.org/,"owned by Dr. Mehwish K. Khan, personally guiding Botox, Dysport, Letybo, Jeuveau and fillers | lists clinic hours Monday–Friday 10:00 AM–5:00 PM"
+V30-018,OBNoxious Beauty MedSpa,Atlanta,GA,,https://obnoxiousbeauty.com/,https://obnoxiousbeauty.com/,A,ready,Quick question about OBNoxious Beauty MedSpa's after-hours consult requests,"Hi Nici — I came across OBNoxious Beauty MedSpa (Atlanta, GA) and noticed owned by Nici Collins with medical weight loss, injectables and dermatology visits. I also saw Buckhead med spa where prospective clients compare options online before calling.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a OBNoxious Beauty MedSpa version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://obnoxiousbeauty.com/,"owned by Nici Collins with medical weight loss, injectables and dermatology visits | Buckhead med spa where prospective clients compare options online before calling"
+V30-019,SkinEthics MedSpa,Atlanta,GA,,https://skinethicsmedspa.com/services/injectables/botox,https://skinethicsmedspa.com/services/injectables/botox,A,ready,Quick question about SkinEthics MedSpa's after-hours consult requests,"Hi SkinEthics MedSpa team — I came across SkinEthics MedSpa (Atlanta, GA) and noticed offers complimentary consultations for Botox and injectables. I also saw routes appointment requests through a third-party booking portal rather than instant chat.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a SkinEthics MedSpa version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://skinethicsmedspa.com/services/injectables/botox,offers complimentary consultations for Botox and injectables | routes appointment requests through a third-party booking portal rather than instant chat
+V30-020,ELLEMES Medical Spa,Atlanta,GA,,https://ellemesmedspa.com/,https://ellemesmedspa.com/,A,ready,Quick question about ELLEMES Medical Spa's after-hours consult requests,"Hi ELLEMES Medical Spa team — I came across ELLEMES Medical Spa (Atlanta, GA) and noticed publishes Botox from $13/unit and dermal filler from $750. I also saw closed Sunday, Saturday by appointment only, with weekday hours ending 5:00–7:00 PM.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a ELLEMES Medical Spa version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://ellemesmedspa.com/,"publishes Botox from $13/unit and dermal filler from $750 | closed Sunday, Saturday by appointment only, with weekday hours ending 5:00–7:00 PM"
+V30-021,A Bless Beauty,Atlanta,GA,,https://ablessbeauty.com/contact-us,https://ablessbeauty.com/contact-us,A,ready,Quick question about A Bless Beauty's after-hours consult requests,"Hi A Bless Beauty team — I came across A Bless Beauty (Atlanta, GA) and noticed Atlanta med spa and clinic offering aesthetic and wellness services. I also saw routes consult questions through a contact form, phone and email.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a A Bless Beauty version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://ablessbeauty.com/contact-us,"Atlanta med spa and clinic offering aesthetic and wellness services | routes consult questions through a contact form, phone and email"
+V30-022,Ecobel Med Spa,Atlanta,GA,,https://ecobelmedspa.com/,https://mindreach.ca/us/ga/atlanta/med-spa/ecobel-med-spa,A,ready,Quick question about Ecobel Med Spa's after-hours consult requests,"Hi Le — I came across Ecobel Med Spa (Atlanta, GA) and noticed founded by Le Yen with Botox, Dysport, Xeomin, fillers, PRP/PRF and medical weight loss. I also saw closed Monday and Sunday, open Tuesday–Saturday 10:00 AM–6:00 PM.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Ecobel Med Spa version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://mindreach.ca/us/ga/atlanta/med-spa/ecobel-med-spa,"founded by Le Yen with Botox, Dysport, Xeomin, fillers, PRP/PRF and medical weight loss | closed Monday and Sunday, open Tuesday–Saturday 10:00 AM–6:00 PM"
+V30-023,Voci MedSpa,Charlotte,NC,,https://www.vocimedspa.com/contact,https://www.vocimedspa.com/contact,A,ready,Quick question about Voci MedSpa's after-hours consult requests,"Hi Elaine — I came across Voci MedSpa (Charlotte, NC) and noticed Charlotte’s first medical spa, founded by owner Elaine Voci, BSN, serving clients since 1991. I also saw uses Meevo online booking and separate appointments@ / info@ email inboxes.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Voci MedSpa version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://www.vocimedspa.com/contact,"Charlotte’s first medical spa, founded by owner Elaine Voci, BSN, serving clients since 1991 | uses Meevo online booking and separate appointments@ / info@ email inboxes"
+V30-024,Skindulgence Medspa,Charlotte,NC,,https://www.skindulgencemedspa.com/contact,https://www.skindulgencemedspa.com/contact,A,ready,Quick question about Skindulgence Medspa's after-hours consult requests,"Hi Skindulgence Medspa team — I came across Skindulgence Medspa (Charlotte, NC) and noticed offers injectables, laser treatments and wellness support with personalized consultations. I also saw open Monday–Friday 9:00 AM–6:00 PM, second Saturday only, closed Sunday.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Skindulgence Medspa version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://www.skindulgencemedspa.com/contact,"offers injectables, laser treatments and wellness support with personalized consultations | open Monday–Friday 9:00 AM–6:00 PM, second Saturday only, closed Sunday"
+V30-025,Med Boutique,Charlotte,NC,,https://beautifycharlotte.com/,https://beautifycharlotte.com/,A,ready,Quick question about Med Boutique's after-hours consult requests,"Hi Janelle — I came across Med Boutique (Charlotte, NC) and noticed small business led by Janelle Ashley, PA-C, offering free consults and no package pressure. I also saw notes consults are free, which tends to drive after-hours questions from first-time visitors.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Med Boutique version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://beautifycharlotte.com/,"small business led by Janelle Ashley, PA-C, offering free consults and no package pressure | notes consults are free, which tends to drive after-hours questions from first-time visitors"
+V30-026,Genevieve & Co.,Charlotte,NC,,https://medspaclt.com/,https://medspaclt.com/,A,ready,Quick question about Genevieve & Co.'s after-hours consult requests,"Hi Genevieve — I came across Genevieve & Co. (Charlotte, NC) and noticed founded and owned by Genevieve Sears, PA-C, offering Botox, fillers, Sculptra, GLP-1 and peptide therapy. I also saw open Monday–Friday 10:00 AM–6:00 PM and closed Saturday and Sunday.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Genevieve & Co. version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://medspaclt.com/,"founded and owned by Genevieve Sears, PA-C, offering Botox, fillers, Sculptra, GLP-1 and peptide therapy | open Monday–Friday 10:00 AM–6:00 PM and closed Saturday and Sunday"
+V30-027,Plumped,Charlotte,NC,,https://plumpedclt.com/,https://mindreach.ca/us/nc/charlotte/med-spa/plumped,A,ready,Quick question about Plumped's after-hours consult requests,"Hi Kristin — I came across Plumped (Charlotte, NC) and noticed founded by Kristin Cabeda, MPAS, PA-C, a national injectable trainer, offering injectables, biostimulators and Morpheus8. I also saw after-hours visitors have to wait for the clinic to answer consult questions.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Plumped version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://mindreach.ca/us/nc/charlotte/med-spa/plumped,"founded by Kristin Cabeda, MPAS, PA-C, a national injectable trainer, offering injectables, biostimulators and Morpheus8 | after-hours visitors have to wait for the clinic to answer consult questions"
+V30-028,M2 Medical Spa & Wellness,Charlotte,NC,,https://www.m2medicalspaandwellness.com/,https://www.m2medicalspaandwellness.com/,A,ready,Quick question about M2 Medical Spa & Wellness's after-hours consult requests,"Hi M2 Medical Spa & Wellness team — I came across M2 Medical Spa & Wellness (Charlotte, NC) and noticed offers injectables, skincare and wellness services under a certified medical provider. I also saw uses a ""Get in Touch"" contact flow rather than an instant after-hours response.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a M2 Medical Spa & Wellness version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://www.m2medicalspaandwellness.com/,"offers injectables, skincare and wellness services under a certified medical provider | uses a ""Get in Touch"" contact flow rather than an instant after-hours response"
+V30-029,Aesthetic Philosophy,Charlotte,NC,,https://ncaestheticphilosophy.com/,https://ncaestheticphilosophy.com/,A,ready,Quick question about Aesthetic Philosophy's after-hours consult requests,"Hi Julie — I came across Aesthetic Philosophy (Charlotte, NC) and noticed concierge aesthetics and wellness practice founded by Julie Gallo, MMS, PA-C. I also saw offers Botox, advanced lasers and medical weight management, all consult-driven.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Aesthetic Philosophy version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",https://ncaestheticphilosophy.com/,"concierge aesthetics and wellness practice founded by Julie Gallo, MMS, PA-C | offers Botox, advanced lasers and medical weight management, all consult-driven"
+V30-030,Fanous MedSpa,Charlotte,NC,,http://fanousmedspa.com/,http://fanousmedspa.com/,A,ready,Quick question about Fanous MedSpa's after-hours consult requests,"Hi Dr. — I came across Fanous MedSpa (Charlotte, NC) and noticed physician-guided by Dr. Hany Farag, MD, offering Botox, Dysport, PRF and fillers. I also saw publishes online booking through Aesthetic Record plus a contact phone and email.
+
+I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+
+If useful, I can configure a Fanous MedSpa version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com
+
+Reply ""stop"" and I won't email again.",http://fanousmedspa.com/,"physician-guided by Dr. Hany Farag, MD, offering Botox, Dysport, PRF and fillers | publishes online booking through Aesthetic Record plus a contact phone and email"

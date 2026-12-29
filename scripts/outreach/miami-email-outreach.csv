@@ -1,0 +1,133 @@
+send_order,lead_id,clinic_name,city,to_email,owner_or_manager_name,subject,status,send_window_et,demo_url,email_body,personalization_evidence,instagram_url,instagram_handle,best_contact_channel,notes
+1,MS-007,Monaco MedSpa,Miami,officemanager@monacomedspa.com,Office Manager,Quick question about Monaco MedSpa’s after-hours consult requests,ready_after_test_confirmation,Mon 9:00 AM ET,https://medspa-desk.vercel.app/,"Hi Monaco MedSpa team — I noticed Monaco MedSpa lists Morpheus8/body contouring consults and has a published office manager contact, but I couldn’t find a booking engine or live chat on the site, so after-hours inquiries likely end up as calls/forms.
+
+I built a simple MedspaDesk demo for a med spa like yours: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads/recovered revenue. Your team still confirms the final slot (no fake auto-booking).
+
+If useful, I can configure a Monaco MedSpa version (services/hours/booking link) in 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com","a published office manager inbox, which is rare and useful | no booking engine and no chat on the site | Morpheus8 and body contouring, so consults are high ticket",https://instagram.com/monaco.medspa,monaco.medspa,email to office manager + IG DM,"Only lead with a published office manager address. Route the email there, not a general inbox."
+2,MS-002,No Filter Medical Spa,Miami,info@nofiltermedspa.com,Dr. Parandis Rahmani,No Filter Medical Spa website visitors after hours,ready_after_test_confirmation,Mon 9:12 AM ET,https://medspa-desk.vercel.app/,"Hi Dr. Rahmani / No Filter team — I checked nofiltermedicalspa.com and noticed the strong Brickell injectable menu and 242+ reviews, but the site appears to have one contact form with no booking engine or chat.
+
+I built a simple MedspaDesk demo that can answer common questions, capture booking requests (name, phone, service, preferred time), alert your team, and track after-hours leads/recovered revenue. Your team confirms the final appointment (no fake auto-booking).
+
+If helpful, I can configure a No Filter version in 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Open to taking a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com","their site has a single contact form and no booking engine at all | no chat widget in the source, on a physician-led injectables menu | 242 reviews at 4.9, a busy Brickell practice with no automated front door",https://instagram.com/nofiltermiami,nofiltermiami,email + IG DM,"Strongest fit in batch: no booking engine, no chat, high volume, named medical director."
+3,MS-018,The Beauty Clinic,Fort Lauderdale,info@thebeautyclinic.com,Dr. Lital Kathein,Missed after-hours consults at The Beauty Clinic?,ready_after_test_confirmation,Mon 9:24 AM ET,https://medspa-desk.vercel.app/,"Hi Dr. Kathein / Beauty Clinic team — I noticed The Beauty Clinic has 600+ reviews and a strong injectables menu, but the website looks form/phone-first with no booking engine or live chat visible.
+
+I built a simple MedspaDesk demo that can answer FAQs, capture booking requests (name, phone, service, preferred time), alert your team, and track after-hours leads/recovered revenue. Your team confirms the final slot (no fake auto-booking).
+
+If useful, I can configure a Beauty Clinic version (services/hours/booking link) and send a 30-second preview. Demo: {{demo_url}}
+
+Would you like to see it?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com","616 reviews at 5.0 with no booking engine on the site | no chat widget, so volume lands in a form and a phone line | Dr. Kathein's brand also has an Aventura Facebook page, so there may be a second location",https://instagram.com/thebeautyclinic.fl,thebeautyclinic.fl,email + IG DM,Second-highest review count in batch with no booking engine. Strong pilot candidate.
+4,MS-016,Timeless Beauty Aesthetics,Fort Lauderdale,michellebotoxqueen@gmail.com,Michelle,Quick idea for Timeless Beauty Aesthetics’ booking requests,ready_after_test_confirmation,Mon 9:36 AM ET,https://medspa-desk.vercel.app/,"Hi Michelle — I checked Timeless Beauty Aesthetics and noticed the “book” path goes to a Constant Contact page (not a real scheduler), and there’s no live chat for after-hours visitors.
+
+I built a simple MedspaDesk demo that captures booking requests (name, phone, service, preferred time), alerts you, and tracks after-hours leads/recovered revenue. You still confirm the final appointment (no fake auto-booking).
+
+If you want, I can configure a Timeless Beauty version in 10 minutes and send a 30-second preview. Demo: {{demo_url}}
+
+Want me to send it?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com","their book button goes to a Constant Contact page, not a real scheduler | the owner's inbox is published, so a personal email will land | 170 reviews at 4.9, injector-led brand",https://instagram.com/timelessbeautyaestheticsfl,timelessbeautyaestheticsfl,email (owner inbox),"Owner-direct email is a real advantage. Booking flow is genuinely broken, which is a strong hook."
+5,MS-013,The Fort Lauderdale MedSpa,Fort Lauderdale,caroline@thefortlauderdalemedspa.com,Caroline,After-hours weight loss/consult requests for Fort Lauderdale MedSpa,ready_after_test_confirmation,Mon 9:48 AM ET,https://medspa-desk.vercel.app/,"Hi Caroline / Fort Lauderdale MedSpa team — I noticed your menu includes weight loss/hormone and injectable programs and you use an Aesthetic Record booking link, but I didn’t see a live chat for after-hours questions.
+
+I built a simple MedspaDesk demo that answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads/recovered revenue. Your team confirms the final slot (no fake auto-booking).
+
+If helpful, I can configure a Fort Lauderdale MedSpa version and send a 30-second preview. Demo: {{demo_url}}
+
+Would that be useful?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com","a named staff inbox is published, so email reaches a person not a void | no chat widget on the site | 239 reviews at a perfect 5.0, Dr. Learn's practice",https://instagram.com/fortlauderdalemedspa,fortlauderdalemedspa,email (named staff inbox),Named individual inbox is the best email route in the Fort Lauderdale set.
+6,MS-010,Med Aesthetics Miami,Coral Gables,coralgables@medaestheticsmiami.com,Med Aesthetics Miami Team,Quick question about Med Aesthetics Miami’s after-hours leads,ready_after_test_confirmation,Mon 10:00 AM ET,https://medspa-desk.vercel.app/,"Hi Med Aesthetics Miami team — I noticed you have two locations and a lot of website forms/booking paths, but no live chat for after-hours visitors who have quick questions before booking.
+
+I built a simple MedspaDesk demo that answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads/recovered revenue. Your team confirms the final appointment (no fake auto-booking).
+
+If useful, I can configure a Coral Gables version (services/hours/booking link) and send a 30-second preview. Demo: {{demo_url}}
+
+Worth a quick look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com","eight separate forms on the homepage, which is a lot of places for a lead to stall | two location inboxes published, so they run multi-site operations | 449 reviews at 4.8 across two markets",https://instagram.com/medaestheticsmiami,medaestheticsmiami,email (location inbox),Best multi-location expansion candidate in Miami. Price at the higher tier.
+7,MS-014,The Aesthetic Ranch Medical Spa,Fort Lauderdale,info@theaestheticranch.com,The Aesthetic Ranch Team,After-hours GLP-1 consult requests for The Aesthetic Ranch,ready_after_test_confirmation,Mon 10:12 AM ET,https://medspa-desk.vercel.app/,"Hi Aesthetic Ranch team — I noticed your GLP-1/weight-loss and injectable services are consult-driven, but the site appears to rely on a contact form with no booking engine or live chat.
+
+I built a simple MedspaDesk demo that answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads/recovered revenue. Your team confirms the final slot (no fake auto-booking).
+
+If useful, I can configure an Aesthetic Ranch version and send a 30-second preview. Demo: {{demo_url}}
+
+Open to seeing it?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com","GLP-1 weight loss programs are their highest-ticket offer and need a consult conversation | no booking engine and no chat, contact form only | 79 reviews at 5.0, growing brand",https://instagram.com/the.aesthetic.ranch,the.aesthetic.ranch,email + IG DM,Weight-loss programs are the strongest ROI argument for this one.
+8,MS-001,Deluxe Med Spa Beauty,Miami,info@deluxemedspabeauty.com,Deluxe Med Spa Beauty Team,Quick question about Deluxe Med Spa Beauty’s after-hours injectable inquiries,queued_next,Tue batch (TBD),https://medspa-desk.vercel.app/,"Hi Deluxe Med Spa Beauty team — I noticed your injectable/Hydrafacial menu and Boulevard booking flow, but I didn’t see a live chat for after-hours questions before someone books.
+
+I built a simple MedspaDesk demo that answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads/recovered revenue. Your team confirms the final slot (no fake auto-booking).
+
+If helpful, I can configure a Deluxe Med Spa version and send a 30-second preview. Demo: {{demo_url}}
+
+Would you like to see it?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com","their booking runs on a Boulevard widget embedded in a WordPress site | no chat widget anywhere in the page source, so an after-hours injectable enquiry has nowhere to go but a form | 294 Google reviews at 4.9 with a full injectables and laser menu",https://instagram.com/deluxemedspabeauty,deluxemedspabeauty,email + IG DM,"Boulevard widget confirmed in source. Email is a general inbox, no named decision maker yet."
+9,MS-003,Bella Vida Aesthetics & Wellness,Miami,info@bellavidaaesthetics.com,Bella Vida Aesthetics Team,After-hours Sculptra/consult requests for Bella Vida Aesthetics,queued_next,Tue batch (TBD),https://medspa-desk.vercel.app/,"Hi Bella Vida Aesthetics team — I noticed your Sculptra/threads/IV menu and that booking is on a separate Aesthetic Record page, with no live chat for after-hours questions.
+
+I built a simple MedspaDesk demo that answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads/recovered revenue. Your team confirms the final slot (no fake auto-booking).
+
+If useful, I can configure a Bella Vida version and send a 30-second preview. Demo: {{demo_url}}
+
+Want to take a look?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com","booking lives on an Aesthetic Record subdomain, a separate site from their own | no chat widget detected, so a 9pm Sculptra enquiry has no path except the booking portal | 172 reviews at 4.9 with a regenerative and IV therapy menu",https://instagram.com/officialbellavidaaesthetics,officialbellavidaaesthetics,email + IG DM,"Regenerative/IV positioning means higher ticket, good pilot ROI story."
+10,MS-004,LUX MedSpa Brickell,Miami,info@luxmedspabrickell.com,LUX MedSpa Brickell Team,Handling after-hours inquiries for LUX MedSpa Brickell,queued_next,Tue batch (TBD),https://medspa-desk.vercel.app/,"Hi LUX MedSpa Brickell team — with 2,000+ reviews and a busy Brickell location, I’m guessing after-hours questions come in often. I didn’t see a live chat on the site (booking goes to Mangomint).
+
+I built a simple MedspaDesk demo that answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads/recovered revenue. Your team confirms the final slot (no fake auto-booking).
+
+If helpful, I can configure a LUX Brickell version and send a 30-second preview. Demo: {{demo_url}}
+
+Would that be useful?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com","2,331 Google reviews at a perfect 5.0, the highest volume in this batch | Mangomint handles booking and there is no chat widget on the site | day-spa and med-spa mix, so weekend enquiry spikes are likely",https://instagram.com/luxmedspabrickell,luxmedspabrickell,email + IG DM,"Highest review count in batch. Ticket lower than injectables-only clinics, so pitch volume recovery."
+11,MS-008,Novaskin Med Spa & Laser Center,Miami,info.novamedspa@gmail.com,Novaskin Team,Quick question about Novaskin Med Spa’s after-hours leads,queued_next,Tue batch (TBD),https://medspa-desk.vercel.app/,"Hi Novaskin team — I noticed you offer laser/Hydrafacial/injectable services and booking goes to Vagaro, but there’s no live chat for after-hours questions.
+
+I built a simple MedspaDesk demo that answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads/recovered revenue. Your team confirms the final slot (no fake auto-booking).
+
+If useful, I can configure a Novaskin version and send a 30-second preview. Demo: {{demo_url}}
+
+Want to see it?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com","uses a Gmail address for business contact, so it is a lean team | 46 reviews means they are still building volume and every lead counts more | Vagaro handles booking and there is no chat widget",https://instagram.com/novaskin_miami,novaskin_miami,email,Under 50 reviews so the volume point is not earned. Good pilot candidate on price sensitivity.
+12,MS-011,Alicia Med Spa,Miami,aliciamedspa11@gmail.com,Alicia Med Spa Team,After-hours Emsculpt/consult requests for Alicia Med Spa,queued_next,Tue batch (TBD),https://medspa-desk.vercel.app/,"Hi Alicia Med Spa team — I noticed you offer Emsculpt/body contouring and you’re open Sundays, but the site has no live chat for after-hours questions (booking appears to go through Vagaro).
+
+I built a simple MedspaDesk demo that answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads/recovered revenue. Your team confirms the final slot (no fake auto-booking).
+
+If helpful, I can configure an Alicia Med Spa version and send a 30-second preview. Demo: {{demo_url}}
+
+Open to seeing it?
+
+Adnan
+MedspaDesk
+moadnanmoayyub@gmail.com",open Sundays but no chat or instant reply on the site | Emsculpt and body contouring packages are high ticket and need a consult conversation | 166 reviews at 4.7,https://instagram.com/aliciamedspa,aliciamedspa,email,"Gmail inbox, lean operation."
