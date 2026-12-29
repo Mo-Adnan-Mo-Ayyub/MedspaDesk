@@ -781,5 +781,20 @@
     "source": "volume-send",
     "evidence_url": "https://www.artavimedspa.com/",
     "messageId": "<202612292033.84178922022@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:34:48.344Z",
+    "scheduled_for": "2026-12-29T20:34:48.344Z",
+    "lead_id": "VOL-010",
+    "clinic_name": "Eclataz Medspa",
+    "city": "Phoenix",
+    "state": "AZ",
+    "to": "info@eclatazmedspa.com",
+    "template": "volume300",
+    "subject": "Who answers Eclataz Medspa's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://eclatazmedspa.com/",
+    "messageId": "<202612292034.61201150755@smtp-relay.mailin.fr>"
   }
 ]
