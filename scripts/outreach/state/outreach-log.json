@@ -1051,5 +1051,27 @@
     "source": "volume-send",
     "evidence_url": "https://zemmedspa.com/",
     "messageId": "<202612292051.99756869981@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T21:42:29.880Z",
+    "lead_id": "V30-018",
+    "clinic_name": "OBNoxious Beauty MedSpa",
+    "to": "info@obnoxiousbeauty.com",
+    "template": "day1",
+    "subject": "Who answers OBNoxious Beauty MedSpa's site at 9 PM?",
+    "status": "failed",
+    "source": "autopilot",
+    "error": "BREVO_API_KEY / BREVO_SENDER_EMAIL missing"
+  },
+  {
+    "at": "2026-12-29T21:42:30.982Z",
+    "lead_id": "V30-022",
+    "clinic_name": "Ecobel Med Spa",
+    "to": "info@ecobelmedspa.com",
+    "template": "day1",
+    "subject": "Who answers Ecobel Med Spa's site at 9 PM?",
+    "status": "failed",
+    "source": "autopilot",
+    "error": "BREVO_API_KEY / BREVO_SENDER_EMAIL missing"
   }
 ]
