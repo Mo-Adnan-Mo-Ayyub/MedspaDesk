@@ -273,18 +273,7 @@
     "messageId": "<202612291446.71994352862@smtp-relay.mailin.fr>"
   },
   {
-    "at": "2026-12-29T20:07:19.427Z",
-    "lead_id": "V30-017",
-    "clinic_name": "VIVA MD",
-    "to": "info@vivamdclinic.com",
-    "template": "day1",
-    "subject": "Quick question about VIVA MD's after-hours consult requests",
-    "status": "queued",
-    "source": "local-batch",
-    "queued_at": "2026-12-29T14:49:24.959Z"
-  },
-  {
-    "at": "2026-12-29T20:07:19.427Z",
+    "at": "2026-12-29T20:23:51.198Z",
     "lead_id": "V30-018",
     "clinic_name": "OBNoxious Beauty MedSpa",
     "to": "info@obnoxiousbeauty.com",
@@ -295,7 +284,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:07:19.427Z",
+    "at": "2026-12-29T20:23:51.198Z",
     "lead_id": "V30-019",
     "clinic_name": "SkinEthics MedSpa",
     "to": "info@skinethicsmedspa.com",
@@ -306,7 +295,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:07:19.427Z",
+    "at": "2026-12-29T20:23:51.198Z",
     "lead_id": "V30-020",
     "clinic_name": "ELLEMES Medical Spa",
     "to": "info@ellemesmedspa.com",
@@ -317,7 +306,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:07:19.427Z",
+    "at": "2026-12-29T20:23:51.198Z",
     "lead_id": "V30-021",
     "clinic_name": "A Bless Beauty",
     "to": "info@ablessbeauty.com",
@@ -328,7 +317,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:07:19.427Z",
+    "at": "2026-12-29T20:23:51.198Z",
     "lead_id": "V30-022",
     "clinic_name": "Ecobel Med Spa",
     "to": "info@ecobelmedspa.com",
@@ -339,7 +328,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:07:19.427Z",
+    "at": "2026-12-29T20:23:51.198Z",
     "lead_id": "V30-023",
     "clinic_name": "Voci MedSpa",
     "to": "info@vocimedspa.com",
@@ -350,7 +339,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:07:19.427Z",
+    "at": "2026-12-29T20:23:51.198Z",
     "lead_id": "V30-024",
     "clinic_name": "Skindulgence Medspa",
     "to": "info@skindulgencemedspa.com",
@@ -361,7 +350,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:07:19.427Z",
+    "at": "2026-12-29T20:23:51.198Z",
     "lead_id": "V30-025",
     "clinic_name": "Med Boutique",
     "to": "info@beautifycharlotte.com",
@@ -372,7 +361,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:07:19.427Z",
+    "at": "2026-12-29T20:23:51.198Z",
     "lead_id": "V30-026",
     "clinic_name": "Genevieve & Co.",
     "to": "hello@medspaclt.com",
@@ -383,7 +372,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:07:19.427Z",
+    "at": "2026-12-29T20:23:51.198Z",
     "lead_id": "V30-027",
     "clinic_name": "Plumped",
     "to": "hello@plumpedclt.com",
@@ -394,7 +383,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:07:19.427Z",
+    "at": "2026-12-29T20:23:51.198Z",
     "lead_id": "V30-028",
     "clinic_name": "M2 Medical Spa & Wellness",
     "to": "info@m2medicalspaandwellness.com",
@@ -405,7 +394,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:07:19.427Z",
+    "at": "2026-12-29T20:23:51.198Z",
     "lead_id": "V30-029",
     "clinic_name": "Aesthetic Philosophy",
     "to": "julie@ncaestheticphilosophy.com",
@@ -416,7 +405,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:07:19.427Z",
+    "at": "2026-12-29T20:23:51.198Z",
     "lead_id": "V30-030",
     "clinic_name": "Fanous MedSpa",
     "to": "info@fanousmedspa.com",
@@ -616,5 +605,76 @@
     "source": "volume-send",
     "evidence_url": "https://ra-tx.com/",
     "messageId": "<202612292014.54332707056@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:16:56.618Z",
+    "scheduled_for": "2026-12-29T20:16:56.618Z",
+    "lead_id": "VOL-002",
+    "clinic_name": "Natural Balance Aesthetics",
+    "city": "Houston",
+    "state": "TX",
+    "to": "info@naturalbalancehtx.com",
+    "template": "volume300",
+    "subject": "Who answers Natural Balance Aesthetics's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://naturalbalancehouston.com/",
+    "messageId": "<202612292016.92640726939@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:18:00.637Z",
+    "scheduled_for": "2026-12-29T20:17:59.880Z",
+    "lead_id": "V30-017",
+    "clinic_name": "VIVA MD",
+    "to": "info@vivamdclinic.com",
+    "template": "day1",
+    "subject": "Who answers VIVA MD's site at 9 PM?",
+    "status": "sent",
+    "messageId": "<202612292017.58283673021@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:18:57.376Z",
+    "scheduled_for": "2026-12-29T20:18:57.376Z",
+    "lead_id": "VOL-003",
+    "clinic_name": "Med Spasdallas",
+    "city": "Dallas",
+    "state": "TX",
+    "to": "info@dallaslaserfacial.com",
+    "template": "volume300",
+    "subject": "Who answers Med Spasdallas's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://medspasdallas.com/faq/",
+    "messageId": "<202612292018.84539284279@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:22:19.573Z",
+    "scheduled_for": "2026-12-29T20:22:19.573Z",
+    "lead_id": "VOL-004",
+    "clinic_name": "Rejuvé",
+    "city": "Montgomery",
+    "state": "TX",
+    "to": "info@rejuvemedspatx.com",
+    "template": "volume300",
+    "subject": "Who answers Rejuvé's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://rejuvemedspatx.com/contact/",
+    "messageId": "<202612292021.12364428460@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:23:20.539Z",
+    "scheduled_for": "2026-12-29T20:23:20.539Z",
+    "lead_id": "VOL-005",
+    "clinic_name": "My Skinup",
+    "city": "Miami",
+    "state": "FL",
+    "to": "info@myskinup.com",
+    "template": "volume300",
+    "subject": "Who answers My Skinup's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://myskinup.com/",
+    "messageId": "<202612292023.97561821011@smtp-relay.mailin.fr>"
   }
 ]
