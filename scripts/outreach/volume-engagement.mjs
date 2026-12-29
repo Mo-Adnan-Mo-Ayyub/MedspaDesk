@@ -69,7 +69,7 @@ async function main() {
       if (e.date && e.date > cur.lastAt) cur.lastAt = e.date;
       engaged.set(em, cur);
     }
-    if (['hardBounce', 'softBounce', 'spam', 'blocked', 'invalid'].includes(e.event)) bounced.add(em);
+    if (['hardBounce', 'softBounce', 'hardBounces', 'softBounces', 'spam', 'blocked', 'invalid', 'unsubscribed'].includes(e.event)) bounced.add(em);
   }
 
   // Auto-suppress bounces/spam reports in both suppression files
@@ -103,6 +103,58 @@ async function main() {
 
   const head = ['lead_id','clinic_name','email','city','state','phone','website_url','evidence_url','opened','proxy_open','clicked','first_event_at','last_event_at','priority'];
   fs.writeFileSync(OUT_CSV, [head.join(','), ...rows.map(r => head.map(h => esc(r[h])).join(','))].join('\n') + '\n');
+
+  // Merge engaged volume leads into the single prioritized warm-call sheet
+  const warmPath = path.join(ROOT, 'scripts/outreach/warm-call-list.csv');
+  const existing = fs.existsSync(warmPath) ? fs.readFileSync(warmPath, 'utf8').trim().split(/\r?\n/) : [];
+  const warmHead = existing[0] || 'email,lead_id,clinic_name,city,phone,owner_or_manager_name,score,hook_1,clicked';
+  const seenWarm = new Set();
+  const merged = [warmHead];
+  const pushRow = (obj) => {
+    const e = norm(obj.email);
+    if (!e || seenWarm.has(e) || supp.has(e)) return;
+    seenWarm.add(e);
+    merged.push(warmHead.split(',').map(h => esc(obj[h] ?? '')).join(','));
+  };
+  // Proper CSV row parser (handles quoted fields containing commas)
+  const parseCsvLine = (line) => {
+    const out = []; let cur = ''; let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (c === '"') {
+        if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+        else inQuotes = !inQuotes;
+      } else if (c === ',' && !inQuotes) { out.push(cur); cur = ''; }
+      else cur += c;
+    }
+    out.push(cur);
+    return out;
+  };
+  // Keep existing rows first, then volume engaged (clicked first)
+  for (let i = 1; i < existing.length; i++) {
+    const cols = parseCsvLine(existing[i]);
+    pushRow(Object.fromEntries(warmHead.split(',').map((h, j) => [h, cols[j] || ''])));
+  }
+  for (const r of rows) pushRow({ ...r, clicked: r.clicked ? 'yes' : '', score: r.clicked ? 100 : 50 });
+  fs.writeFileSync(warmPath, merged.join('\n') + '\n');
+
+  // Promote engaged addresses into the prioritized verified-leads pool used by follow-up tooling
+  const verifiedOut = path.join(ROOT, 'scripts/outreach/engaged-verified-leads.json');
+  const promoted = rows.map(r => ({
+    lead_id: r.lead_id, clinic_name: r.clinic_name, city: r.city, state: r.state,
+    email: r.email, phone: r.phone || '', website_url: r.website_url || '',
+    evidence_url: r.evidence_url || '', owner: 'unknown',
+    score: r.clicked === 'yes' ? 100 : 80,
+    tier: r.clicked === 'yes' ? 'A' : 'B',
+    hook_1: r.clicked === 'yes'
+      ? 'Clicked our 300-test email — highest-intent engagement signal; call first.'
+      : 'Opened our 300-test email — warm interest signal; call before cold leads.',
+    hook_2: 'Published public contact email verified via clinic page source.',
+    clicked: r.clicked === 'yes', opened: r.opened === 'yes' || r.proxy_open === 'yes',
+    first_event_at: r.firstAt || r.first_event_at, last_event_at: r.lastAt || r.last_event_at,
+    source_file: 'engaged-300.csv', status: 'ready'
+  }));
+  writeJson(verifiedOut, promoted);
 
   const volumeEvents = {};
   for (const e of events) if (volumeEmails.has(norm(e.email))) volumeEvents[e.event] = (volumeEvents[e.event] || 0) + 1;

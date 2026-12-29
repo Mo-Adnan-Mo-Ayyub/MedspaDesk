@@ -81,7 +81,12 @@ const seeds = fs.readFileSync(SEEDS, 'utf8').split(/\r?\n/).map(s => s.trim()).f
 const hintByHost = new Map();
 for (const s of seeds) if (s.city && !hintByHost.has(s.host)) hintByHost.set(s.host, s);
 
-const rows = JSON.parse(fs.readFileSync(JSON_PATH, 'utf8'));
+// Addresses extracted from Wix/JS bundles that are not actually published on the clinic page
+const BLOCKED_EMAILS = new Set(['issilbeautyspa@gmail.com']);
+const rawRows = JSON.parse(fs.readFileSync(JSON_PATH, 'utf8'));
+const rows = rawRows.filter(r => /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(r.email || '')
+  && !r.email.includes('%') && !r.email.includes(':') && !BLOCKED_EMAILS.has(String(r.email).toLowerCase()));
+const removed = rawRows.length - rows.length;
 let fixedEntities = 0, filledCity = 0, named = 0;
 for (const r of rows) {
   for (const k of Object.keys(r)) {
@@ -110,5 +115,5 @@ fs.writeFileSync(JSON_PATH, JSON.stringify(rows, null, 2) + '\n');
 const head = ['lead_id','display_name','clinic_name','city','state','email','phone','website_url','evidence_url','evidence','verified_source'];
 const esc = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; };
 fs.writeFileSync(CSV_PATH, [head.join(','), ...rows.map(r => head.map(h => esc(r[h])).join(','))].join('\n') + '\n');
-console.log(JSON.stringify({ rows: rows.length, fixedEntities, filledCity, named,
+console.log(JSON.stringify({ rows: rows.length, removed, fixedEntities, filledCity, named,
   stillNoCity: rows.filter(r => !r.city).length, stillNoPhone: rows.filter(r => !r.phone).length }, null, 2));

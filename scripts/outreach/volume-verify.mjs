@@ -34,11 +34,15 @@ const stripHtml = h => h.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<st
   .replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
 function emailsFrom(html, text) {
   const found = new Set();
-  for (const m of html.matchAll(/mailto:([^\s"'<>?&]+)/gi)) found.add(m[1].trim().replace(/\.$/,''));
+  for (const m of html.matchAll(/mailto:([^\s"'<>?&]+)/gi)) {
+    const raw = m[1].trim().replace(/\.$/, '');
+    try { found.add(decodeURIComponent(raw)); } catch { found.add(raw); }
+  }
   for (const m of text.matchAll(/\b([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})\b/gi)) found.add(m[1].trim());
   return [...found].map(e => e.toLowerCase()).filter(e => {
     const d = e.split('@')[1] || '';
-    return !JUNK.has(d) && !/\.(png|jpg|jpeg|gif|svg|webp|js|css|pdf)$/i.test(e) && e.length <= 100
+    return /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(e) && !e.includes('%') && !e.includes(':')
+      && !JUNK.has(d) && !/\.(png|jpg|jpeg|gif|svg|webp|js|css|pdf)$/i.test(e) && e.length <= 100
       && !/^\d+$/.test(e.split('@')[0]);
   });
 }
