@@ -89,20 +89,33 @@ Reply "stop" and I won't email again.`;
   return { subject, text };
 }
 async function sendBrevo({ to, toName, subject, textContent, htmlContent, tags }) {
-  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
-    method: 'POST', signal: AbortSignal.timeout(20000),
-    headers: { accept: 'application/json', 'content-type': 'application/json', 'api-key': process.env.BREVO_API_KEY },
-    body: JSON.stringify({
-      sender: { name: process.env.BREVO_SENDER_NAME || 'Adnan | MedspaDesk', email: process.env.BREVO_SENDER_EMAIL },
-      to: [{ email: to, name: toName || to }],
-      replyTo: { name: process.env.BREVO_SENDER_NAME || 'Adnan | MedspaDesk', email: process.env.BREVO_REPLY_TO || process.env.BREVO_SENDER_EMAIL },
-      subject, htmlContent, textContent, tags
-    })
+  const payload = JSON.stringify({
+    sender: { name: process.env.BREVO_SENDER_NAME || 'Adnan | MedspaDesk', email: process.env.BREVO_SENDER_EMAIL },
+    to: [{ email: to, name: toName || to }],
+    replyTo: { name: process.env.BREVO_SENDER_NAME || 'Adnan | MedspaDesk', email: process.env.BREVO_REPLY_TO || process.env.BREVO_SENDER_EMAIL },
+    subject, htmlContent, textContent, tags
   });
-  const body = await res.text();
-  let data; try { data = JSON.parse(body); } catch { data = { raw: body }; }
-  if (!res.ok) throw new Error(`Brevo ${res.status}: ${body.slice(0, 300)}`);
-  return data;
+  let lastErr;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'POST', signal: AbortSignal.timeout(20000),
+        headers: { accept: 'application/json', 'content-type': 'application/json', 'api-key': process.env.BREVO_API_KEY },
+        body: payload
+      });
+      const body = await res.text();
+      let data; try { data = JSON.parse(body); } catch { data = { raw: body }; }
+      if (res.ok) return data;
+      // Do not retry a definite API rejection (bad address / auth); retry 429/5xx only
+      if (res.status < 500 && res.status !== 429) throw new Error(`Brevo ${res.status}: ${body.slice(0, 300)}`);
+      lastErr = new Error(`Brevo ${res.status}: ${body.slice(0, 200)}`);
+    } catch (err) {
+      lastErr = err;
+      if (/Brevo 4\d\d/.test(String(err.message))) throw err;
+    }
+    if (attempt < 2) await sleep(5000 * (attempt + 1));
+  }
+  throw lastErr;
 }
 function appendLog(entry) {
   const log = readJson(LOG, []);
@@ -152,7 +165,7 @@ async function main() {
     for (const l of batch.slice(0, 10)) console.log(`[dry-run] ${l.lead_id} <${l.email}> | ${compose(l).subject}`);
     return;
   }
-  let sent = 0, failed = 0, nextAt = start;
+  let sent = 0, failed = 0, consecutiveApiFails = 0, nextAt = start;
   for (let i = 0; i < batch.length; i++) {
     const lead = batch[i];
     // Business-hours + daily-cap guardrails (protects deliverability and open rates)
@@ -211,8 +224,10 @@ async function main() {
       appendResult(`FAILED ${lead.lead_id} ${e}: ${entry.error}`);
       console.error(`FAILED ${lead.lead_id} ${e}: ${entry.error}`);
       failed++;
-      // Stop on repeated API failures to avoid burning the sender reputation
-      if (failed >= 3) { appendResult('STOP after 3 failures'); break; }
+      // Stop only on repeated definite API rejections to avoid burning the sender reputation
+      if (/Brevo 4\d\d/.test(entry.error)) consecutiveApiFails++;
+      else consecutiveApiFails = 0;
+      if (consecutiveApiFails >= 3) { appendResult('STOP after 3 API rejections'); break; }
     }
     nextAt = new Date(Date.now() + intervalMin * 60000);
   }
