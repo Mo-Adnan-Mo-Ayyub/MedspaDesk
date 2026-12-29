@@ -871,5 +871,20 @@
     "source": "volume-send",
     "evidence_url": "https://www.suddenlyslimmer.com/botox-aftercare",
     "messageId": "<202612292039.77203437435@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:41:04.401Z",
+    "scheduled_for": "2026-12-29T20:41:04.401Z",
+    "lead_id": "VOL-016",
+    "clinic_name": "Skinelite Aesthetics",
+    "city": "Miami",
+    "state": "FL",
+    "to": "info@skinelite-aesthetics.com",
+    "template": "volume300",
+    "subject": "Who answers Skinelite Aesthetics's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://skinelite-aesthetics.com/contact-us/",
+    "messageId": "<202612292040.21678378248@smtp-relay.mailin.fr>"
   }
 ]
