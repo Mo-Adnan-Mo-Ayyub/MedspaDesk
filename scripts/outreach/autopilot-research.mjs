@@ -192,13 +192,11 @@ export async function runResearch({ dryRun = false } = {}) {
       const hook1 = service ? service.replace(/\s+/g,' ').trim() : `offers med-spa services including injectables and skin treatments`;
       const hook2 = hours ? hours.replace(/\s+/g,' ').trim() : `publishes ${goodEmail} for consult questions but no visible instant after-hours chat`;
       const lead_id = 'AUTO-' + Date.now().toString(36).toUpperCase() + '-' + (newLeads.length + 1);
-      const email_body = `Hi ${clinic} team — I came across ${clinic} (${city}${state ? ', ' + state : ''}) and noticed: "${hook1.slice(0,180)}" I also saw ${hook2.slice(0,180)}
+      const email_body = `Hi ${clinic} team — quick question: who answers when a visitor checks ${clinic}'s site at 9 PM?
 
-I built a simple MedspaDesk demo for independent med spas: it answers FAQs, captures booking requests (name, phone, service, preferred time), alerts your team, and tracks after-hours leads and recovered revenue. Your team still confirms the final slot — there's no fake auto-booking or calendar promise.
+I noticed ${hook1.slice(0,140)}. I set up a small after-hours booking-request helper for med spas: answers FAQs, captures name/phone/service/preferred time, alerts your front desk — you still confirm every slot.
 
-If useful, I can configure a ${clinic} version with your services, hours and booking link in about 10 minutes and send a 30-second preview. Demo: {{demo_url}}
-
-Worth a look?
+Want me to set up a ${clinic} version this week? Free to try for 30 days, then $199/month only if it's catching real requests.
 
 Adnan
 MedspaDesk
@@ -209,7 +207,7 @@ Reply "stop" and I won't email again.`;
         lead_id, clinic_name: clinic, city, state, email: goodEmail,
         website_url: cur.finalUrl || u, evidence_url: cur.finalUrl || u,
         owner_or_manager_name: 'team',
-        subject: `Quick question about ${clinic}'s after-hours consult requests`,
+        subject: `Who answers ${clinic}'s site at 9 PM?`,
         email_body, tier: 'A', status: 'ready', verified_source: cur.finalUrl || u,
         evidence: `${hook1.slice(0,180)} | ${hook2.slice(0,180)}`
       });

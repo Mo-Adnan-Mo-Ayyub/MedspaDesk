@@ -121,25 +121,25 @@ function followupText(template, lead) {
   const name = lead.owner_or_manager_name && !/team/i.test(lead.owner_or_manager_name)
     ? lead.owner_or_manager_name.split(' ')[0] : 'team';
   const greet = name === 'team' ? `Hi ${lead.clinic_name} team` : `Hi ${name}`;
-  if (template === 'followup3') return `${greet} — quick follow-up on the after-hours booking-request demo for ${lead.clinic_name}.
+  if (template === 'followup3') return `${greet} — following up on my note about after-hours questions at ${lead.clinic_name}.
 
-Most med spas lose evening/weekend consult questions because visitors don't want to leave a voicemail or fill out a long form. MedspaDesk answers FAQs, captures the request (name, phone, service, preferred time), alerts your team, and tracks recovered leads — your team still confirms the slot.
+Most visitors who browse after 6 PM won't leave a voicemail or fill out a long form. The helper I built answers FAQs, captures name/phone/service/time and alerts your front desk — you confirm every slot.
 
-Want a 30-second ${lead.clinic_name} preview? Demo: ${DEMO_URL}
-
-Adnan | MedspaDesk
-Reply "stop" and I won't email again.`;
-  if (template === 'followup5') return `${greet} — one more note on ${lead.clinic_name}'s after-hours consult requests.
-
-If it's helpful, I can set up the ${lead.clinic_name} version with your services and hours at no cost during a 30-day $199 pilot, and you keep it only if it captures real leads your team books. No fake auto-booking, no long contract.
-
-Worth a quick look? Demo: ${DEMO_URL}
+Want me to set up a ${lead.clinic_name} version this week (free 30 days, then $199/mo only if it catches real requests)?
 
 Adnan | MedspaDesk
 Reply "stop" and I won't email again.`;
-  return `${greet} — last note from me. If after-hours consult requests aren't a priority right now, no problem at all.
+  if (template === 'followup5') return `${greet} — one quick thought on ${lead.clinic_name}'s after-hours leads.
 
-If you ever want a simple way to capture evening/weekend booking requests for ${lead.clinic_name} (your team confirms every slot), the demo is here: ${DEMO_URL}
+Even 1–2 caught evening consults a month usually covers the $199 pilot. I can configure your services and hours in about 10 minutes; nothing goes live without your okay.
+
+Want me to set it up?
+
+Adnan | MedspaDesk
+Reply "stop" and I won't email again.`;
+  return `${greet} — last note from me. If after-hours booking requests aren't a priority right now, no problem at all.
+
+If that changes later, reply here and I'll set up a ${lead.clinic_name} version (your team still confirms every slot).
 
 Adnan | MedspaDesk
 Reply "stop" and I won't email again.`;
