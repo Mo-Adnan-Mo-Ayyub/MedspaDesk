@@ -274,17 +274,6 @@
   },
   {
     "at": "2026-12-29T19:56:21.017Z",
-    "lead_id": "V30-015",
-    "clinic_name": "R3 Anti-Aging & Medspa Scottsdale",
-    "to": "info@r3antiaging.com",
-    "template": "day1",
-    "subject": "Quick question about R3 Anti-Aging & Medspa Scottsdale's after-hours consult requests",
-    "status": "queued",
-    "source": "local-batch",
-    "queued_at": "2026-12-29T14:49:24.959Z"
-  },
-  {
-    "at": "2026-12-29T19:56:21.017Z",
     "lead_id": "V30-016",
     "clinic_name": "Blue Divine Aesthetics",
     "to": "contact@bluedivine.com",
@@ -601,5 +590,16 @@
     "subject": "Who answers Esthetic Solutions's site at 9 PM?",
     "status": "sent",
     "messageId": "<202612291947.56613429196@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T19:58:00.685Z",
+    "scheduled_for": "2026-12-29T19:57:59.880Z",
+    "lead_id": "V30-015",
+    "clinic_name": "R3 Anti-Aging & Medspa Scottsdale",
+    "to": "info@r3antiaging.com",
+    "template": "day1",
+    "subject": "Who answers R3 Anti-Aging & Medspa Scottsdale's site at 9 PM?",
+    "status": "sent",
+    "messageId": "<202612291957.39261392905@smtp-relay.mailin.fr>"
   }
 ]
