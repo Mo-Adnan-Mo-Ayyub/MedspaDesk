@@ -14,8 +14,8 @@ for (const l of master) {
   const src = batchById.get(l.lead_id);
   if (src) { l.subject = src.subject; l.email_body = src.email_body; }
   else {
-    const name = l.owner_or_manager_name && !/team/i.test(l.owner_or_manager_name)
-      ? l.owner_or_manager_name.split(' ')[0] : 'team';
+    const name = (l.owner_or_manager_name && !/team|unknown/i.test(l.owner_or_manager_name))
+      ? l.owner_or_manager_name.replace(/^(Dr\.?|Mr\.?|Ms\.?|Mrs\.?)\s*/i,'').trim().split(/[\s/,(]/)[0] : 'team';
     const greet = name === 'team' ? `Hi ${l.clinic_name} team` : `Hi ${name}`;
     const hook = (l.evidence || `serves ${l.city || 'your area'}`).split(' | ')[0].toLowerCase().replace(/\.$/,'').slice(0,140);
     l.subject = `Who answers ${l.clinic_name}'s site at 9 PM?`;
@@ -32,15 +32,14 @@ moadnanmoayyub@gmail.com
 Reply "stop" and I won't email again.`;
   }
 }
-// Owner-named contacts first (higher reply rate than generic info@)
-master.sort((a,b) => {
-  const ownerA = a.owner_or_manager_name && !/team/i.test(a.owner_or_manager_name) ? 0 : 1;
-  const ownerB = b.owner_or_manager_name && !/team/i.test(b.owner_or_manager_name) ? 0 : 1;
-  return ownerA - ownerB || (a.tier === 'A' ? 0 : 1) - (b.tier === 'A' ? 0 : 1);
-});
-write(`${STATE}/master-queue.json`, master);
-
 const known = new Set(supp.map(s=>(s.email||'').toLowerCase()));
+// Owner-named, owner-email contacts first (higher reply rate than generic info@)
+const ownerName = l => (l.owner_or_manager_name || '').trim();
+const cleanOwner = l => ownerName(l) && !/team|unknown|\/|,|injector/i.test(ownerName(l)) && ownerName(l).split(/\s+/).length <= 3;
+const rank = l => (cleanOwner(l) ? 0 : ownerName(l) && !/team|unknown/i.test(ownerName(l)) ? 1 : 2);
+const clean = master.filter(l => !known.has((l.email || '').toLowerCase()));
+clean.sort((a,b) => rank(a) - rank(b) || (a.tier === 'A' ? 0 : 1) - (b.tier === 'A' ? 0 : 1));
+write(`${STATE}/master-queue.json`, clean);
 for (const [email, reason] of [
   ['info@pielaesthetics.co','Brevo soft bounce: no MX for pielaesthetics.co'],
   ['info@embermedicalspa.com','Brevo soft bounce: no MX for embermedicalspa.com']
@@ -48,4 +47,4 @@ for (const [email, reason] of [
   if (!known.has(email)) { supp.push({ email, reason, at: new Date().toISOString() }); known.add(email); }
 }
 write(`${STATE}/outreach-suppression.json`, supp);
-console.log(JSON.stringify({ master: master.length, suppression: supp.length, ownerFirst: master.slice(0,10).map(x=>x.clinic_name+' <'+x.email+'>') }, null, 2));
+console.log(JSON.stringify({ master: clean.length, suppression: supp.length, ownerFirst: clean.slice(0,10).map(x=>x.clinic_name+' <'+x.email+'>') }, null, 2));

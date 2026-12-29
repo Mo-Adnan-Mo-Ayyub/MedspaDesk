@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 /**
- * Keeps cloud autopilot state in sync with local sends.
+ * Bidirectional sync between local sends and cloud autopilot state.
  * Run on the local PC (optionally via Windows Task Scheduler at logon).
- * Polls data/outreach-log.json, appends new entries to scripts/outreach/state/outreach-log.json,
- * and pushes to GitHub main so GitHub Actions never duplicates local sends.
+ *
+ * - Pulls cloud commits, imports cloud-sent leads into local log (prevents local duplicates)
+ * - Pushes new local sends to cloud state and removes their queued placeholders
+ * - Refreshes "at" on remaining queued leads so cloud knows the PC is alive
+ *   (if the PC dies, timestamps expire after 30 min and cloud takes over)
  */
 import fs from 'fs';
 import path from 'path';
@@ -13,38 +16,64 @@ const ROOT = process.cwd();
 const LOCAL = path.join(ROOT, 'data', 'outreach-log.json');
 const STATE_LOG = path.join(ROOT, 'scripts', 'outreach', 'state', 'outreach-log.json');
 const POLL_MS = 60000;
+const QUEUE_REFRESH_MS = 10 * 60000;
 const ONCE = process.argv.includes('--once');
 function readJson(p, f) { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return f; } }
 function writeJson(p, v) { fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n'); }
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 function git(args) { return spawnSync('git', args, { cwd: ROOT, encoding: 'utf8' }); }
+const idKey = e => `${e.lead_id}|${e.template}`;
 
 function sync() {
+  const pull = git(['pull', '--rebase', 'origin', 'main']);
+  if (pull.status !== 0) { git(['rebase', '--abort']); console.error('pull failed:', pull.stderr.trim()); return 0; }
   const local = readJson(LOCAL, []);
-  const localFresh = local.filter(e => e.status !== 'queued');
-  // Pull cloud commits first so our append is based on the latest state
-  const pull = git(['pull','--rebase','origin','main']);
-  if (pull.status !== 0) { git(['rebase','--abort']); console.error('pull failed:', pull.stderr.trim()); return 0; }
   const state = readJson(STATE_LOG, []);
-  const key = e => `${e.lead_id}|${e.template}|${e.at}`;
-  const seen = new Set(state.map(key));
-  const fresh = localFresh.filter(e => !seen.has(key(e)));
-  if (!fresh.length) return 0;
+  const now = Date.now();
+
+  // 1. Import cloud-originated sends into local log so local batch never duplicates them
+  const localSent = new Set(local.filter(e => e.status === 'sent').map(idKey));
+  const fromCloud = state.filter(e => e.status === 'sent' && !localSent.has(idKey(e)));
+  let localChanged = false;
+  if (fromCloud.length) {
+    for (const e of fromCloud) local.push(e);
+    writeJson(LOCAL, local);
+    localChanged = true;
+  }
+
+  // 2. Push new local outcomes to cloud state
+  const stateKey = e => `${e.lead_id}|${e.template}|${e.at}`;
+  const seen = new Set(state.map(stateKey));
+  const localFresh = local.filter(e => e.status !== 'queued');
+  const fresh = localFresh.filter(e => !seen.has(stateKey(e)) && !state.some(s => idKey(s) === idKey(e) && s.status === 'sent'));
+  let stateChanged = false;
   for (const e of fresh) {
-    // Replace queued placeholder for this lead/template with the real outcome
-    const idx = state.findIndex(s => s.lead_id === e.lead_id && s.template === e.template && s.status === 'queued');
+    const idx = state.findIndex(s => idKey(s) === idKey(e) && s.status === 'queued');
     if (idx >= 0) state.splice(idx, 1);
     state.push(e);
+    stateChanged = true;
   }
+
+  // 3. Heartbeat on remaining queued leads (cloud picks them up 30 min after PC stops syncing)
+  const activeQueued = new Set(local.filter(e => e.status === 'queued').map(idKey));
+  for (const s of state) {
+    if (s.template !== 'day1' || s.status !== 'queued') continue;
+    if (activeQueued.size && !activeQueued.has(idKey(s))) continue;
+    if (now - new Date(s.at).getTime() >= QUEUE_REFRESH_MS) {
+      s.queued_at = s.queued_at || s.at;
+      s.at = new Date(now).toISOString();
+      stateChanged = true;
+    }
+  }
+  if (!stateChanged) return fromCloud.length;
   writeJson(STATE_LOG, state);
   const stamp = new Date().toISOString();
-  git(['add','scripts/outreach/state/outreach-log.json']);
-  const diff = git(['diff','--cached','--quiet']);
-  if (diff.status === 0) return 0;
-  git(['commit','-m',`[autopilot-sync] ${stamp} +${fresh.length} local sends`]);
-  const push = git(['push','origin','main']);
+  git(['add', 'scripts/outreach/state/outreach-log.json']);
+  if (git(['diff', '--cached', '--quiet']).status === 0) return fromCloud.length;
+  git(['commit', '-m', `[autopilot-sync] ${stamp} +${fresh.length} local sends`]);
+  const push = git(['push', 'origin', 'main']);
   if (push.status !== 0) console.error('push failed:', push.stderr.trim());
-  else console.log(`[${stamp}] synced ${fresh.length} local sends to cloud`);
+  else console.log(`[${stamp}] synced +${fresh.length} local, +${fromCloud.length} cloud (local changed=${localChanged})`);
   return fresh.length;
 }
 

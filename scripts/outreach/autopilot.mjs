@@ -117,9 +117,12 @@ async function pollGmail(log, suppression, replies, checkState) {
   return { enabled: true, newMessages: fresh.length, suppressed, replies: newReplies };
 }
 
+function firstName(raw) {
+  if (!raw || /team|unknown/i.test(raw)) return 'team';
+  return raw.replace(/^(Dr\.?|Mr\.?|Ms\.?|Mrs\.?)\s*/i, '').trim().split(/[\s/,(]/)[0] || 'team';
+}
 function followupText(template, lead) {
-  const name = lead.owner_or_manager_name && !/team/i.test(lead.owner_or_manager_name)
-    ? lead.owner_or_manager_name.split(' ')[0] : 'team';
+  const name = firstName(lead.owner_or_manager_name);
   const greet = name === 'team' ? `Hi ${lead.clinic_name} team` : `Hi ${name}`;
   if (template === 'followup3') return `${greet} — following up on my note about after-hours questions at ${lead.clinic_name}.
 
@@ -283,7 +286,12 @@ async function main() {
     const day1 = master.filter(l => validEmail(l.email) && !suppSet.has(norm(l.email))
       && !sentEmails.has(norm(l.email)) && !sentDay1.has(l.lead_id) && !replied.has(norm(l.email))
       && !isRecentQueue(l.lead_id) && l.status !== 'do_not_contact');
-    day1.sort((a,b) => (a.tier === 'A' ? 0 : 1) - (b.tier === 'A' ? 0 : 1));
+    const ownerRank = l => {
+      const n = (l.owner_or_manager_name || '').trim();
+      if (n && !/team|unknown|\/|,|injector/i.test(n) && n.split(/\s+/).length <= 3) return 0;
+      return n && !/team|unknown/i.test(n) ? 1 : 2;
+    };
+    day1.sort((a,b) => ownerRank(a) - ownerRank(b) || (a.tier === 'A' ? 0 : 1) - (b.tier === 'A' ? 0 : 1));
     for (const l of day1) {
       if (planned.length >= RUN_CAP || counts.day1 >= DAY1_CAP) break;
       planned.push({ ...l, kind: 'day1', template: 'day1' });
