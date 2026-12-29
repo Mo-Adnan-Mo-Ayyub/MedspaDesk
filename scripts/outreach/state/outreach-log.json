@@ -901,5 +901,20 @@
     "source": "volume-send",
     "evidence_url": "https://www.kyaivbeauty.com/about-us",
     "messageId": "<202612292041.58554748179@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:43:05.975Z",
+    "scheduled_for": "2026-12-29T20:43:05.975Z",
+    "lead_id": "VOL-018",
+    "clinic_name": "Denver Med Spa",
+    "city": "Denver",
+    "state": "CO",
+    "to": "info@restorativeinjectables.com",
+    "template": "volume300",
+    "subject": "Who answers Denver Med Spa's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://restorativeinjectables.com/denver",
+    "messageId": "<202612292042.27686068154@smtp-relay.mailin.fr>"
   }
 ]
