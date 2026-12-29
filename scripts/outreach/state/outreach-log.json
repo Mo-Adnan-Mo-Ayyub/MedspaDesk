@@ -886,5 +886,20 @@
     "source": "volume-send",
     "evidence_url": "https://skinelite-aesthetics.com/contact-us/",
     "messageId": "<202612292040.21678378248@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:42:05.311Z",
+    "scheduled_for": "2026-12-29T20:42:05.311Z",
+    "lead_id": "VOL-017",
+    "clinic_name": "KYA IV & Aesthetics",
+    "city": "Denver",
+    "state": "CO",
+    "to": "info@kyaivbeauty.com",
+    "template": "volume300",
+    "subject": "Who answers KYA IV & Aesthetics's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://www.kyaivbeauty.com/about-us",
+    "messageId": "<202612292041.58554748179@smtp-relay.mailin.fr>"
   }
 ]
