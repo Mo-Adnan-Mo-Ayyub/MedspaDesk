@@ -573,5 +573,16 @@
     "subject": "Quick question about Skin Savvy Aesthetics's after-hours consult requests",
     "status": "sent",
     "messageId": "<202612291646.92569515107@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T19:38:00.799Z",
+    "scheduled_for": "2026-12-29T19:37:59.880Z",
+    "lead_id": "V30-004",
+    "clinic_name": "Modern Beauty",
+    "to": "info@modernbeauty.com",
+    "template": "day1",
+    "subject": "Who answers Modern Beauty's site at 9 PM?",
+    "status": "sent",
+    "messageId": "<202612291937.47658650009@smtp-relay.mailin.fr>"
   }
 ]
