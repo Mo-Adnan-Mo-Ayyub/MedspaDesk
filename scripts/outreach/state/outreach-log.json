@@ -274,116 +274,6 @@
   },
   {
     "at": "2026-12-29T14:49:24.959Z",
-    "lead_id": "V30-003",
-    "clinic_name": "Piel Aesthetics",
-    "to": "info@pielaesthetics.co",
-    "template": "day1",
-    "subject": "Quick question about Piel Aesthetics's after-hours consult requests",
-    "status": "queued",
-    "source": "local-batch"
-  },
-  {
-    "at": "2026-12-29T14:49:24.959Z",
-    "lead_id": "V30-004",
-    "clinic_name": "Modern Beauty",
-    "to": "info@modernbeauty.com",
-    "template": "day1",
-    "subject": "Quick question about Modern Beauty's after-hours consult requests",
-    "status": "queued",
-    "source": "local-batch"
-  },
-  {
-    "at": "2026-12-29T14:49:24.959Z",
-    "lead_id": "V30-005",
-    "clinic_name": "Beautiful Day Med Spa",
-    "to": "info@beautifuldaymedspa.com",
-    "template": "day1",
-    "subject": "Quick question about Beautiful Day Med Spa's after-hours consult requests",
-    "status": "queued",
-    "source": "local-batch"
-  },
-  {
-    "at": "2026-12-29T14:49:24.959Z",
-    "lead_id": "V30-006",
-    "clinic_name": "Dang Aesthetics Med Spa",
-    "to": "Hello@Dangaesthetics.com",
-    "template": "day1",
-    "subject": "Quick question about Dang Aesthetics Med Spa's after-hours consult requests",
-    "status": "queued",
-    "source": "local-batch"
-  },
-  {
-    "at": "2026-12-29T14:49:24.959Z",
-    "lead_id": "V30-007",
-    "clinic_name": "Simple Radiance Medspa",
-    "to": "info@simpleradiancemedspa.com",
-    "template": "day1",
-    "subject": "Quick question about Simple Radiance Medspa's after-hours consult requests",
-    "status": "queued",
-    "source": "local-batch"
-  },
-  {
-    "at": "2026-12-29T14:49:24.959Z",
-    "lead_id": "V30-008",
-    "clinic_name": "Calia Wellness & Aesthetics",
-    "to": "info@caliawellnessandaesthetics.com",
-    "template": "day1",
-    "subject": "Quick question about Calia Wellness & Aesthetics's after-hours consult requests",
-    "status": "queued",
-    "source": "local-batch"
-  },
-  {
-    "at": "2026-12-29T14:49:24.959Z",
-    "lead_id": "V30-009",
-    "clinic_name": "Joliet Aesthetics Med Spa",
-    "to": "info@jolietaesthetics.com",
-    "template": "day1",
-    "subject": "Quick question about Joliet Aesthetics Med Spa's after-hours consult requests",
-    "status": "queued",
-    "source": "local-batch"
-  },
-  {
-    "at": "2026-12-29T14:49:24.959Z",
-    "lead_id": "V30-010",
-    "clinic_name": "Love Aesthetics & Wellness",
-    "to": "info@loveaestheticswellness.com",
-    "template": "day1",
-    "subject": "Quick question about Love Aesthetics & Wellness's after-hours consult requests",
-    "status": "queued",
-    "source": "local-batch"
-  },
-  {
-    "at": "2026-12-29T14:49:24.959Z",
-    "lead_id": "V30-011",
-    "clinic_name": "Scottsdale Med Spa",
-    "to": "info@scottsdalemedspa.beauty",
-    "template": "day1",
-    "subject": "Quick question about Scottsdale Med Spa's after-hours consult requests",
-    "status": "queued",
-    "source": "local-batch"
-  },
-  {
-    "at": "2026-12-29T14:49:24.959Z",
-    "lead_id": "V30-012",
-    "clinic_name": "Institute of Aesthetics",
-    "to": "info@instituteofaesthetics.com",
-    "template": "day1",
-    "subject": "Quick question about Institute of Aesthetics's after-hours consult requests",
-    "status": "queued",
-    "source": "local-batch"
-  },
-  {
-    "at": "2026-12-29T14:49:24.959Z",
-    "lead_id": "V30-013",
-    "clinic_name": "Skin Savvy Aesthetics",
-    "to": "info@skinsavvyscottsdale.com",
-    "template": "day1",
-    "subject": "Quick question about Skin Savvy Aesthetics's after-hours consult requests",
-    "status": "queued",
-    "source": "local-batch"
-  },
-  {
-    "at": "2026-12-29T14:49:24.959Z",
     "lead_id": "V30-014",
     "clinic_name": "Esthetic Solutions",
     "to": "operations@estheticsolutions.com",
@@ -562,5 +452,126 @@
     "subject": "Quick question about Fresh Aesthetics's after-hours consult requests",
     "status": "sent",
     "messageId": "<202612291456.39801538125@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T15:06:38.770Z",
+    "scheduled_for": "2026-12-29T15:06:37.614Z",
+    "lead_id": "V30-003",
+    "clinic_name": "Piel Aesthetics",
+    "to": "info@pielaesthetics.co",
+    "template": "day1",
+    "subject": "Quick question about Piel Aesthetics's after-hours consult requests",
+    "status": "sent",
+    "messageId": "<202612291506.46031594509@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T16:24:31.465Z",
+    "scheduled_for": "2026-12-29T15:16:37.614Z",
+    "lead_id": "V30-004",
+    "clinic_name": "Modern Beauty",
+    "to": "info@modernbeauty.com",
+    "template": "day1",
+    "subject": "Quick question about Modern Beauty's after-hours consult requests",
+    "status": "failed",
+    "error": "fetch failed"
+  },
+  {
+    "at": "2026-12-29T16:24:33.898Z",
+    "scheduled_for": "2026-12-29T15:26:37.614Z",
+    "lead_id": "V30-005",
+    "clinic_name": "Beautiful Day Med Spa",
+    "to": "info@beautifuldaymedspa.com",
+    "template": "day1",
+    "subject": "Quick question about Beautiful Day Med Spa's after-hours consult requests",
+    "status": "sent",
+    "messageId": "<202612291624.12237351044@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T16:24:34.873Z",
+    "scheduled_for": "2026-12-29T15:36:37.614Z",
+    "lead_id": "V30-006",
+    "clinic_name": "Dang Aesthetics Med Spa",
+    "to": "Hello@Dangaesthetics.com",
+    "template": "day1",
+    "subject": "Quick question about Dang Aesthetics Med Spa's after-hours consult requests",
+    "status": "sent",
+    "messageId": "<202612291624.22503059459@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T16:24:35.280Z",
+    "scheduled_for": "2026-12-29T15:46:37.614Z",
+    "lead_id": "V30-007",
+    "clinic_name": "Simple Radiance Medspa",
+    "to": "info@simpleradiancemedspa.com",
+    "template": "day1",
+    "subject": "Quick question about Simple Radiance Medspa's after-hours consult requests",
+    "status": "sent",
+    "messageId": "<202612291624.94558302654@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T16:24:35.590Z",
+    "scheduled_for": "2026-12-29T15:56:37.614Z",
+    "lead_id": "V30-008",
+    "clinic_name": "Calia Wellness & Aesthetics",
+    "to": "info@caliawellnessandaesthetics.com",
+    "template": "day1",
+    "subject": "Quick question about Calia Wellness & Aesthetics's after-hours consult requests",
+    "status": "sent",
+    "messageId": "<202612291624.72644998135@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T16:24:35.951Z",
+    "scheduled_for": "2026-12-29T16:06:37.614Z",
+    "lead_id": "V30-009",
+    "clinic_name": "Joliet Aesthetics Med Spa",
+    "to": "info@jolietaesthetics.com",
+    "template": "day1",
+    "subject": "Quick question about Joliet Aesthetics Med Spa's after-hours consult requests",
+    "status": "sent",
+    "messageId": "<202612291624.37525390968@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T16:24:36.226Z",
+    "scheduled_for": "2026-12-29T16:16:37.614Z",
+    "lead_id": "V30-010",
+    "clinic_name": "Love Aesthetics & Wellness",
+    "to": "info@loveaestheticswellness.com",
+    "template": "day1",
+    "subject": "Quick question about Love Aesthetics & Wellness's after-hours consult requests",
+    "status": "sent",
+    "messageId": "<202612291624.46786199551@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T16:26:39.055Z",
+    "scheduled_for": "2026-12-29T16:26:37.614Z",
+    "lead_id": "V30-011",
+    "clinic_name": "Scottsdale Med Spa",
+    "to": "info@scottsdalemedspa.beauty",
+    "template": "day1",
+    "subject": "Quick question about Scottsdale Med Spa's after-hours consult requests",
+    "status": "sent",
+    "messageId": "<202612291626.42107081428@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T16:36:42.974Z",
+    "scheduled_for": "2026-12-29T16:36:37.614Z",
+    "lead_id": "V30-012",
+    "clinic_name": "Institute of Aesthetics",
+    "to": "info@instituteofaesthetics.com",
+    "template": "day1",
+    "subject": "Quick question about Institute of Aesthetics's after-hours consult requests",
+    "status": "sent",
+    "messageId": "<202612291636.26530820517@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T16:46:38.587Z",
+    "scheduled_for": "2026-12-29T16:46:37.614Z",
+    "lead_id": "V30-013",
+    "clinic_name": "Skin Savvy Aesthetics",
+    "to": "info@skinsavvyscottsdale.com",
+    "template": "day1",
+    "subject": "Quick question about Skin Savvy Aesthetics's after-hours consult requests",
+    "status": "sent",
+    "messageId": "<202612291646.92569515107@smtp-relay.mailin.fr>"
   }
 ]
