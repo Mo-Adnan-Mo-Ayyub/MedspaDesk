@@ -237,8 +237,16 @@ async function main() {
 
   const suppSet = new Set(suppression.map(s => norm(s.email)));
   const replied = new Set(replies.map(r => norm(r.from)));
-  // Reserve all logged Day 1 lead IDs (sent or queued locally) to prevent duplicates
-  const sentDay1 = new Set(stateLog.filter(l => l.template === 'day1').map(l => l.lead_id));
+  // Sent IDs never re-send. Recent "queued" IDs are reserved for the local batch;
+  // queued entries older than 30 min are picked up by the cloud (PC-down recovery).
+  const sentDay1 = new Set(stateLog.filter(l => l.template === 'day1' && l.status === 'sent').map(l => l.lead_id));
+  const queuedRecent = new Map();
+  for (const l of stateLog) {
+    if (l.template === 'day1' && l.status === 'queued') {
+      queuedRecent.set(l.lead_id, new Date(l.at).getTime());
+    }
+  }
+  const isRecentQueue = id => (Date.now() - (queuedRecent.get(id) || 0)) < 30 * 60000;
   const sentByTemplate = new Set(stateLog.filter(l => l.status === 'sent').map(l => `${l.lead_id}|${l.template}`));
   const sentEmails = new Set(stateLog.filter(l => l.status === 'sent' && l.to).map(l => norm(l.to)));
 
@@ -274,7 +282,7 @@ async function main() {
     // Day 1 verified leads
     const day1 = master.filter(l => validEmail(l.email) && !suppSet.has(norm(l.email))
       && !sentEmails.has(norm(l.email)) && !sentDay1.has(l.lead_id) && !replied.has(norm(l.email))
-      && l.status !== 'do_not_contact');
+      && !isRecentQueue(l.lead_id) && l.status !== 'do_not_contact');
     day1.sort((a,b) => (a.tier === 'A' ? 0 : 1) - (b.tier === 'A' ? 0 : 1));
     for (const l of day1) {
       if (planned.length >= RUN_CAP || counts.day1 >= DAY1_CAP) break;
