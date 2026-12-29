@@ -1,0 +1,223 @@
+#!/usr/bin/env node
+/**
+ * Controlled staggered send for the 300-email volume test.
+ *
+ * Sends verified public med-spa emails from scripts/outreach/volume-verified.json
+ * through Brevo with unique plain-text copy, dedupe against all prior sends and
+ * suppressions, business-hours guardrails, and pacing that protects deliverability
+ * and keeps open/click measurements trustworthy.
+ *
+ * Usage:
+ *   node scripts/outreach/volume-send.mjs --dry-run
+ *   node scripts/outreach/volume-send.mjs --limit 300 --interval 3 --daily-cap 100
+ */
+import fs from 'fs';
+import path from 'path';
+
+const ROOT = process.cwd();
+const LOG = path.join(ROOT, 'data', 'outreach-log.json');
+const SUPP = path.join(ROOT, 'data', 'outreach-suppression.json');
+const STATE = path.join(ROOT, 'scripts', 'outreach', 'state');
+const VOLUME = path.join(ROOT, 'scripts', 'outreach', 'volume-verified.json');
+const RESULT_LOG = path.join(ROOT, 'data', 'volume-send.log');
+
+function loadEnv() {
+  const p = path.join(ROOT, '.env.local');
+  if (!fs.existsSync(p)) throw new Error('.env.local not found');
+  for (const line of fs.readFileSync(p, 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^([A-Z0-9_]+)=(.*)$/);
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].trim();
+  }
+}
+function arg(name, fallback = null) {
+  const i = process.argv.indexOf(`--${name}`);
+  if (i === -1) return fallback;
+  const v = process.argv[i + 1];
+  if (!v || v.startsWith('--')) return 'true';
+  return v;
+}
+function readJson(p, f) { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return f; } }
+function writeJson(p, v) {
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
+}
+function norm(e) { return (e || '').toLowerCase().trim(); }
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+function esc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function toHtml(text) {
+  return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#111">${esc(text).split(/\n{2,}/).map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
+}
+function etParts(d = new Date()) {
+  const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d);
+  const o = Object.fromEntries(p.map(x => [x.type, x.value]));
+  return { date: `${o.year}-${o.month}-${o.day}`, hour: Number(o.hour), minute: Number(o.minute), weekday: new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' }).format(d) };
+}
+function nextBusinessWindow() {
+  const d = new Date(Date.now() + 60000);
+  for (let i = 0; i < 96; i++) {
+    const t = etParts(d);
+    if (!['Sat', 'Sun'].includes(t.weekday) && t.hour >= 8 && t.hour < 17) return d;
+    d.setMinutes(d.getMinutes() + 15);
+  }
+  return new Date(Date.now() + 3600000);
+}
+function countSentToday(log) {
+  const today = new Date().toISOString().slice(0, 10);
+  return log.filter(l => l.status === 'sent' && (l.at || '').slice(0, 10) === today).length;
+}
+function cleanClinic(s) {
+  return String(s || '').replace(/&#\d+;|&#x[0-9a-f]+;|&[a-z]+;/gi, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+}
+const DIRECTORY_HOSTS = new Set(['threebestrated.com','spagrades.com','welil.com','yelp.com','bookings.withcherry.com','facebook.com']);
+function isDirectory(url) {
+  try { return DIRECTORY_HOSTS.has(new URL(url || '').hostname.replace(/^www\./, '')); } catch { return false; }
+}
+function compose(lead) {
+  const clinic = cleanClinic(lead.display_name || lead.clinic_name) || 'your clinic';
+  const city = lead.city ? ` in ${lead.city}` : '';
+  const subject = `Who answers ${clinic}'s site at 9 PM?`;
+  const text = `Hi ${clinic} team — quick question: who answers after-hours website questions${city} when the front desk is closed?
+
+I built MedspaDesk for that gap: a 24/7 FAQ helper that captures name, phone, service and preferred time, then alerts your team. You confirm every slot manually — nothing gets auto-booked.
+
+I can set up a ${clinic} version free for 30 days so you can see the real after-hours requests it catches. If it isn't useful, we stop; after that it's $199/month.
+
+Worth a quick look?
+
+Adnan | MedspaDesk
+Reply "stop" and I won't email again.`;
+  return { subject, text };
+}
+async function sendBrevo({ to, toName, subject, textContent, htmlContent, tags }) {
+  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST', signal: AbortSignal.timeout(20000),
+    headers: { accept: 'application/json', 'content-type': 'application/json', 'api-key': process.env.BREVO_API_KEY },
+    body: JSON.stringify({
+      sender: { name: process.env.BREVO_SENDER_NAME || 'Adnan | MedspaDesk', email: process.env.BREVO_SENDER_EMAIL },
+      to: [{ email: to, name: toName || to }],
+      replyTo: { name: process.env.BREVO_SENDER_NAME || 'Adnan | MedspaDesk', email: process.env.BREVO_REPLY_TO || process.env.BREVO_SENDER_EMAIL },
+      subject, htmlContent, textContent, tags
+    })
+  });
+  const body = await res.text();
+  let data; try { data = JSON.parse(body); } catch { data = { raw: body }; }
+  if (!res.ok) throw new Error(`Brevo ${res.status}: ${body.slice(0, 300)}`);
+  return data;
+}
+function appendLog(entry) {
+  const log = readJson(LOG, []);
+  log.push(entry);
+  writeJson(LOG, log);
+}
+function appendResult(line) {
+  fs.appendFileSync(RESULT_LOG, `[${new Date().toISOString()}] ${line}\n`);
+}
+
+async function main() {
+  loadEnv();
+  const dryRun = arg('dry-run') === 'true';
+  const limit = Number(arg('limit', '300'));
+  const intervalMin = Number(arg('interval', '3'));
+  const dailyCap = Number(arg('daily-cap', '100'));
+  const startArg = arg('from');
+  const start = startArg ? new Date(startArg) : new Date();
+  if (isNaN(start.getTime())) throw new Error('Invalid --from');
+
+  const leads = readJson(VOLUME, []);
+  const log = [...readJson(LOG, []), ...readJson(path.join(STATE, 'outreach-log.json'), [])];
+  const supp = [...readJson(SUPP, []), ...readJson(path.join(STATE, 'outreach-suppression.json'), [])];
+  const sentEmails = new Set(log.filter(l => l.status === 'sent' && l.to).map(l => norm(l.to)));
+  const sentIds = new Set(log.filter(l => l.status === 'sent').map(l => l.lead_id));
+  const suppSet = new Set(supp.map(s => norm(s.email)));
+  const queue = new Set(readJson(path.join(STATE, 'master-queue.json'), []).map(l => norm(l.email)));
+
+  const eligible = [];
+  const seen = new Set();
+  for (const l of leads) {
+    const e = norm(l.email);
+    if (!e || !e.includes('@') || seen.has(e) || suppSet.has(e) || sentEmails.has(e) || queue.has(e) || sentIds.has(l.lead_id)
+      || isDirectory(l.evidence_url || l.website_url)) continue;
+    seen.add(e);
+    eligible.push(l);
+  }
+  const batch = eligible.slice(0, limit);
+  const et = etParts();
+  const sentToday = log.filter(l => l.status === 'sent' && l.at && l.at.slice(0, 10) === new Date().toISOString().slice(0, 10)).length;
+
+  console.log(JSON.stringify({
+    dryRun, volumePool: leads.length, eligible: eligible.length, planned: batch.length,
+    intervalMin, dailyCap, sentTodayUTC: sentToday, et
+  }, null, 2));
+  if (dryRun) {
+    for (const l of batch.slice(0, 10)) console.log(`[dry-run] ${l.lead_id} <${l.email}> | ${compose(l).subject}`);
+    return;
+  }
+  let sent = 0, failed = 0, nextAt = start;
+  for (let i = 0; i < batch.length; i++) {
+    const lead = batch[i];
+    // Business-hours + daily-cap guardrails (protects deliverability and open rates)
+    for (;;) {
+      const waitMs = nextAt.getTime() - Date.now();
+      if (waitMs > 0) {
+        console.log(`Waiting ${Math.round(waitMs / 1000)}s for ${lead.lead_id} <${lead.email}> at ${nextAt.toISOString()}`);
+        await sleep(waitMs);
+      }
+      const t = etParts();
+      if (['Sat', 'Sun'].includes(t.weekday) || t.hour < 8 || t.hour >= 17) {
+        const win = nextBusinessWindow();
+        console.log(`Outside ET business hours (${t.weekday} ${t.hour}:00); resuming at ${win.toISOString()}`);
+        nextAt = win;
+        continue;
+      }
+      if (countSentToday(readJson(LOG, [])) >= dailyCap) {
+        const tomorrow = new Date(Date.now() + 60000);
+        while (tomorrow.toISOString().slice(0, 10) === new Date().toISOString().slice(0, 10)) tomorrow.setMinutes(tomorrow.getMinutes() + 15);
+        const win = nextBusinessWindow(tomorrow);
+        console.log(`Daily cap ${dailyCap} reached; resuming at ${win.toISOString()}`);
+        nextAt = win;
+        continue;
+      }
+      break;
+    }
+    // Re-check suppression and dedupe right before send
+    const liveLog = readJson(LOG, []);
+    const liveSupp = readJson(SUPP, []);
+    const e = norm(lead.email);
+    if (liveSupp.some(s => norm(s.email) === e) || liveLog.some(l => l.status === 'sent' && norm(l.to) === e)) {
+      console.log(`SKIP (suppressed/already sent) ${lead.lead_id} <${e}>`);
+      continue;
+    }
+    const { subject, text } = compose(lead);
+    const display = cleanClinic(lead.display_name || lead.clinic_name);
+    const entry = {
+      at: new Date().toISOString(), scheduled_for: new Date().toISOString(),
+      lead_id: lead.lead_id, clinic_name: display,
+      city: lead.city || '', state: lead.state || '', to: e,
+      template: 'volume300', subject, status: 'sent', source: 'volume-send',
+      evidence_url: lead.evidence_url || lead.verified_source || ''
+    };
+    try {
+      const data = await sendBrevo({ to: e, toName: display, subject,
+        textContent: text, htmlContent: toHtml(text),
+        tags: ['medspadesk', 'volume300', lead.lead_id.toLowerCase()] });
+      entry.messageId = data.messageId || null;
+      appendLog(entry);
+      appendResult(`SENT ${lead.lead_id} ${e} messageId=${entry.messageId || ''}`);
+      console.log(`SENT ${++sent}/${batch.length} ${lead.lead_id} ${e}`);
+    } catch (err) {
+      entry.status = 'failed';
+      entry.error = String(err.message || err).slice(0, 400);
+      appendLog(entry);
+      appendResult(`FAILED ${lead.lead_id} ${e}: ${entry.error}`);
+      console.error(`FAILED ${lead.lead_id} ${e}: ${entry.error}`);
+      failed++;
+      // Stop on repeated API failures to avoid burning the sender reputation
+      if (failed >= 3) { appendResult('STOP after 3 failures'); break; }
+    }
+    nextAt = new Date(Date.now() + intervalMin * 60000);
+  }
+  appendResult(`DONE sent=${sent} failed=${failed}`);
+  console.log(JSON.stringify({ sent, failed }, null, 2));
+}
+
+main().catch(err => { console.error(err.message || err); process.exit(1); });
