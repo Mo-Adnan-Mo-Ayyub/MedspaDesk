@@ -274,17 +274,6 @@
   },
   {
     "at": "2026-12-29T20:45:07.218Z",
-    "lead_id": "V30-020",
-    "clinic_name": "ELLEMES Medical Spa",
-    "to": "info@ellemesmedspa.com",
-    "template": "day1",
-    "subject": "Quick question about ELLEMES Medical Spa's after-hours consult requests",
-    "status": "queued",
-    "source": "local-batch",
-    "queued_at": "2026-12-29T14:49:24.959Z"
-  },
-  {
-    "at": "2026-12-29T20:45:07.218Z",
     "lead_id": "V30-021",
     "clinic_name": "A Bless Beauty",
     "to": "info@ablessbeauty.com",
@@ -976,5 +965,31 @@
     "source": "volume-send",
     "evidence_url": "https://www.rhoseaesthetics.com/",
     "messageId": "<202612292046.62739783743@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:48:00.524Z",
+    "scheduled_for": "2026-12-29T20:47:59.880Z",
+    "lead_id": "V30-020",
+    "clinic_name": "ELLEMES Medical Spa",
+    "to": "info@ellemesmedspa.com",
+    "template": "day1",
+    "subject": "Who answers ELLEMES Medical Spa's site at 9 PM?",
+    "status": "sent",
+    "messageId": "<202612292047.52688593976@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:48:10.111Z",
+    "scheduled_for": "2026-12-29T20:48:10.111Z",
+    "lead_id": "VOL-023",
+    "clinic_name": "Thealcove Aesthetics",
+    "city": "Atlanta",
+    "state": "GA",
+    "to": "info@thealcoveaesthetics.com",
+    "template": "volume300",
+    "subject": "Who answers Thealcove Aesthetics's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://www.thealcoveaesthetics.com/",
+    "messageId": "<202612292047.10918861403@smtp-relay.mailin.fr>"
   }
 ]
