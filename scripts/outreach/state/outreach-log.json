@@ -601,5 +601,20 @@
     "subject": "Who answers Blue Divine Aesthetics's site at 9 PM?",
     "status": "sent",
     "messageId": "<202612292007.55986890258@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:14:55.334Z",
+    "scheduled_for": "2026-12-29T20:14:55.334Z",
+    "lead_id": "VOL-001",
+    "clinic_name": "ReGen & Aesthetics Concierge of Texas",
+    "city": "Dallas",
+    "state": "TX",
+    "to": "info@ra-tx.com",
+    "template": "volume300",
+    "subject": "Who answers ReGen & Aesthetics Concierge of Texas's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://ra-tx.com/",
+    "messageId": "<202612292014.54332707056@smtp-relay.mailin.fr>"
   }
 ]
