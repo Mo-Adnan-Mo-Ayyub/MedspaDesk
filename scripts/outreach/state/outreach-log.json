@@ -676,5 +676,50 @@
     "source": "volume-send",
     "evidence_url": "https://myskinup.com/",
     "messageId": "<202612292023.97561821011@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:24:35.531Z",
+    "scheduled_for": "2026-12-29T20:24:35.531Z",
+    "lead_id": "VOL-006",
+    "clinic_name": "M Skinmed Spa",
+    "city": "Dallas",
+    "state": "TX",
+    "to": "info@mskinmedspa.com",
+    "template": "volume300",
+    "subject": "Who answers M Skinmed Spa's site at 9 PM?",
+    "status": "failed",
+    "source": "volume-send",
+    "evidence_url": "https://www.mskinmedspa.com/",
+    "error": "fetch failed"
+  },
+  {
+    "at": "2026-12-29T20:25:46.130Z",
+    "scheduled_for": "2026-12-29T20:25:46.130Z",
+    "lead_id": "VOL-007",
+    "clinic_name": "Theresetlab",
+    "city": "Miami",
+    "state": "FL",
+    "to": "info@theresetlab.co",
+    "template": "volume300",
+    "subject": "Who answers Theresetlab's site at 9 PM?",
+    "status": "failed",
+    "source": "volume-send",
+    "evidence_url": "https://theresetlab.co/",
+    "error": "fetch failed"
+  },
+  {
+    "at": "2026-12-29T20:26:56.782Z",
+    "scheduled_for": "2026-12-29T20:26:56.782Z",
+    "lead_id": "VOL-008",
+    "clinic_name": "Lechloe Medspa",
+    "city": "Katy",
+    "state": "TX",
+    "to": "info@lechloemedspa.com",
+    "template": "volume300",
+    "subject": "Who answers Lechloe Medspa's site at 9 PM?",
+    "status": "failed",
+    "source": "volume-send",
+    "evidence_url": "https://www.lechloemedspa.com/",
+    "error": "fetch failed"
   }
 ]
