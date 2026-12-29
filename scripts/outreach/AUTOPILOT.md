@@ -51,5 +51,13 @@ If the PC goes down mid-batch, cloud autopilot picks up queued leads older than 
 - Staggered, capped sending protects sender reputation. Do not raise caps or blast lists.
 - **What still needs you:** responding fast to interested prospects in Gmail and closing demos / $199 pilots. Autopilot does not pretend to book appointments or send fake auto-confirmations.
 
+## Warm-call playbook (recommended next step)
+Email opens are a real interest signal: Brevo shows 35 delivered, ~15 unique opens, 2 soft bounces (suppressed), 0 spam complaints. Zero replies after ~35 emails is a message/channel-fit problem, not a deliverability block — so call the warmest clinics first.
+
+- `scripts/outreach/warm-call-list.csv` — clinics that opened our email, with verified public phone numbers, sorted by score (11 leads).
+- `scripts/outreach/call-list.csv` — all 55 verified public-phone leads, owner-named first, with a 20-second personalized script.
+- Script (20 seconds, no pressure): "Hi [First name], this is Adnan with MedspaDesk — you opened my note about after-hours booking requests at [Clinic]. I built a small helper that answers FAQs, takes name/phone/service/time and alerts your front desk — you confirm every slot. I'm offering a free 30-day setup to show what it catches. Would Tuesday be a bad time to send a 30-second preview?"
+- Log every call outcome in `data/outreach-log.json` (or tell me and I'll log it), and never call or text a clinic that replied "stop".
+
 ## Note on "thousands of clinics"
 Research today is seeded with ~50 published clinic sites and expands via internal contact pages + optional `SERPER_API_KEY` city searches. To scale safely to thousands of verified clinics, add a Serper/Places API key and keep the daily caps; volume without verified contacts and reply monitoring is what gets domains flagged.

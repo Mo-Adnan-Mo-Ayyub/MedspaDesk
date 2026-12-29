@@ -1,0 +1,12 @@
+email,lead_id,clinic_name,city,phone,owner_or_manager_name,score,hook_1,clicked
+info@nofiltermedspa.com,MS-002,No Filter Medical Spa,,,Dr. Parandis Rahmani,90,their site has a single contact form and no booking engine at all,
+coralgables@medaestheticsmiami.com,MS-010,Med Aesthetics Miami (Coral Gables),,,unknown,80,"eight separate forms on the homepage, which is a lot of places for a lead to stall",
+caroline@thefortlauderdalemedspa.com,MS-013,The Fort Lauderdale MedSpa,,,Dr. Lisa Learn,80,"a named staff inbox is published, so email reaches a person not a void",
+office@oneseventymedspa.com,TX-014,One Seventy Med Spa,,,unknown,80,Claims 100+ five-star Google reviews and 10+ years combined experience — strong demand signal.,
+michellebotoxqueen@gmail.com,MS-016,Timeless Beauty Aesthetics,,,"Michelle (injector, per published inbox michellebotoxqueen)",80,"their book button goes to a Constant Contact page, not a real scheduler",
+alyssa@frznaesthetics.com,TX-001,FRZN Aesthetics,,,Alyssa,78,Solo NP injector model (Alyssa is the only injector) means missed calls/DMs after hours likely go unanswered.,
+morphhausdallas@gmail.com,TX-022,Morph Haus,,,Amy Powell,76,"Owner Amy Powell, RN BSN, is the only injector (11 years aesthetic experience) — solo-provider bottleneck.",
+info@rumiaesthetics.com,TX-017,Rumi Aesthetics,,,Dr. Mehreen Iqbal,75,"Physician-led (Dr. Mehreen Iqbal, board-certified anesthesiologist) with Plano+Frisco locations.",
+info@theelevareaesthetics.com,TX-007,Elevare Aesthetics,,,Hayley White,75,Founder Hayley White personally performs every treatment and also trains injectors — premium solo-provider brand.,
+info@deluxemedspabeauty.com,MS-001,Deluxe Med Spa Beauty,,,unknown,70,their booking runs on a Boulevard widget embedded in a WordPress site,
+aliciamedspa11@gmail.com,MS-011,Alicia Med Spa,,,unknown,70,open Sundays but no chat or instant reply on the site,
