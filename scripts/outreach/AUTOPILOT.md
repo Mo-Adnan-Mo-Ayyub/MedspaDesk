@@ -35,6 +35,10 @@ Go to `https://github.com/Mo-Adnan-Mo-Ayyub/MedspaDesk/settings/secrets/actions`
 5. Run `node scripts/outreach/gmail-auth.mjs`, open the URL, approve, paste the code.
 6. Add the three printed values to GitHub Secrets.
 
+## Local PC sync (optional, no admin needed)
+`AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\MedspaDesk-CloudSync.cmd` runs `cloud-sync.mjs` at logon, pushing local sends into `scripts/outreach/state/outreach-log.json` on GitHub so the cloud never duplicates them.
+If the PC goes down mid-batch, cloud autopilot picks up queued leads older than 30 minutes automatically.
+
 ## Verify it works
 - GitHub → Actions → **MedspaDesk autopilot** → "Run workflow" (manual test).
 - Or locally (no sends): `node scripts/outreach/autopilot.mjs --dry-run`
