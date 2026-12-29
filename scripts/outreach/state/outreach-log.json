@@ -273,7 +273,7 @@
     "messageId": "<202612291446.71994352862@smtp-relay.mailin.fr>"
   },
   {
-    "at": "2026-12-29T20:23:51.198Z",
+    "at": "2026-12-29T20:34:39.547Z",
     "lead_id": "V30-019",
     "clinic_name": "SkinEthics MedSpa",
     "to": "info@skinethicsmedspa.com",
@@ -284,7 +284,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:23:51.198Z",
+    "at": "2026-12-29T20:34:39.547Z",
     "lead_id": "V30-020",
     "clinic_name": "ELLEMES Medical Spa",
     "to": "info@ellemesmedspa.com",
@@ -295,7 +295,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:23:51.198Z",
+    "at": "2026-12-29T20:34:39.547Z",
     "lead_id": "V30-021",
     "clinic_name": "A Bless Beauty",
     "to": "info@ablessbeauty.com",
@@ -306,7 +306,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:23:51.198Z",
+    "at": "2026-12-29T20:34:39.547Z",
     "lead_id": "V30-022",
     "clinic_name": "Ecobel Med Spa",
     "to": "info@ecobelmedspa.com",
@@ -317,7 +317,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:23:51.198Z",
+    "at": "2026-12-29T20:34:39.547Z",
     "lead_id": "V30-023",
     "clinic_name": "Voci MedSpa",
     "to": "info@vocimedspa.com",
@@ -328,7 +328,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:23:51.198Z",
+    "at": "2026-12-29T20:34:39.547Z",
     "lead_id": "V30-024",
     "clinic_name": "Skindulgence Medspa",
     "to": "info@skindulgencemedspa.com",
@@ -339,7 +339,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:23:51.198Z",
+    "at": "2026-12-29T20:34:39.547Z",
     "lead_id": "V30-025",
     "clinic_name": "Med Boutique",
     "to": "info@beautifycharlotte.com",
@@ -350,7 +350,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:23:51.198Z",
+    "at": "2026-12-29T20:34:39.547Z",
     "lead_id": "V30-026",
     "clinic_name": "Genevieve & Co.",
     "to": "hello@medspaclt.com",
@@ -361,7 +361,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:23:51.198Z",
+    "at": "2026-12-29T20:34:39.547Z",
     "lead_id": "V30-027",
     "clinic_name": "Plumped",
     "to": "hello@plumpedclt.com",
@@ -372,7 +372,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:23:51.198Z",
+    "at": "2026-12-29T20:34:39.547Z",
     "lead_id": "V30-028",
     "clinic_name": "M2 Medical Spa & Wellness",
     "to": "info@m2medicalspaandwellness.com",
@@ -383,7 +383,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:23:51.198Z",
+    "at": "2026-12-29T20:34:39.547Z",
     "lead_id": "V30-029",
     "clinic_name": "Aesthetic Philosophy",
     "to": "julie@ncaestheticphilosophy.com",
@@ -394,7 +394,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:23:51.198Z",
+    "at": "2026-12-29T20:34:39.547Z",
     "lead_id": "V30-030",
     "clinic_name": "Fanous MedSpa",
     "to": "info@fanousmedspa.com",
@@ -766,5 +766,20 @@
     "source": "volume-send",
     "evidence_url": "https://www.lechloemedspa.com/",
     "messageId": "<202612292032.46565615167@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:33:47.461Z",
+    "scheduled_for": "2026-12-29T20:33:47.461Z",
+    "lead_id": "VOL-009",
+    "clinic_name": "Artavi",
+    "city": "Houston",
+    "state": "TX",
+    "to": "info@artavimedspa.com",
+    "template": "volume300",
+    "subject": "Who answers Artavi's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://www.artavimedspa.com/",
+    "messageId": "<202612292033.84178922022@smtp-relay.mailin.fr>"
   }
 ]
