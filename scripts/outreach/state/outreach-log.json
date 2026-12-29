@@ -991,5 +991,20 @@
     "source": "volume-send",
     "evidence_url": "https://www.thealcoveaesthetics.com/",
     "messageId": "<202612292047.10918861403@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:49:10.919Z",
+    "scheduled_for": "2026-12-29T20:49:10.919Z",
+    "lead_id": "VOL-024",
+    "clinic_name": "Juliekimbrows",
+    "city": "Denver",
+    "state": "",
+    "to": "info@browsbyjulie.com",
+    "template": "volume300",
+    "subject": "Who answers Juliekimbrows's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://juliekimbrows.com/vive-med-spa",
+    "messageId": "<202612292048.35730061692@smtp-relay.mailin.fr>"
   }
 ]
