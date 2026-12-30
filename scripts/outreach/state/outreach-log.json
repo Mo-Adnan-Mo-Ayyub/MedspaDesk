@@ -273,7 +273,7 @@
     "messageId": "<202612291446.71994352862@smtp-relay.mailin.fr>"
   },
   {
-    "at": "2026-12-30T20:33:15.544Z",
+    "at": "2026-12-30T20:43:29.355Z",
     "lead_id": "V30-022",
     "clinic_name": "Ecobel Med Spa",
     "to": "info@ecobelmedspa.com",
@@ -284,7 +284,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-30T20:33:15.544Z",
+    "at": "2026-12-30T20:43:29.355Z",
     "lead_id": "V30-023",
     "clinic_name": "Voci MedSpa",
     "to": "info@vocimedspa.com",
@@ -295,7 +295,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-30T20:33:15.544Z",
+    "at": "2026-12-30T20:43:29.355Z",
     "lead_id": "V30-024",
     "clinic_name": "Skindulgence Medspa",
     "to": "info@skindulgencemedspa.com",
@@ -306,7 +306,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-30T20:33:15.544Z",
+    "at": "2026-12-30T20:43:29.355Z",
     "lead_id": "V30-025",
     "clinic_name": "Med Boutique",
     "to": "info@beautifycharlotte.com",
@@ -317,7 +317,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-30T20:33:15.544Z",
+    "at": "2026-12-30T20:43:29.355Z",
     "lead_id": "V30-026",
     "clinic_name": "Genevieve & Co.",
     "to": "hello@medspaclt.com",
@@ -328,7 +328,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-30T20:33:15.544Z",
+    "at": "2026-12-30T20:43:29.355Z",
     "lead_id": "V30-027",
     "clinic_name": "Plumped",
     "to": "hello@plumpedclt.com",
@@ -339,7 +339,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-30T20:33:15.544Z",
+    "at": "2026-12-30T20:43:29.355Z",
     "lead_id": "V30-028",
     "clinic_name": "M2 Medical Spa & Wellness",
     "to": "info@m2medicalspaandwellness.com",
@@ -350,7 +350,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-30T20:33:15.544Z",
+    "at": "2026-12-30T20:43:29.355Z",
     "lead_id": "V30-029",
     "clinic_name": "Aesthetic Philosophy",
     "to": "julie@ncaestheticphilosophy.com",
@@ -361,7 +361,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-30T20:33:15.544Z",
+    "at": "2026-12-30T20:43:29.355Z",
     "lead_id": "V30-030",
     "clinic_name": "Fanous MedSpa",
     "to": "info@fanousmedspa.com",
@@ -6912,5 +6912,101 @@
     "source": "volume-send",
     "evidence_url": "https://www.etoileaestheticssandiego.com/",
     "messageId": "<202612302041.28446111680@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-30T20:42:23.884Z",
+    "scheduled_for": "2026-12-30T20:42:23.884Z",
+    "lead_id": "VOL-380",
+    "clinic_name": "Aesthetic Club",
+    "city": "San Diego",
+    "state": "CA",
+    "to": "info@nursetatum.com",
+    "template": "volume300",
+    "subject": "Who answers Aesthetic Club's site at 9 PM?",
+    "variant": "V1",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://www.nursetatum.com/",
+    "messageId": "<202612302041.55759353703@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-30T20:42:34.613Z",
+    "scheduled_for": "2026-12-30T20:42:34.613Z",
+    "lead_id": "VOL-381",
+    "clinic_name": "Park Medspa",
+    "city": "Carlsbad",
+    "state": "CA",
+    "to": "email@parkmedspa.com",
+    "template": "volume300",
+    "subject": "A 9 PM question for Park Medspa",
+    "variant": "V8",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://parkmedspa.com/",
+    "messageId": "<202612302042.87548096444@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-30T20:42:45.430Z",
+    "scheduled_for": "2026-12-30T20:42:45.430Z",
+    "lead_id": "VOL-382",
+    "clinic_name": "Vitality Aesthetics",
+    "city": "Avenue San Diego",
+    "state": "CA",
+    "to": "team@vitalitysandiego.com",
+    "template": "volume300",
+    "subject": "A 9 PM question for Vitality Aesthetics",
+    "variant": "V8",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://vitalitysandiego.com/",
+    "messageId": "<202612302042.97393268950@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-30T20:42:56.221Z",
+    "scheduled_for": "2026-12-30T20:42:56.221Z",
+    "lead_id": "VOL-383",
+    "clinic_name": "Cult Ive Medspa",
+    "city": "San Diego",
+    "state": "CA",
+    "to": "hello@cultivemedspa.com",
+    "template": "volume300",
+    "subject": "Weekend questions for Cult Ive Medspa",
+    "variant": "V4",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://cultivemedspa.com/",
+    "messageId": "<202612302042.50954467714@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-30T20:43:06.890Z",
+    "scheduled_for": "2026-12-30T20:43:06.890Z",
+    "lead_id": "VOL-384",
+    "clinic_name": "- Pretty Medical Spa",
+    "city": "San Diego",
+    "state": "CA",
+    "to": "prettytanzhao@gmail.com",
+    "template": "volume300",
+    "subject": "After 6pm, - Pretty Medical Spa is closed on the internet",
+    "variant": "V10",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://prettymedicalspa.com/contact",
+    "messageId": "<202612302042.90860468270@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-30T20:43:17.732Z",
+    "scheduled_for": "2026-12-30T20:43:17.732Z",
+    "lead_id": "VOL-385",
+    "clinic_name": "SAGE Aesthetics",
+    "city": "San Diego",
+    "state": "CA",
+    "to": "liz@sageaestheticssd.com",
+    "template": "volume300",
+    "subject": "Who answers SAGE Aesthetics's site at 9 PM?",
+    "variant": "V1",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://www.sageaestheticssd.com/",
+    "messageId": "<202612302042.86332821242@smtp-relay.mailin.fr>"
   }
 ]
