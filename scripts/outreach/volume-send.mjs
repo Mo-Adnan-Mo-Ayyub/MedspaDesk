@@ -242,6 +242,9 @@ async function main() {
   const dailyCap = Number(arg('daily-cap', '100'));
   const startArg = arg('from');
   const start = startArg ? new Date(startArg) : new Date();
+  const statesArg = arg('states');
+  const states = statesArg && statesArg !== 'true' ? statesArg.split(',').map(s => s.trim().toUpperCase()).filter(Boolean) : null;
+  const anyHours = arg('any-hours') === 'true';
   if (isNaN(start.getTime())) throw new Error('Invalid --from');
 
   const leads = readJson(VOLUME, []);
@@ -261,12 +264,13 @@ async function main() {
     seen.add(e);
     eligible.push(l);
   }
-  const batch = eligible.slice(0, limit);
+  const filtered = states ? eligible.filter(l => states.includes(String(l.state || '').toUpperCase())) : eligible;
+  const batch = filtered.slice(0, limit);
   const et = etParts();
   const sentToday = log.filter(l => l.status === 'sent' && l.at && l.at.slice(0, 10) === new Date().toISOString().slice(0, 10)).length;
 
   console.log(JSON.stringify({
-    dryRun, volumePool: leads.length, eligible: eligible.length, planned: batch.length,
+    dryRun, volumePool: leads.length, eligible: eligible.length, states, anyHours, planned: batch.length,
     intervalMin, intervalSec, dailyCap, sentTodayUTC: sentToday, et
   }, null, 2));
   if (dryRun) {
@@ -284,13 +288,13 @@ async function main() {
         await sleep(waitMs);
       }
       const t = etParts();
-      if (['Sat', 'Sun'].includes(t.weekday) || t.hour < 8 || t.hour >= 17) {
+      if (!anyHours && (['Sat', 'Sun'].includes(t.weekday) || t.hour < 8 || t.hour >= 17)) {
         const win = nextBusinessWindow();
         console.log(`Outside ET business hours (${t.weekday} ${t.hour}:00); resuming at ${win.toISOString()}`);
         nextAt = win;
         continue;
       }
-      if (countSentToday(readJson(LOG, [])) >= dailyCap) {
+      if (!anyHours && countSentToday(readJson(LOG, [])) >= dailyCap) {
         const tomorrow = new Date(Date.now() + 60000);
         while (tomorrow.toISOString().slice(0, 10) === new Date().toISOString().slice(0, 10)) tomorrow.setMinutes(tomorrow.getMinutes() + 15);
         const win = nextBusinessWindow(tomorrow);
