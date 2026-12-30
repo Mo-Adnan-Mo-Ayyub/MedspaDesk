@@ -1,0 +1,18 @@
+lead_id,clinic_name,email,city,state,phone,website_url,evidence_url,opened,proxy_open,clicked,first_event_at,last_event_at,priority
+VOL-025,Legacy Med Spa,info@legacymedspa.com,Sugar Hill,GA,678-765-7147,https://www.legacymedspa.com/,https://www.legacymedspa.com/,yes,yes,,2026-12-30T02:19:46.770+05:30,2026-12-30T09:07:29.444+05:30,2
+VOL-036,Thecure Medspa,info@thecuremedspa.com,Glendale,CA,818-839-1799,https://thecuremedspa.com/,https://thecuremedspa.com/,yes,,,2026-12-30T02:33:17.366+05:30,2026-12-30T06:52:13.032+05:30,2
+VOL-010,Eclataz Medspa,info@eclatazmedspa.com,Phoenix,AZ,(480) 903-4544,https://eclatazmedspa.com/,https://eclatazmedspa.com/,yes,,,2026-12-30T02:13:05.130+05:30,2026-12-30T03:26:41.548+05:30,2
+VOL-037,Sculpt Med Spa,info@sculptdtla.com,Los Angeles,CA,213.265.7285,https://sculptdtla.com/,https://sculptdtla.com/,yes,,,2026-12-30T02:45:06.520+05:30,2026-12-30T02:45:06.520+05:30,2
+VOL-029,Healthand Medspa,info@healthandmedspa.com,Tampa,FL,(727) 444-0995,https://www.healthandmedspa.com/,https://www.healthandmedspa.com/,yes,,,2026-12-30T02:23:47.406+05:30,2026-12-30T02:23:47.406+05:30,2
+VOL-019,DeLainey Aesthetics,info@delaineyaesthetics.com,Atlanta,GA,(404) 585-1388,https://delaineyaesthetics.com/,https://delaineyaesthetics.com/,yes,,,2026-12-30T02:13:40.716+05:30,2026-12-30T02:13:40.716+05:30,2
+VOL-012,Brazilian Touch MedSpa,info@braziliantouchmedspa.com,Phoenix,AZ,(480) 618-7204,https://braziliantouchmedspa.com/,https://braziliantouchmedspa.com/,yes,,,2026-12-30T02:10:23.621+05:30,2026-12-30T02:10:23.621+05:30,2
+VOL-008,Lechloe Medspa,info@lechloemedspa.com,Katy,TX,(281) 394-0370,https://www.lechloemedspa.com/,https://www.lechloemedspa.com/,yes,,,2026-12-30T02:02:19.155+05:30,2026-12-30T02:02:19.155+05:30,2
+VOL-007,Theresetlab,info@theresetlab.co,Miami,FL,(786) 741-2701,https://theresetlab.co/,https://theresetlab.co/,yes,,,2026-12-30T02:01:20.000+05:30,2026-12-30T02:01:20.000+05:30,2
+VOL-004,Rejuvé,info@rejuvemedspatx.com,Montgomery,TX,(281) 651-5170,https://rejuvemedspatx.com/contact/,https://rejuvemedspatx.com/contact/,yes,,,2026-12-30T01:52:38.021+05:30,2026-12-30T01:52:38.021+05:30,2
+VOL-017,KYA IV & Aesthetics,info@kyaivbeauty.com,Denver,CO,(720) 902-9814,https://www.kyaivbeauty.com/about-us,https://www.kyaivbeauty.com/about-us,,yes,,2026-12-30T13:34:41.803+05:30,2026-12-30T13:34:41.803+05:30,3
+VOL-038,Rejuvify Medspa,info@rejuvifymedspa.com,Los Angeles,CA,(310) 962-8900,https://www.rejuvifymedspa.com/frequently-asked-questions,https://www.rejuvifymedspa.com/frequently-asked-questions,,yes,,2026-12-30T12:42:34.821+05:30,2026-12-30T12:42:34.821+05:30,3
+VOL-005,My Skinup,info@myskinup.com,Miami,FL,(305) 395-6321,https://myskinup.com/,https://myskinup.com/,,yes,,2026-12-30T12:30:56.589+05:30,2026-12-30T12:30:56.589+05:30,3
+VOL-014,Zensken,info@zensken.com,Phoenix,AZ,(623) 824-1727,https://www.zensken.com/,https://www.zensken.com/,,yes,,2026-12-30T08:24:41.496+05:30,2026-12-30T08:24:41.496+05:30,3
+VOL-002,Natural Balance Aesthetics,info@naturalbalancehtx.com,Houston,TX,(832) 777-5608,https://naturalbalancehouston.com/,https://naturalbalancehouston.com/,,yes,,2026-12-30T07:23:26.558+05:30,2026-12-30T07:23:26.558+05:30,3
+VOL-003,Med Spasdallas,info@dallaslaserfacial.com,Dallas,TX,945-349-8200,https://medspasdallas.com/faq/,https://medspasdallas.com/faq/,,yes,,2026-12-30T07:23:08.474+05:30,2026-12-30T07:23:08.474+05:30,3
+VOL-032,Orlando Med Spa,info@healthyglowmedspa.com,Orlando,FL,407.537.9907,https://www.healthyglowmedspa.com/,https://www.healthyglowmedspa.com/,,yes,,2026-12-30T04:54:04.723+05:30,2026-12-30T04:54:04.723+05:30,3

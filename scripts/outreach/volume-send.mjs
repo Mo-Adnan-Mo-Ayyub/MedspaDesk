@@ -45,7 +45,8 @@ function norm(e) { return (e || '').toLowerCase().trim(); }
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 function esc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 function toHtml(text) {
-  return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#111">${esc(text).split(/\n{2,}/).map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
+  const linkify = s => s.replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]])/g, '<a href="$1" style="color:#0b57d0">$1</a>');
+  return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#111">${esc(text).split(/\n{2,}/).map(p => `<p>${linkify(p.replace(/\n/g, '<br>'))}</p>`).join('')}</div>`;
 }
 function etParts(d = new Date()) {
   const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d);
@@ -82,7 +83,7 @@ I built MedspaDesk for that gap: a 24/7 FAQ helper that captures name, phone, se
 
 I can set up a ${clinic} version free for 30 days so you can see the real after-hours requests it catches. If it isn't useful, we stop; after that it's $199/month.
 
-Worth a quick look?
+Want to see what it looks like? https://medspa-desk.vercel.app/
 
 Adnan | MedspaDesk
 Reply "stop" and I won't email again.`;
