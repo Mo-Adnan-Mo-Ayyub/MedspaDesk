@@ -80,10 +80,10 @@ const FOLLOWUPS = [
 
 Quick recap: MedspaDesk answers website questions at any hour, captures name/phone/treatment/preferred time, and alerts your team. You confirm every slot yourselves.
 
-Want me to set up a ${clinic} version to try? Here's a preview for your clinic: ${link}${SIGNOFF}`
+Want me to set up a ${clinic} version to try? Reply YES - one word is enough - and I'll send your preview. Here's one for your clinic: ${link}${SIGNOFF}`
   }),
   ({ clinic, link }) => ({
-    subject: `${clinic} - still worth a quick look?`,
+    subject: `Reply YES - I'll build it for ${clinic}`,
     text: `Hi ${clinic} team - quick bump on my note from earlier this week about after-hours website questions.
 
 If a visitor asks about a treatment tonight, an instant answer usually beats tomorrow morning's reply. MedspaDesk handles that first reply and hands your team the details to confirm.
@@ -91,7 +91,7 @@ If a visitor asks about a treatment tonight, an instant answer usually beats tom
 Happy to show you what it looks like for ${clinic}: ${link}${SIGNOFF}`
   }),
   ({ clinic, city, link }) => ({
-    subject: `One last thought, ${clinic} team`,
+    subject: `After 6pm, ${clinic} is closed on the internet`,
     text: `Hi ${clinic} team - one last thought on ${clinic}'s after-hours inquiries${city}: the clinics that win evening shoppers are usually just the first to answer well.
 
 MedspaDesk gives ${clinic} that instant first reply on your own website, then your team takes over. Nothing is confirmed without you.

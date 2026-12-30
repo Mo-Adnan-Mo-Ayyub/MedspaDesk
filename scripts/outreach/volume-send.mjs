@@ -151,6 +151,40 @@ Want me to build one for ${clinic}? No pressure either way. Live example: ${link
 MedspaDesk answers on your website around the clock and forwards your team a complete request to confirm or adjust. Simple for the visitor, tidy for your desk.
 
 Interested? I can set this up for ${clinic} so evening requests reach you with all the details filled in. Take a look: ${link}${SIGNOFF}`
+  }),
+  // Bold angles (added after 310 sends produced clicks but zero replies):
+  // owner pain, loss frame, tonight test, founder scarcity. One-word YES reply lowers friction to near zero.
+  ({ clinic, link }) => ({
+    subject: `${clinic} - still answering DMs at midnight?`,
+    text: `Hi ${clinic} team - I keep seeing the same thing with med spa owners: a full day of treatments, then answering patient messages late at night. You didn't build ${clinic} to be a 24/7 inbox.
+
+MedspaDesk answers your website's after-hours questions instantly and hands your team tidy requests - name, phone, treatment, preferred time - to confirm in the morning. You stay in control of every booking.
+
+Reply YES (one word is enough) and I'll build your personalized preview for ${clinic} and send it over. Or peek at a live one here: ${link}${SIGNOFF}`
+  }),
+  ({ clinic, link }) => ({
+    subject: `After 6pm, ${clinic} is closed on the internet`,
+    text: `Hi ${clinic} team - here's the uncomfortable part: your ads, Google profile and Instagram send people to your website all day... then at closing time your website goes silent. Evening visitors ask, hear nothing, and book elsewhere by morning.
+
+MedspaDesk keeps ${clinic} answering instantly all night and captures the request for your team. Nothing is confirmed without you.
+
+Reply YES and I'll build your ${clinic} preview today. You can also see it live here: ${link}${SIGNOFF}`
+  }),
+  ({ clinic, link }) => ({
+    subject: `Test your own site tonight at 9pm`,
+    text: `Hi ${clinic} team - try this tonight: open ${clinic}'s website at 9pm on your phone and ask a question, like a first-time visitor would. Nothing answers back. That silence is exactly where ready-to-book patients drift to the next clinic on the list.
+
+MedspaDesk is the instant answer your site is missing: friendly replies at any hour, details captured, your team alerted, your team confirming.
+
+Reply YES (seriously, one word) and I'll send your personalized demo. Here's a live example first: ${link}${SIGNOFF}`
+  }),
+  ({ clinic, link }) => ({
+    subject: `I have 3 install slots open this week`,
+    text: `Hi ${clinic} team - quick heads-up: I personally set up every MedspaDesk demo - your services, your hours, your booking flow - and I only open a few installs at a time so each one is done properly.
+
+Clinics quietly lose ready-to-book patients every night after the front desk closes. I'd rather ${clinic} be the one answering.
+
+Want one of the slots? Reply YES and I'll claim it for ${clinic} and send your preview. Live demo here: ${link}${SIGNOFF}`
   })
 ];
 function compose(lead) {
