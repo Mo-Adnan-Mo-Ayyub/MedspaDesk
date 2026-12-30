@@ -132,6 +132,7 @@ async function main() {
   const dryRun = arg('dry-run') === 'true';
   const limit = Number(arg('limit', '300'));
   const intervalMin = Number(arg('interval', '3'));
+  const intervalSec = Number(arg('interval-sec', '0'));
   const dailyCap = Number(arg('daily-cap', '100'));
   const startArg = arg('from');
   const start = startArg ? new Date(startArg) : new Date();
@@ -160,7 +161,7 @@ async function main() {
 
   console.log(JSON.stringify({
     dryRun, volumePool: leads.length, eligible: eligible.length, planned: batch.length,
-    intervalMin, dailyCap, sentTodayUTC: sentToday, et
+    intervalMin, intervalSec, dailyCap, sentTodayUTC: sentToday, et
   }, null, 2));
   if (dryRun) {
     for (const l of batch.slice(0, 10)) console.log(`[dry-run] ${l.lead_id} <${l.email}> | ${compose(l).subject}`);
@@ -230,7 +231,7 @@ async function main() {
       else consecutiveApiFails = 0;
       if (consecutiveApiFails >= 3) { appendResult('STOP after 3 API rejections'); break; }
     }
-    nextAt = new Date(Date.now() + intervalMin * 60000);
+    nextAt = new Date(Date.now() + (intervalSec > 0 ? intervalSec * 1000 : intervalMin * 60000));
   }
   appendResult(`DONE sent=${sent} failed=${failed}`);
   console.log(JSON.stringify({ sent, failed }, null, 2));
