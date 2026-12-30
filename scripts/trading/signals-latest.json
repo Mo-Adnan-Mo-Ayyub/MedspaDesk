@@ -1,0 +1,90 @@
+{
+  "generated": "2026-12-31",
+  "mode": "PAPER ONLY \u2014 no real orders",
+  "signals": [
+    {
+      "ticker": "SPY",
+      "date": "2026-12-30",
+      "close": 729.74,
+      "ema20": 725.98,
+      "ema50": 732.77,
+      "sma200": 734.0,
+      "rsi14": 53.4,
+      "signal": false,
+      "in_position": false,
+      "action": "HOLD"
+    },
+    {
+      "ticker": "QQQ",
+      "date": "2026-12-30",
+      "close": 669.63,
+      "ema20": 664.21,
+      "ema50": 671.94,
+      "sma200": 687.83,
+      "rsi14": 56.7,
+      "signal": false,
+      "in_position": false,
+      "action": "HOLD"
+    },
+    {
+      "ticker": "AAPL",
+      "date": "2026-12-30",
+      "close": 339.98,
+      "ema20": 342.09,
+      "ema50": 342.11,
+      "sma200": 313.29,
+      "rsi14": 38.1,
+      "signal": false,
+      "in_position": false,
+      "action": "HOLD"
+    },
+    {
+      "ticker": "MSFT",
+      "date": "2026-12-30",
+      "close": 462.17,
+      "ema20": 461.3,
+      "ema50": 477.76,
+      "sma200": 450.06,
+      "rsi14": 52.5,
+      "signal": false,
+      "in_position": false,
+      "action": "HOLD"
+    },
+    {
+      "ticker": "NVDA",
+      "date": "2026-12-30",
+      "close": 136.67,
+      "ema20": 140.29,
+      "ema50": 158.67,
+      "sma200": 196.93,
+      "rsi14": 53.3,
+      "signal": false,
+      "in_position": false,
+      "action": "HOLD"
+    },
+    {
+      "ticker": "BTC-USD",
+      "date": "2026-12-30",
+      "close": 48209.32,
+      "ema20": 48642.56,
+      "ema50": 54420.94,
+      "sma200": 68091.03,
+      "rsi14": 65.1,
+      "signal": false,
+      "in_position": false,
+      "action": "HOLD"
+    },
+    {
+      "ticker": "ETH-USD",
+      "date": "2026-12-30",
+      "close": 1556.02,
+      "ema20": 1539.59,
+      "ema50": 1661.78,
+      "sma200": 2032.96,
+      "rsi14": 69.8,
+      "signal": false,
+      "in_position": false,
+      "action": "HOLD"
+    }
+  ]
+}
