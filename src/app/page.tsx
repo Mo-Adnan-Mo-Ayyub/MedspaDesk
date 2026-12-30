@@ -205,14 +205,14 @@ export default function Home() {
             We&apos;ll configure a demo for your clinic and install it on your site. You only keep it if it brings you leads.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <a href="mailto:hello@medspadesk.com?subject=MedspaDesk%20Demo%20Request&body=Hi%2C%20I%27d%20like%20a%20demo%20for%20my%20med%20spa.%0A%0AClinic%20name%3A%0AWebsite%3A%0ACity%3A%0ABest%20phone%20number%3A" className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-emerald-800 hover:bg-emerald-50">
+            <a href="mailto:moadnanmoayyub@gmail.com?subject=MedspaDesk%20Demo%20Request&body=Hi%2C%20I%27d%20like%20a%20demo%20for%20my%20med%20spa.%0A%0AClinic%20name%3A%0AWebsite%3A%0ACity%3A%0ABest%20phone%20number%3A" className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-emerald-800 hover:bg-emerald-50">
               Request a free demo
             </a>
             <a href="#demo" className="rounded-full border border-emerald-400 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-600">
               Try the demo again
             </a>
           </div>
-          <p className="mt-4 text-sm text-emerald-200">Or email: hello@medspadesk.com</p>
+          <p className="mt-4 text-sm text-emerald-200">Or email: moadnanmoayyub@gmail.com</p>
         </div>
       </section>
 
@@ -224,7 +224,7 @@ export default function Home() {
           </div>
           <div className="flex gap-5">
             <Link href="/login" className="hover:text-slate-800">Client login</Link>
-            <a href="mailto:hello@medspadesk.com" className="hover:text-slate-800">Contact</a>
+            <a href="mailto:moadnanmoayyub@gmail.com" className="hover:text-slate-800">Contact</a>
           </div>
         </div>
       </footer>
