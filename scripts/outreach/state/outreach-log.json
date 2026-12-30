@@ -1283,5 +1283,35 @@
     "source": "volume-send",
     "evidence_url": "https://refreshmedspala.com/",
     "messageId": "<202612301355.82897059236@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-30T13:57:25.208Z",
+    "scheduled_for": "2026-12-30T13:57:25.208Z",
+    "lead_id": "VOL-042",
+    "clinic_name": "Synerchi Medspa",
+    "city": "San Diego",
+    "state": "CA",
+    "to": "info@synerchimedspa.com",
+    "template": "volume300",
+    "subject": "Who answers Synerchi Medspa's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://synerchimedspa.com/med-spa/botox-and-dysport/",
+    "messageId": "<202612301356.19290291595@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-30T13:58:26.418Z",
+    "scheduled_for": "2026-12-30T13:58:26.418Z",
+    "lead_id": "VOL-043",
+    "clinic_name": "Siti Med Spa",
+    "city": "San Diego",
+    "state": "CA",
+    "to": "info@sitimedspa.com",
+    "template": "volume300",
+    "subject": "Who answers Siti Med Spa's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://www.sitimedspa.com/",
+    "messageId": "<202612301357.19071073259@smtp-relay.mailin.fr>"
   }
 ]
