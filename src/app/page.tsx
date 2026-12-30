@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import ChatWidget from "@/components/ChatWidget";
+import DemoRequestForm from "@/components/DemoRequestForm";
 import { DEMO_CLINIC } from "@/lib/clinic-shared";
 
 const painPoints = [
@@ -33,7 +34,12 @@ const steps = [
   { n: "3", title: "You confirm & measure", desc: "Leads arrive in your inbox and dashboard. See after-hours captures, bookings, and revenue recovered." },
 ];
 
-export default function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<{ clinic?: string | string[]; city?: string | string[] }> }) {
+  const sp = await searchParams;
+  const cleanParam = (v: string | string[] | undefined, max: number) =>
+    (Array.isArray(v) ? v[0] : v || "").replace(/[<>]/g, "").trim().slice(0, max);
+  const clinicParam = cleanParam(sp.clinic, 80);
+  const cityParam = cleanParam(sp.city, 40);
   return (
     <div className="min-h-screen bg-white text-slate-900">
       <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/90 backdrop-blur">
@@ -53,6 +59,15 @@ export default function Home() {
           </a>
         </div>
       </header>
+
+      {clinicParam && (
+        <div className="border-b border-emerald-100 bg-emerald-50">
+          <div className="mx-auto max-w-6xl px-5 py-3 text-center text-sm text-emerald-900">
+            <span className="font-semibold">Preview prepared for {clinicParam}</span>
+            {cityParam ? ` (${cityParam})` : ""} — try the live demo below, then request yours in 30 seconds.
+          </div>
+        </div>
+      )}
 
       <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-16 md:grid-cols-2 md:items-center md:pt-24">
         <div>
@@ -204,15 +219,14 @@ export default function Home() {
           <p className="mx-auto mt-4 max-w-2xl text-emerald-100 leading-7">
             We&apos;ll configure a demo for your clinic and install it on your site. You only keep it if it brings you leads.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <a href="mailto:moadnanmoayyub@gmail.com?subject=MedspaDesk%20Demo%20Request&body=Hi%2C%20I%27d%20like%20a%20demo%20for%20my%20med%20spa.%0A%0AClinic%20name%3A%0AWebsite%3A%0ACity%3A%0ABest%20phone%20number%3A" className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-emerald-800 hover:bg-emerald-50">
-              Request a free demo
-            </a>
-            <a href="#demo" className="rounded-full border border-emerald-400 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-600">
-              Try the demo again
-            </a>
+          <div className="mt-8">
+            <DemoRequestForm initialClinic={clinicParam} initialCity={cityParam} />
           </div>
-          <p className="mt-4 text-sm text-emerald-200">Or email: moadnanmoayyub@gmail.com</p>
+          <p className="mt-5 text-sm text-emerald-200">
+            Prefer email? <a href="mailto:moadnanmoayyub@gmail.com?subject=MedspaDesk%20Demo%20Request" className="underline hover:text-white">moadnanmoayyub@gmail.com</a>
+            {" · "}
+            <a href="#demo" className="underline hover:text-white">Try the live demo first</a>
+          </p>
         </div>
       </section>
 

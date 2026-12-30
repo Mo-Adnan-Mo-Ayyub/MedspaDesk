@@ -84,7 +84,7 @@ function variantIndex(seedStr, n) {
 }
 const SIGNOFF = `\n\nAdnan | MedspaDesk\nReply "stop" and I won't email again.`;
 const EMAIL_VARIANTS = [
-  ({ clinic, city }) => ({
+  ({ clinic, city, link }) => ({
     subject: `Who answers ${clinic}'s site at 9 PM?`,
     text: `Hi ${clinic} team - quick question: who answers website questions${city} after the front desk closes?
 
@@ -92,9 +92,9 @@ MedspaDesk is a small website helper that answers common questions at any hour, 
 
 I can put a version together for ${clinic} so you can judge it on the real requests it catches. If it's not useful, we simply stop.
 
-See a live example here: ${DEMO_LINK}${SIGNOFF}`
+See a live example here: ${link}${SIGNOFF}`
   }),
-  ({ clinic }) => ({
+  ({ clinic, link }) => ({
     subject: `${clinic} - who catches evening messages?`,
     text: `Hi ${clinic} team - most people look into treatments in the evening, then move on if nobody replies. That quiet gap after close is where good inquiries go cold.
 
@@ -102,62 +102,63 @@ MedspaDesk sits on your website and answers right away, day or night. It gathers
 
 Open to me setting one up for ${clinic} to try on your real traffic?
 
-Here's a live example: ${DEMO_LINK}${SIGNOFF}`
+Here's a live example: ${link}${SIGNOFF}`
   }),
-  ({ clinic, cityName }) => ({
+  ({ clinic, cityName, link }) => ({
     subject: cityName ? `Late-night visitors ${cityName}` : `Your late-night visitors`,
     text: `Hi ${clinic} team - treatment research usually happens at night, but the answer comes the next morning. By then, plenty of people have already booked somewhere else.
 
 That's the gap MedspaDesk fills: instant answers on your site at any hour, and it captures name, phone, treatment and preferred time for your team to follow up. Your staff still confirms every slot.
 
-Want me to show you what a version for ${clinic} would look like? You can see the live demo here: ${DEMO_LINK}${SIGNOFF}`
+Want me to show you what a version for ${clinic} would look like? You can see the live demo here: ${link}${SIGNOFF}`
   }),
-  ({ clinic }) => ({
+  ({ clinic, link }) => ({
     subject: `Weekend questions for ${clinic}`,
     text: `Hi ${clinic} team - when someone asks about availability or treatment options on a Saturday, how quickly do they hear back?
 
 MedspaDesk replies instantly on your website whenever the desk is closed, collects the person's details and preferred time, and alerts your team to confirm. Nothing gets booked without your approval.
 
-Happy to set up a trial version for ${clinic} - just reply and I'll configure your treatments and hours. Live demo: ${DEMO_LINK}${SIGNOFF}`
+Happy to set up a trial version for ${clinic} - just reply and I'll configure your treatments and hours. Live demo: ${link}${SIGNOFF}`
   }),
-  ({ clinic }) => ({
+  ({ clinic, link }) => ({
     subject: `A quick idea for ${clinic}'s front desk`,
     text: `Hi ${clinic} team - your front desk has plenty to handle during the day. The weak spot is after close, when website questions sit unanswered until morning.
 
 MedspaDesk answers those questions on your site right away and passes your team a tidy request: name, phone, treatment, preferred time. You stay in charge of confirming.
 
-Worth a look? I can set it up for ${clinic} and nothing goes live without your okay. Here's the demo: ${DEMO_LINK}${SIGNOFF}`
+Worth a look? I can set it up for ${clinic} and nothing goes live without your okay. Here's the demo: ${link}${SIGNOFF}`
   }),
-  ({ clinic }) => ({
+  ({ clinic, link }) => ({
     subject: `How fast does ${clinic} reply after close?`,
     text: `Hi ${clinic} team - patients often compare two or three clinics over a single evening and go with whoever answered first.
 
 MedspaDesk makes ${clinic} the fast answer: it responds on your website at any hour, captures the details that matter, and alerts your team. Confirming appointments remains entirely yours.
 
-I can configure one around ${clinic}'s treatments and hours. Want to see it in action? ${DEMO_LINK}${SIGNOFF}`
+I can configure one around ${clinic}'s treatments and hours. Want to see it in action? ${link}${SIGNOFF}`
   }),
-  ({ clinic }) => ({
+  ({ clinic, link }) => ({
     subject: `${clinic}'s contact form after hours`,
     text: `Hi ${clinic} team - a contact form helps little at 10 PM when the reply arrives tomorrow. Answering right away keeps the conversation, and the booking, alive.
 
 MedspaDesk chats with visitors on your site, answers the common questions, and sends your team the person's name, phone, treatment and preferred time. Your team confirms every booking personally.
 
-Want me to build one for ${clinic}? No pressure either way. Live example: ${DEMO_LINK}${SIGNOFF}`
+Want me to build one for ${clinic}? No pressure either way. Live example: ${link}${SIGNOFF}`
   }),
-  ({ clinic }) => ({
+  ({ clinic, link }) => ({
     subject: `A 9 PM question for ${clinic}`,
     text: `Hi ${clinic} team - picture a visitor asking about a treatment at 9 PM. Right now that message probably waits until morning, if they don't drift elsewhere first.
 
 MedspaDesk answers on your website around the clock and forwards your team a complete request to confirm or adjust. Simple for the visitor, tidy for your desk.
 
-Interested? I can set this up for ${clinic} so evening requests reach you with all the details filled in. Take a look: ${DEMO_LINK}${SIGNOFF}`
+Interested? I can set this up for ${clinic} so evening requests reach you with all the details filled in. Take a look: ${link}${SIGNOFF}`
   })
 ];
 function compose(lead) {
   const clinic = cleanClinic(lead.display_name || lead.clinic_name) || 'your clinic';
   const city = lead.city ? ` in ${lead.city}` : '';
   const idx = variantIndex(`${lead.lead_id}|${lead.email || ''}`, EMAIL_VARIANTS.length);
-  const v = EMAIL_VARIANTS[idx]({ clinic, city, cityName: lead.city || '' });
+  const link = `${DEMO_LINK}?clinic=${encodeURIComponent(clinic)}${lead.city ? `&city=${encodeURIComponent(lead.city)}` : ''}`;
+  const v = EMAIL_VARIANTS[idx]({ clinic, city, cityName: lead.city || '', link });
   return { ...v, variant: `V${idx + 1}` };
 }
 async function sendBrevo({ to, toName, subject, textContent, htmlContent, tags }) {
