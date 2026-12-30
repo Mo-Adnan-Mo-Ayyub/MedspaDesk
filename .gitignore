@@ -44,3 +44,6 @@ next-env.d.ts
 
 # local demo data
 /data
+
+# personal career pipeline (contains private resume details — local only, never commit)
+/career/
