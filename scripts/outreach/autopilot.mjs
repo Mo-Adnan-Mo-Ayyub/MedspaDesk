@@ -128,13 +128,13 @@ function followupText(template, lead) {
 
 Most visitors who browse after 6 PM won't leave a voicemail or fill out a long form. The helper I built answers FAQs, captures name/phone/service/time and alerts your front desk — you confirm every slot.
 
-Want me to set up a ${lead.clinic_name} version this week (free 30 days, then $199/mo only if it catches real requests)?
+Want me to set up a ${lead.clinic_name} version this week? No obligation - you only keep it if it catches real requests.
 
 Adnan | MedspaDesk
 Reply "stop" and I won't email again.`;
   if (template === 'followup5') return `${greet} — one quick thought on ${lead.clinic_name}'s after-hours leads.
 
-Even 1–2 caught evening consults a month usually covers the $199 pilot. I can configure your services and hours in about 10 minutes; nothing goes live without your okay.
+Even a handful of caught evening consults a month usually pays for itself. I can configure your services and hours in about 10 minutes; nothing goes live without your okay.
 
 Want me to set it up?
 
