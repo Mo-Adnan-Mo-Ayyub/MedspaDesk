@@ -4238,5 +4238,27 @@
     "source": "volume-send",
     "evidence_url": "https://dayamedspa.com/",
     "messageId": "<202612301436.67879845783@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-30T17:18:27.353Z",
+    "lead_id": "V30-018",
+    "clinic_name": "OBNoxious Beauty MedSpa",
+    "to": "info@obnoxiousbeauty.com",
+    "template": "day1",
+    "subject": "Who answers OBNoxious Beauty MedSpa's site at 9 PM?",
+    "status": "failed",
+    "source": "autopilot",
+    "error": "BREVO_API_KEY / BREVO_SENDER_EMAIL missing"
+  },
+  {
+    "at": "2026-12-30T17:18:28.456Z",
+    "lead_id": "V30-022",
+    "clinic_name": "Ecobel Med Spa",
+    "to": "info@ecobelmedspa.com",
+    "template": "day1",
+    "subject": "Who answers Ecobel Med Spa's site at 9 PM?",
+    "status": "failed",
+    "source": "autopilot",
+    "error": "BREVO_API_KEY / BREVO_SENDER_EMAIL missing"
   }
 ]
