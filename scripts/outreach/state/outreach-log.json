@@ -273,18 +273,7 @@
     "messageId": "<202612291446.71994352862@smtp-relay.mailin.fr>"
   },
   {
-    "at": "2026-12-29T20:45:07.218Z",
-    "lead_id": "V30-021",
-    "clinic_name": "A Bless Beauty",
-    "to": "info@ablessbeauty.com",
-    "template": "day1",
-    "subject": "Quick question about A Bless Beauty's after-hours consult requests",
-    "status": "queued",
-    "source": "local-batch",
-    "queued_at": "2026-12-29T14:49:24.959Z"
-  },
-  {
-    "at": "2026-12-29T20:45:07.218Z",
+    "at": "2026-12-30T13:57:21.457Z",
     "lead_id": "V30-022",
     "clinic_name": "Ecobel Med Spa",
     "to": "info@ecobelmedspa.com",
@@ -295,7 +284,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:45:07.218Z",
+    "at": "2026-12-30T13:57:21.457Z",
     "lead_id": "V30-023",
     "clinic_name": "Voci MedSpa",
     "to": "info@vocimedspa.com",
@@ -306,7 +295,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:45:07.218Z",
+    "at": "2026-12-30T13:57:21.457Z",
     "lead_id": "V30-024",
     "clinic_name": "Skindulgence Medspa",
     "to": "info@skindulgencemedspa.com",
@@ -317,7 +306,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:45:07.218Z",
+    "at": "2026-12-30T13:57:21.457Z",
     "lead_id": "V30-025",
     "clinic_name": "Med Boutique",
     "to": "info@beautifycharlotte.com",
@@ -328,7 +317,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:45:07.218Z",
+    "at": "2026-12-30T13:57:21.457Z",
     "lead_id": "V30-026",
     "clinic_name": "Genevieve & Co.",
     "to": "hello@medspaclt.com",
@@ -339,7 +328,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:45:07.218Z",
+    "at": "2026-12-30T13:57:21.457Z",
     "lead_id": "V30-027",
     "clinic_name": "Plumped",
     "to": "hello@plumpedclt.com",
@@ -350,7 +339,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:45:07.218Z",
+    "at": "2026-12-30T13:57:21.457Z",
     "lead_id": "V30-028",
     "clinic_name": "M2 Medical Spa & Wellness",
     "to": "info@m2medicalspaandwellness.com",
@@ -361,7 +350,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:45:07.218Z",
+    "at": "2026-12-30T13:57:21.457Z",
     "lead_id": "V30-029",
     "clinic_name": "Aesthetic Philosophy",
     "to": "julie@ncaestheticphilosophy.com",
@@ -372,7 +361,7 @@
     "queued_at": "2026-12-29T14:49:24.959Z"
   },
   {
-    "at": "2026-12-29T20:45:07.218Z",
+    "at": "2026-12-30T13:57:21.457Z",
     "lead_id": "V30-030",
     "clinic_name": "Fanous MedSpa",
     "to": "info@fanousmedspa.com",
@@ -1073,5 +1062,226 @@
     "status": "failed",
     "source": "autopilot",
     "error": "BREVO_API_KEY / BREVO_SENDER_EMAIL missing"
+  },
+  {
+    "at": "2026-12-29T20:53:16.028Z",
+    "scheduled_for": "2026-12-29T20:53:16.028Z",
+    "lead_id": "VOL-028",
+    "clinic_name": "The Modern Aesthetic Med Spa",
+    "city": "Charlotte",
+    "state": "NC",
+    "to": "info@themodernaesthetic.co",
+    "template": "volume300",
+    "subject": "Who answers The Modern Aesthetic Med Spa's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://www.themodernaesthetic.co/contact",
+    "messageId": "<202612292052.43474922192@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:54:12.923Z",
+    "scheduled_for": "2026-12-29T20:54:12.923Z",
+    "lead_id": "VOL-029",
+    "clinic_name": "Healthand Medspa",
+    "city": "Tampa",
+    "state": "FL",
+    "to": "info@healthandmedspa.com",
+    "template": "volume300",
+    "subject": "Who answers Healthand Medspa's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://www.healthandmedspa.com/",
+    "messageId": "<202612292053.49093740729@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:55:13.812Z",
+    "scheduled_for": "2026-12-29T20:55:13.812Z",
+    "lead_id": "VOL-030",
+    "clinic_name": "Kiyani Medspa",
+    "city": "Tampa",
+    "state": "FL",
+    "to": "info@kiyanimedspa.com",
+    "template": "volume300",
+    "subject": "Who answers Kiyani Medspa's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://kiyanimedspa.com/services/",
+    "messageId": "<202612292054.23569774427@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:56:14.540Z",
+    "scheduled_for": "2026-12-29T20:56:14.540Z",
+    "lead_id": "VOL-031",
+    "clinic_name": "Aria Med Spa",
+    "city": "Clearwater",
+    "state": "FL",
+    "to": "info@aria-medspa.com",
+    "template": "volume300",
+    "subject": "Who answers Aria Med Spa's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://aria-medspa.com/",
+    "messageId": "<202612292055.31917256392@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:57:15.164Z",
+    "scheduled_for": "2026-12-29T20:57:15.164Z",
+    "lead_id": "VOL-032",
+    "clinic_name": "Orlando Med Spa",
+    "city": "Orlando",
+    "state": "FL",
+    "to": "info@healthyglowmedspa.com",
+    "template": "volume300",
+    "subject": "Who answers Orlando Med Spa's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://www.healthyglowmedspa.com/",
+    "messageId": "<202612292056.68116178928@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:58:00.709Z",
+    "scheduled_for": "2026-12-29T20:57:59.880Z",
+    "lead_id": "V30-021",
+    "clinic_name": "A Bless Beauty",
+    "to": "info@ablessbeauty.com",
+    "template": "day1",
+    "subject": "Who answers A Bless Beauty's site at 9 PM?",
+    "status": "sent",
+    "messageId": "<202612292057.68191898537@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:58:15.979Z",
+    "scheduled_for": "2026-12-29T20:58:15.979Z",
+    "lead_id": "VOL-033",
+    "clinic_name": "Wellness 360 Plus",
+    "city": "Tampa",
+    "state": "FL",
+    "to": "info@wellness360plus.com",
+    "template": "volume300",
+    "subject": "Who answers Wellness 360 Plus's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://www.wellness360plus.com/",
+    "messageId": "<202612292057.30227773731@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T20:59:16.827Z",
+    "scheduled_for": "2026-12-29T20:59:16.827Z",
+    "lead_id": "VOL-034",
+    "clinic_name": "Beyond Skinmed Spa",
+    "city": "Los Angeles",
+    "state": "CA",
+    "to": "info@beyondskinmedspa.com",
+    "template": "volume300",
+    "subject": "Who answers Beyond Skinmed Spa's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://beyondskinmedspa.com/",
+    "messageId": "<202612292058.75082234709@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T21:00:17.611Z",
+    "scheduled_for": "2026-12-29T21:00:17.611Z",
+    "lead_id": "VOL-035",
+    "clinic_name": "Renouveau Medspa",
+    "city": "Los Angeles",
+    "state": "CA",
+    "to": "info@renouveaumedspa.com",
+    "template": "volume300",
+    "subject": "Who answers Renouveau Medspa's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://renouveaumedspa.com/",
+    "messageId": "<202612292059.84044766811@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T21:01:18.413Z",
+    "scheduled_for": "2026-12-29T21:01:18.413Z",
+    "lead_id": "VOL-036",
+    "clinic_name": "Thecure Medspa",
+    "city": "Glendale",
+    "state": "CA",
+    "to": "info@thecuremedspa.com",
+    "template": "volume300",
+    "subject": "Who answers Thecure Medspa's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://thecuremedspa.com/",
+    "messageId": "<202612292100.58299761655@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T21:02:19.133Z",
+    "scheduled_for": "2026-12-29T21:02:19.133Z",
+    "lead_id": "VOL-037",
+    "clinic_name": "Sculpt Med Spa",
+    "city": "Los Angeles",
+    "state": "CA",
+    "to": "info@sculptdtla.com",
+    "template": "volume300",
+    "subject": "Who answers Sculpt Med Spa's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://sculptdtla.com/",
+    "messageId": "<202612292101.84196856331@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T21:03:20.015Z",
+    "scheduled_for": "2026-12-29T21:03:20.015Z",
+    "lead_id": "VOL-038",
+    "clinic_name": "Rejuvify Medspa",
+    "city": "Los Angeles",
+    "state": "CA",
+    "to": "info@rejuvifymedspa.com",
+    "template": "volume300",
+    "subject": "Who answers Rejuvify Medspa's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://www.rejuvifymedspa.com/frequently-asked-questions",
+    "messageId": "<202612292102.97093094295@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T21:04:20.648Z",
+    "scheduled_for": "2026-12-29T21:04:20.648Z",
+    "lead_id": "VOL-039",
+    "clinic_name": "V Ivia Medspatampa",
+    "city": "Mabry Hwy Tampa",
+    "state": "FL",
+    "to": "info@viviamedspatampa.com",
+    "template": "volume300",
+    "subject": "Who answers V Ivia Medspatampa's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://www.viviamedspatampa.com/",
+    "messageId": "<202612292103.92382163404@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-29T21:05:21.538Z",
+    "scheduled_for": "2026-12-29T21:05:21.538Z",
+    "lead_id": "VOL-040",
+    "clinic_name": "- DermSilkTreatments",
+    "city": "Burbank",
+    "state": "CA",
+    "to": "info@dermsilktreatments.com",
+    "template": "volume300",
+    "subject": "Who answers - DermSilkTreatments's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://www.dermsilktreatments.com/pages/make-a-appointment",
+    "messageId": "<202612292104.15082615146@smtp-relay.mailin.fr>"
+  },
+  {
+    "at": "2026-12-30T13:56:13.988Z",
+    "scheduled_for": "2026-12-30T13:56:13.988Z",
+    "lead_id": "VOL-041",
+    "clinic_name": "Refresh Medspala",
+    "city": "",
+    "state": "",
+    "to": "info@refreshmedspala.com",
+    "template": "volume300",
+    "subject": "Who answers Refresh Medspala's site at 9 PM?",
+    "status": "sent",
+    "source": "volume-send",
+    "evidence_url": "https://refreshmedspala.com/",
+    "messageId": "<202612301355.82897059236@smtp-relay.mailin.fr>"
   }
 ]
