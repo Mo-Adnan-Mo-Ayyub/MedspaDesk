@@ -58,3 +58,12 @@ clips per scene (flythroughs, transformations, impossible chambers) → same ass
 3. "The Trillion-Dollar Mistake Big Tech Is Afraid To Talk About"
 4. "AI Just Killed These 7 Jobs. Here's The Timeline."
 5. "Inside The $100B Race To Own Your Brain Data"
+
+## Status: prototype rendered (zero-budget track)
+`viral1-zero-employee.mp4` — 45s vertical Short: NASA Earth-at-Night motion (public domain) + animated
+chart/phone visuals with pan/zoom crops, xfade cuts every ~5s, saturation/vignette grade,
+Edge neural voice (ChristopherNeural) + word-by-word karaoke captions (proportional timing fallback;
+Edge stream sent no WordBoundary events in this environment). Render: `python make-viral.py`
+(full ffmpeg via pip imageio-ffmpeg; capped 2.8Mbit/s — the noise filter was removed after it
+blew bitrate to 12Mbit/s and filled the disk mid-render). Still NOT AI-generated motion:
+all generators in this workspace lack valid credentials (tested Veo/Seedream/muse defaults).
