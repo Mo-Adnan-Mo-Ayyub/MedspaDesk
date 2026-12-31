@@ -187,7 +187,7 @@ Clinics quietly lose ready-to-book patients every night after the front desk clo
 Want one of the slots? Reply YES and I'll claim it for ${clinic} and send your preview. Live demo here: ${link}${SIGNOFF}`
   })
 ];
-function compose(lead) {
+function composeBase(lead) {
   const clinic = cleanClinic(lead.display_name || lead.clinic_name) || 'your clinic';
   const city = lead.city ? ` in ${lead.city}` : '';
   const idx = variantIndex(`${lead.lead_id}|${lead.email || ''}`, EMAIL_VARIANTS.length);
@@ -195,6 +195,37 @@ function compose(lead) {
   const v = EMAIL_VARIANTS[idx]({ clinic, city, cityName: lead.city || '', link });
   return { ...v, variant: `V${idx + 1}` };
 }
+// Unique PS hook per recipient (12 base variants x 20 PS lines = 240 combos).
+// Crisp, reply-triggering one-liners; no prices/money figures anywhere.
+const PS_LINES = [
+  'PS: Try opening your own site at 9pm tonight and asking a question. That silence is the whole problem.',
+  'PS: I set these up personally, so I only onboard a few clinics at a time.',
+  'PS: One-word reply is enough — YES — and I will send your personalized preview today.',
+  'PS: Your competitors answer at 9pm. Most clinics still don\'t. That gap is the opportunity.',
+  'PS: Imagine your last patient of the day booking herself at 10pm without anyone lifting a finger.',
+  'PS: No app for your patients to download. It lives right on your website.',
+  'PS: Your team stays in total control — every booking confirmed by a human, every time.',
+  'PS: I built this after watching owners answer patient messages at midnight. Never again, if I can help it.',
+  'PS: The demo link above is live — try asking it about Botox pricing like a real patient would.',
+  'PS: If after-hours requests are not a priority, just ignore me. No hard feelings, no follow-up spam beyond this.',
+  'PS: Front desks are busy until close. This covers everything after close, weekends included.',
+  'PS: Setup is me configuring your services and hours — about ten minutes of your time, total.',
+  'PS: Patients research treatments at night and decide by morning. Be the clinic that answered first.',
+  'PS: It captures name, phone, treatment and preferred time — your team just confirms and books.',
+  'PS: Small thing, big difference: replying in seconds instead of tomorrow morning.',
+  'PS: You already pay to bring visitors to your site. This stops them leaking away after dark.',
+  'PS: Worth one word? YES and your preview is on its way.',
+  'PS: No contract games — if it does not catch real requests for you, we simply stop.',
+  'PS: Your Instagram DMs at midnight could be your website\'s job instead.',
+  'PS: Open the demo, ask it anything a patient would ask at night. That\'s the whole pitch, live.',
+];
+function compose(lead) {
+  const base = composeBase(lead);
+  const ps = PS_LINES[variantIndex(`${lead.lead_id}|${lead.email || ''}|ps`, PS_LINES.length)];
+  const text = base.text.replace(SIGNOFF, `\n\n${ps}${SIGNOFF}`);
+  return { subject: base.subject, text, variant: base.variant };
+}
+
 async function sendBrevo({ to, toName, subject, textContent, htmlContent, tags }) {
   const payload = JSON.stringify({
     sender: { name: process.env.BREVO_SENDER_NAME || 'Adnan | MedspaDesk', email: process.env.BREVO_SENDER_EMAIL },
