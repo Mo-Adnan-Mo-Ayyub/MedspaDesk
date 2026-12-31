@@ -153,5 +153,35 @@
     "email": "info@techandtouch.com",
     "reason": "Brevo hard bounce (jobs)",
     "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "info@theaestheticranch.com",
+    "reason": "no_thanks_reply",
+    "at": "2026-12-28T22:02:22.864Z"
+  },
+  {
+    "email": "info@pielaesthetics.co",
+    "reason": " Brevo soft bounce: no MX for pielaesthetics.co",
+    "at": "2026-12-29T19:37:35.017Z"
+  },
+  {
+    "email": "info@embermedicalspa.com",
+    "reason": "Brevo",
+    "at": "2026-12-29T19:37:35.159Z"
+  },
+  {
+    "email": "info@browsbyjulie.com",
+    "reason": "Brevo bounce/spam event",
+    "at": "2026-12-29T20:53:32.497Z"
+  },
+  {
+    "email": "info@essepmu.com",
+    "reason": "Brevo bounce/spam event",
+    "at": "2026-12-29T20:53:32.497Z"
+  },
+  {
+    "email": "info@kiyanimedspa.com",
+    "reason": "Brevo bounce/spam event",
+    "at": "2026-12-30T13:55:59.866Z"
   }
 ]
