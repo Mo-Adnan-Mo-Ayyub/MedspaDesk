@@ -43,7 +43,7 @@ function arg(name, fallback = null) {
   if (!v || v.startsWith('--')) return 'true';
   return v;
 }
-function readJson(p, f) { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return f; } }
+function readJson(p, f) { try { return JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, '')); } catch { return f; } }
 function writeJson(p, v) {
   fs.mkdirSync(path.dirname(p), { recursive: true });
   fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');

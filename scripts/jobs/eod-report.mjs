@@ -9,7 +9,7 @@ import path from 'path';
 
 const ROOT = process.cwd();
 const today = new Date().toISOString().slice(0, 10);
-function readJson(p, f) { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return f; } }
+function readJson(p, f) { try { return JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, '')); } catch { return f; } }
 
 const clinicLog = readJson(path.join(ROOT, 'data', 'outreach-log.json'), []);
 const jobLog = readJson(path.join(ROOT, 'career', 'applications-log.json'), []);

@@ -99,7 +99,7 @@ const COMPANIES = [
 const JUNK = new Set(['sentry.io','wixpress.com','googleapis.com','gstatic.com','cloudflare.com','facebook.com','instagram.com','linkedin.com','twitter.com','youtube.com','example.com']);
 const FREEMAIL = new Set(['gmail.com','yahoo.com','hotmail.com','outlook.com','aol.com','icloud.com','live.com']);
 
-function readJson(p, f) { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return f; } }
+function readJson(p, f) { try { return JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, '')); } catch { return f; } }
 function norm(e) { return (e || '').toLowerCase().trim(); }
 const stripHtml = h => h.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ')
   .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'")
