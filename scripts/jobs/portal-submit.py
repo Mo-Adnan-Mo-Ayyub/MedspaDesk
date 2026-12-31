@@ -66,14 +66,17 @@ async def attempt(page, row, profile):
     url = row["url"]
     await page.goto(url, wait_until="domcontentloaded", timeout=45000)
     await page.wait_for_timeout(2500)
-    # follow external apply link if present (RemoteOK style)
+    # Click the Apply button (RemoteOK buttons often have no direct href), then handle external form
     try:
-        link = page.locator("a:has-text('Apply'), a:has-text('Apply Now'), a:has-text('Apply for this job')").first
-        if await link.is_visible(timeout=1500):
-            href = await link.get_attribute("href")
-            if href and href.startswith("http") and "remoteok.com" not in href:
+        before_url = page.url
+        btn = page.locator("a:has-text('Apply now'), button:has-text('Apply now'), a:has-text('Apply for this job'), a:has-text('Apply')").first
+        if await btn.is_visible(timeout=2000):
+            href = await btn.get_attribute("href")
+            await btn.click(timeout=8000)
+            await page.wait_for_timeout(4000)
+            if page.url == before_url and href and href.startswith("http") and "remoteok.com" not in href:
                 await page.goto(href, wait_until="domcontentloaded", timeout=45000)
-                await page.wait_for_timeout(2500)
+                await page.wait_for_timeout(3000)
     except Exception:
         pass
 

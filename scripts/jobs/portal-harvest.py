@@ -69,6 +69,9 @@ def main():
             hay = title + " " + " ".join(tags)
             if not KEYWORD.search(hay):
                 continue
+            # Title must be a DevOps/Cloud-family role (avoids Salesforce/product-specific mismatches)
+            if not re.search(r"devops|cloud|platform|sre|site reliability|infrastructure", title, re.I):
+                continue
             loc = item.get("location") or ""
             if loc and not LOC_OK.search(loc):
                 continue
