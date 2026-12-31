@@ -38,7 +38,7 @@ async function main() {
     let r = null;
     for (let attempt = 0; attempt < 4; attempt++) {
       r = await fetch(`https://api.brevo.com/v3/smtp/statistics/events?startDate=${startDate}&endDate=${today}&limit=100&offset=${offset}`,
-        { headers: { 'api-key': key, accept: 'application/json' } });
+        { headers: { 'api-key': key, accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
       if (r.status !== 429) break;
       await new Promise(res => setTimeout(res, 8000 * (attempt + 1)));
     }
