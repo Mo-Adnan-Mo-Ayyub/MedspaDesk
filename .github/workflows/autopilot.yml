@@ -1,8 +1,9 @@
 name: MedspaDesk autopilot
 
+# Primary sending runs locally on the Windows PC (scheduled tasks, Brevo 300/day shared cap).
+# GitHub schedule is disabled until BREVO_* (and optional Gmail/Serper) secrets are configured;
+# manual workflow_dispatch remains available as an explicit fallback.
 on:
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:

@@ -55,6 +55,8 @@ function etNow() {
     weekday: new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' }).format(new Date()) };
 }
 
+// Hard guard: first-touch/follow-up copy must never include prices or money figures.
+const MONEY_MENTION = /[$€£₹]|\b(?:usd|eur|gbp|inr|dollars?|prices?|pricing|costs?|fees?|per\s+month|monthly|\/mo)\b|\bfrom\s+\d+\s*(?:\/\s*\w+)?/i;
 const OPT_OUT = /\b(stop|opt[\s-]?out|unsubscribe|no\s+thanks|not\s+interested|remove\s+me|do\s+not\s+contact|don'?t\s+contact|please\s+don'?t|take\s+me\s+off)\b/i;
 const BOUNCE = /\b(mail\s+delivery\s+failed|undeliverable|delivery\s+status|user\s+unknown|does\s+not\s+exist|550\s|bounce|address\s+not\s+found|recipient\s+not\s+found)\b/i;
 const INTEREST = /\b(yes|sure|interested|demo|preview|worth\s+a\s+look|let'?s|schedule|call|send\s+it|how\s+much|tell\s+me\s+more|book)\b/i;
@@ -212,6 +214,10 @@ function gitCommitState(message) {
 
 async function main() {
   loadEnv();
+  if (!DRY_RUN && (!process.env.BREVO_API_KEY || !process.env.BREVO_SENDER_EMAIL)) {
+    console.error('Autopilot fatal: BREVO_API_KEY and BREVO_SENDER_EMAIL must be set (add them as GitHub Actions secrets or in .env.local).');
+    process.exit(1);
+  }
   const t = etNow();
   const stateLog = readJson(path.join(STATE, 'outreach-log.json'), []);
   const suppression = readJson(path.join(STATE, 'outreach-suppression.json'), []);
@@ -294,6 +300,10 @@ async function main() {
     day1.sort((a,b) => ownerRank(a) - ownerRank(b) || (a.tier === 'A' ? 0 : 1) - (b.tier === 'A' ? 0 : 1));
     for (const l of day1) {
       if (planned.length >= RUN_CAP || counts.day1 >= DAY1_CAP) break;
+      if (MONEY_MENTION.test(`${l.subject || ''} ${l.email_body || ''}`)) {
+        result.blockedMoneyCopy = [...(result.blockedMoneyCopy || []), l.lead_id];
+        continue;
+      }
       planned.push({ ...l, kind: 'day1', template: 'day1' });
     }
   }
@@ -305,6 +315,10 @@ async function main() {
     const vars = { ...item, demo_url: DEMO_URL, sender_name: process.env.BREVO_SENDER_NAME || 'Adnan | MedspaDesk' };
     const subject = render(item.subject, vars);
     const text = render(item.email_body, vars);
+    if (MONEY_MENTION.test(`${subject} ${text}`)) {
+      result.sends.push({ lead_id: item.lead_id, template: item.template, status: 'skipped-money-copy' });
+      continue;
+    }
     const entry = { at: nowIso(), lead_id: item.lead_id, clinic_name: item.clinic_name,
       to: item.email, template: item.template, subject, status: 'sent', source: 'autopilot' };
     try {

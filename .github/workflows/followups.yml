@@ -1,8 +1,9 @@
 name: MedspaDesk follow-ups
 
+# Scheduled follow-ups now run via Vercel Cron (vercel.json -> /api/cron/followups, daily 14:00 UTC).
+# GitHub schedule disabled to stop failing runs that lacked APP_BASE_URL / CRON_SECRET secrets.
+# Manual trigger remains for ad-hoc runs once those secrets are configured.
 on:
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 jobs:

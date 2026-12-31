@@ -1,1 +1,157 @@
-[]
+[
+  {
+    "email": "info@amoderm.com",
+    "reason": "Brevo soft bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "info@lillybeautyspa.com",
+    "reason": "Brevo soft bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "hello@skinglo.net",
+    "reason": "Brevo soft bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "staci@botoxandlipfillerschandler.com",
+    "reason": "Brevo hard bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "info@breezemedspaaz.com",
+    "reason": "Brevo hard bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "contact@glo-skinstudio.com",
+    "reason": "Brevo hard bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "tamelyndanielrn@nativeaestheticsandwellness.com",
+    "reason": "Brevo soft bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "contact@onemedspa.co",
+    "reason": "Brevo soft bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "lavishaesthticsmd@gmail.com",
+    "reason": "Brevo hard bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "imybestselfaz@gmail.com",
+    "reason": "Brevo hard bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "yspbylivierspa@gmail.com",
+    "reason": "Brevo hard bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "social@bellissimamed.com",
+    "reason": "Brevo hard bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "careers@undonewell.com",
+    "reason": "Brevo hard bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "manuelmartinezphoto@gmail.com",
+    "reason": "Brevo unsubscribe (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "lyfemedspa@gmail.com",
+    "reason": "Brevo soft bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "info@jointhecultdetroit.com",
+    "reason": "Brevo hard bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "info@faceandbodyesthetics.com",
+    "reason": "Brevo soft bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "info@thenurmedspa.com",
+    "reason": "Brevo hard bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "info@viva-atlanta.com",
+    "reason": "Brevo soft bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "info@beautybaraz.com",
+    "reason": "Brevo soft bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "info@chantiquemedspa.com",
+    "reason": "Brevo unsubscribe (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "info@innerglowoc.com",
+    "reason": "Brevo hard bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "hello@urbanalluresf.com",
+    "reason": "Brevo hard bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "info@bayridgebeauty.com",
+    "reason": "Brevo hard bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "info@southwestfloridamedspa.com",
+    "reason": "Brevo hard bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "info@purelymedspa.com",
+    "reason": "Brevo soft bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "info@tuapellesacramento.com",
+    "reason": "Brevo soft bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "info@minnesota-medspa.com",
+    "reason": "Brevo hard bounce (clinic)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "info@davidsontechrecruitment.com",
+    "reason": "Brevo soft bounce (jobs)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "director@tecces.com",
+    "reason": "Brevo hard bounce (jobs)",
+    "at": "2026-12-31T02:35:49.950Z"
+  },
+  {
+    "email": "info@techandtouch.com",
+    "reason": "Brevo hard bounce (jobs)",
+    "at": "2026-12-31T02:35:49.950Z"
+  }
+]

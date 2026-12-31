@@ -35,8 +35,13 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10);
   const events = [];
   for (let offset = 0; offset < 2000; offset += 100) {
-    const r = await fetch(`https://api.brevo.com/v3/smtp/statistics/events?startDate=${startDate}&endDate=${today}&limit=100&offset=${offset}`,
-      { headers: { 'api-key': key, accept: 'application/json' } });
+    let r = null;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      r = await fetch(`https://api.brevo.com/v3/smtp/statistics/events?startDate=${startDate}&endDate=${today}&limit=100&offset=${offset}`,
+        { headers: { 'api-key': key, accept: 'application/json' } });
+      if (r.status !== 429) break;
+      await new Promise(res => setTimeout(res, 8000 * (attempt + 1)));
+    }
     if (!r.ok) throw new Error(`Brevo ${r.status}: ${(await r.text()).slice(0, 200)}`);
     const d = await r.json();
     const batch = d.events || [];

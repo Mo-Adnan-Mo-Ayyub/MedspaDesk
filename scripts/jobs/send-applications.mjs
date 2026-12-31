@@ -17,6 +17,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { countSentOnIstDay, istDateOf, getBrevoQuota, remainingAllowed, SHARED_DAILY_CAP } from './quota.mjs';
 
 const ROOT = process.cwd();
 const CAREER = path.join(ROOT, 'career');
@@ -91,9 +92,12 @@ function compose(contact, profile) {
     ? '\nAs founder of Moshyn I also own the FinOps mindset end-to-end — pricing, product, and infrastructure.'
     : '';
   const subject = SUBJECTS[hashIdx(seed, SUBJECTS.length)](contact, profile);
+  const opening = contact.speculative
+    ? `I would like to be considered for ${contact.role} roles at ${contact.company}. I am a DevOps Engineer with 3 years running production infrastructure on AWS and Azure, delivered as code with Terraform and CI/CD.`
+    : `I am applying for the ${contact.role} opening. I am a DevOps Engineer with 3 years running production infrastructure on AWS and Azure, delivered as code with Terraform and CI/CD.`;
   const text = `Hello ${contact.company} team,
 
-I am applying for the ${contact.role} opening. I am a DevOps Engineer with 3 years running production infrastructure on AWS and Azure, delivered as code with Terraform and CI/CD.
+${opening}
 
 Why my experience fits this role:
 ${bullets}${founderLine}
@@ -111,15 +115,16 @@ Reply STOP and I will not email again.`;
   return { subject, text };
 }
 
+let SENDER_NAME = 'Adnan';
+
 async function sendBrevo({ to, toName, subject, textContent, htmlContent, tags, attachments }) {
   const payload = JSON.stringify({
-    sender: { name: process.env.BREVO_SENDER_NAME || 'Adnan | MedspaDesk', email: process.env.BREVO_SENDER_EMAIL },
+    sender: { name: SENDER_NAME, email: process.env.BREVO_SENDER_EMAIL },
     to: [{ email: to, name: toName || to }],
-    replyTo: { name: profileName(), email: process.env.BREVO_REPLY_TO || process.env.BREVO_SENDER_EMAIL },
+    replyTo: { name: SENDER_NAME, email: process.env.BREVO_REPLY_TO || process.env.BREVO_SENDER_EMAIL },
     subject, htmlContent, textContent, tags,
     ...(attachments && attachments.length ? { attachments } : {}),
   });
-  function profileName() { return process.env.BREVO_SENDER_NAME || 'Adnan | MedspaDesk'; }
   let lastErr;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
@@ -145,7 +150,14 @@ async function sendBrevo({ to, toName, subject, textContent, htmlContent, tags, 
 function resumeAttachment(contact) {
   const p = path.join(CAREER, 'resumes', contact.resume);
   if (!fs.existsSync(p)) throw new Error(`Resume PDF missing: ${p} (run Edge print-to-pdf on career/resumes/*.html)`);
-  return [{ name: contact.resume, content: fs.readFileSync(p).toString('base64') }];
+  const files = [{ name: contact.resume, content: fs.readFileSync(p).toString('base64') }];
+  // Attach the market-matched cover letter PDF when present (body carries the company-tailored letter too)
+  const coverName = { 'uae-devops.pdf': 'uae-cover-letter.pdf', 'singapore-cloud.pdf': 'singapore-cover-letter.pdf', 'eu-remote-devops.pdf': 'eu-remote-cover-letter.pdf' }[contact.resume];
+  const coverPath = coverName ? path.join(CAREER, 'resumes', coverName) : null;
+  if (coverPath && fs.existsSync(coverPath)) {
+    files.push({ name: 'Adnan-Cover-Letter.pdf', content: fs.readFileSync(coverPath).toString('base64') });
+  }
+  return files;
 }
 
 async function main() {
@@ -156,7 +168,8 @@ async function main() {
   const selfTest = arg('self-test') === 'true';
   const limit = Number(arg('limit', '500'));
   const intervalSec = Number(arg('interval-sec', '20'));
-  const dailyCap = Number(arg('daily-cap', '25'));
+  const dailyCap = Number(arg('daily-cap', '100'));
+  SENDER_NAME = profile.name || 'Adnan';
 
   const contacts = readJson(CONTACTS, []);
   const log = readJson(LOG, []);
@@ -164,14 +177,26 @@ async function main() {
   for (const f of SUPP_FILES) for (const s of readJson(f, [])) suppSet.add(norm(s.email));
   const appliedEmails = new Set(log.filter(l => l.status === 'sent').map(l => norm(l.email)));
   const appliedCompanies = new Set(log.filter(l => l.status === 'sent').map(l => norm(l.company)));
-  const sentToday = log.filter(l => l.status === 'sent' && (l.at || '').slice(0, 10) === new Date().toISOString().slice(0, 10)).length;
+  // Shared Brevo budget: 300/day across clinic (200) + jobs (100), counted on the IST calendar day.
+  const todayIst = istDateOf();
+  const sentToday = countSentOnIstDay(log, todayIst);
+  const clinicLog = readJson(path.join(ROOT, 'data', 'outreach-log.json'), []);
+  const clinicSentToday = countSentOnIstDay(clinicLog, todayIst);
+  const quota = await getBrevoQuota(process.env.BREVO_API_KEY);
+  const credits = quota ? quota.credits : null;
+  const remainingToday = remainingAllowed({ ownSentToday: sentToday, otherSentToday: clinicSentToday, dailyCap, credits });
+  // Skip contacts that already failed 3+ times (bad mailbox etc.)
+  const failCounts = new Map();
+  for (const l of log) if (l.status === 'failed') failCounts.set(norm(l.email), (failCounts.get(norm(l.email)) || 0) + 1);
 
-  const eligible = contacts.filter(c => c.email && !appliedEmails.has(norm(c.email)) && !appliedCompanies.has(norm(c.company)) && !suppSet.has(norm(c.email)));
+  const eligibleAll = contacts.filter(c => c.email && !appliedEmails.has(norm(c.email)) && !appliedCompanies.has(norm(c.company)) && !suppSet.has(norm(c.email)) && (failCounts.get(norm(c.email)) || 0) < 3);
+  // One application per company per run (prevents duplicate sends to e.g. careers@ + info@)
+  const seenCompanies = new Set();
+  const eligible = eligibleAll.filter(c => { const k = norm(c.company); if (seenCompanies.has(k)) return false; seenCompanies.add(k); return true; });
   const batch = selfTest ? [{ company: 'SELF-TEST (ignore)', market: 'UAE', role: 'DevOps Engineer', resume: 'uae-devops.pdf', email: profile.email }] : eligible.slice(0, limit);
-  const remainingToday = Math.max(dailyCap - sentToday, 0);
   const planned = selfTest ? batch : batch.slice(0, remainingToday);
 
-  console.log(JSON.stringify({ dryRun, selfTest, contacts: contacts.length, eligible: eligible.length, planned: planned.length, sentToday, dailyCap, intervalSec }, null, 2));
+  console.log(JSON.stringify({ dryRun, selfTest, senderName: SENDER_NAME, contacts: contacts.length, eligible: eligible.length, planned: planned.length, sentToday, clinicSentToday, todayIst, sharedCap: SHARED_DAILY_CAP, brevoCredits: credits, remainingToday, dailyCap, intervalSec }, null, 2));
   if (dryRun) {
     for (const c of planned.slice(0, 10)) {
       const { subject, text } = compose(c, profile);

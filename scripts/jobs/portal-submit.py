@@ -50,6 +50,20 @@ def append_log(row):
         w.writerow(row)
 
 
+async def visible_confirmation(page):
+    """Return matched confirmation phrase from VISIBLE page text only (avoids hidden scripts/strings)."""
+    try:
+        text = (await page.locator("body").inner_text(timeout=3000)).lower()
+    except Exception:
+        return ""
+    for phrase in ("thank you for applying", "thanks for applying", "application received",
+                   "application submitted", "submitted successfully", "successfully submitted",
+                   "we have received your application", "your application has been"):
+        if phrase in text:
+            return phrase
+    return ""
+
+
 async def try_fill(page, selector_list, value):
     for sel in selector_list:
         try:
@@ -62,7 +76,7 @@ async def try_fill(page, selector_list, value):
     return False
 
 
-async def attempt(page, row, profile):
+async def attempt(page, row, profile, headed=False, manual_wait=0):
     url = row["url"]
     await page.goto(url, wait_until="domcontentloaded", timeout=45000)
     await page.wait_for_timeout(2500)
@@ -131,22 +145,35 @@ async def attempt(page, row, profile):
         for i in range(min(n, 3)):
             bb = await cap.nth(i).bounding_box()
             if bb and bb["width"] > 10 and bb["height"] > 10:
-                return "CAPTCHA-BLOCKED", f"visible captcha widget (filled={','.join(filled)} resume={uploaded}) — solve manually, form is pre-filled in screenshot"
+                if headed and manual_wait > 0:
+                    print(f"MANUAL ACTION NEEDED: solve the CAPTCHA and submit within {manual_wait}s (form is pre-filled) ...", flush=True)
+                    deadline = time.time() + manual_wait
+                    while time.time() < deadline:
+                        await page.wait_for_timeout(2000)
+                        try:
+                            body = (await page.content()).lower()
+                        except Exception:
+                            break
+                        if await visible_confirmation(page):
+                            return "SUBMITTED", f"manual completion after captcha (filled={','.join(filled)} resume={uploaded})"
+                    return "CAPTCHA-BLOCKED", f"manual wait elapsed (filled={','.join(filled)} resume={uploaded})"
+                return "CAPTCHA-BLOCKED", f"visible captcha widget (filled={','.join(filled)} resume={uploaded}) - solve manually in headed mode (--headed --retry-blocked --manual-wait 180), form is pre-filled in screenshot"
     except Exception:
         pass
 
     btn = page.locator("button[type='submit'], input[type='submit'], button:has-text('Submit'), button:has-text('Apply'), a:has-text('Submit application')").first
     if not await btn.is_visible(timeout=1500):
         return "NO-SUBMIT-BUTTON", f"filled={','.join(filled)} letter={'yes' if has_letter_area else 'no'} resume={uploaded} — manual submit needed"
+    before_click_url = page.url
     await btn.click(timeout=10000)
     await page.wait_for_timeout(3500)
-    body = (await page.content()).lower()
-    if any(k in body for k in ["thank", "submitted", "application received", "success"]):
-        return "SUBMITTED", f"filled={','.join(filled)} resume={uploaded} letter={'yes' if has_letter_area else 'no'}"
-    return "SUBMIT-UNCERTAIN", f"clicked submit; filled={','.join(filled)} resume={uploaded} — verify in portal account"
+    confirm = await visible_confirmation(page)
+    if confirm:
+        return "SUBMITTED", f"confirmation='{confirm}' filled={','.join(filled)} resume={uploaded} letter={'yes' if has_letter_area else 'no'}"
+    return "SUBMIT-UNCERTAIN", f"clicked submit (url {before_click_url} -> {page.url}); filled={','.join(filled)} resume={uploaded} — verify in portal account"
 
 
-async def main_async(limit, headed):
+async def main_async(limit, headed, retry_blocked=False, retry_days=3, manual_wait=0):
     from playwright.async_api import async_playwright
 
     profile = read_profile()
@@ -155,15 +182,38 @@ async def main_async(limit, headed):
     if QUEUE.exists():
         with QUEUE.open(newline="", encoding="utf-8") as f:
             rows = [r for r in csv.DictReader(f) if r.get("status") == "READY-TO-SUBMIT"]
-    # skip already submitted/blocked-today urls from log
-    done_urls = set()
+    # Only permanent outcomes (SUBMITTED / SUBMIT-UNCERTAIN) are skipped forever.
+    # Blocked/login/form-not-found results are retried:
+    #   - immediately with --retry-blocked
+    #   - automatically once older than --retry-days (default 3 days)
+    #   - ERROR results retry on the next run
+    latest = {}
     if LOG.exists():
         with LOG.open(newline="", encoding="utf-8") as f:
             for r in csv.DictReader(f):
-                if r.get("result") not in ("ERROR",):
-                    done_urls.add(r.get("url", ""))
-    todo = [r for r in rows if r.get("url") not in done_urls][:limit]
-    print(f"portal queue ready={len(rows)} attempting={len(todo)}")
+                if r.get("url"):
+                    latest[r["url"]] = r
+    now = datetime.utcnow()
+
+    def skip_url(url):
+        r = latest.get(url)
+        if not r:
+            return False
+        res = r.get("result", "")
+        if res in ("SUBMITTED", "SUBMIT-UNCERTAIN"):
+            return True
+        if res == "ERROR":
+            return False
+        if retry_blocked or headed:
+            return False
+        try:
+            age_days = (now - datetime.strptime(r.get("at", "")[:19], "%Y-%m-%dT%H:%M:%S")).total_seconds() / 86400
+        except Exception:
+            age_days = 999
+        return age_days < retry_days
+
+    todo = [r for r in rows if not skip_url(r.get("url", ""))][:limit]
+    print(f"portal queue ready={len(rows)} attempting={len(todo)} (retry_blocked={retry_blocked}, retry_days={retry_days}, headed={headed})")
     counts = {}
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=not headed)
@@ -172,7 +222,7 @@ async def main_async(limit, headed):
         for row in todo:
             company = row.get("company", "")
             try:
-                result, detail = await attempt(page, row, profile)
+                result, detail = await attempt(page, row, profile, headed=headed, manual_wait=manual_wait)
             except Exception as e:
                 result, detail = "ERROR", str(e)[:200]
             counts[result] = counts.get(result, 0) + 1
@@ -196,9 +246,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=10)
     ap.add_argument("--headed", action="store_true")
+    ap.add_argument("--retry-blocked", action="store_true", help="retry CAPTCHA-BLOCKED/NEEDS-LOGIN/FORM-NOT-FOUND URLs immediately")
+    ap.add_argument("--retry-days", type=int, default=3, help="auto-retry blocked URLs after this many days")
+    ap.add_argument("--manual-wait", type=int, default=0, help="headed mode: seconds to wait for manual CAPTCHA solve + submit")
     args = ap.parse_args()
     import asyncio
-    asyncio.run(main_async(args.limit, args.headed))
+    asyncio.run(main_async(args.limit, args.headed, args.retry_blocked, args.retry_days, args.manual_wait))
 
 
 if __name__ == "__main__":

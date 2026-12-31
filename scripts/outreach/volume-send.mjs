@@ -13,6 +13,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { countSentOnIstDay, istDateOf, getBrevoQuota, remainingAllowed, SHARED_DAILY_CAP } from '../jobs/quota.mjs';
 
 const ROOT = process.cwd();
 const LOG = path.join(ROOT, 'data', 'outreach-log.json');
@@ -36,7 +37,7 @@ function arg(name, fallback = null) {
   if (!v || v.startsWith('--')) return 'true';
   return v;
 }
-function readJson(p, f) { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return f; } }
+function readJson(p, f) { try { return JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, '')); } catch { return f; } }
 function writeJson(p, v) {
   fs.mkdirSync(path.dirname(p), { recursive: true });
   fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
@@ -206,7 +207,7 @@ const PS_LINES = [
   'PS: No app for your patients to download. It lives right on your website.',
   'PS: Your team stays in total control — every booking confirmed by a human, every time.',
   'PS: I built this after watching owners answer patient messages at midnight. Never again, if I can help it.',
-  'PS: The demo link above is live — try asking it about Botox pricing like a real patient would.',
+  'PS: The demo link above is live - try asking it about Botox after hours like a real patient would.',
   'PS: If after-hours requests are not a priority, just ignore me. No hard feelings, no follow-up spam beyond this.',
   'PS: Front desks are busy until close. This covers everything after close, weekends included.',
   'PS: Setup is me configuring your services and hours — about ten minutes of your time, total.',
@@ -279,10 +280,15 @@ async function main() {
   if (isNaN(start.getTime())) throw new Error('Invalid --from');
 
   const leads = readJson(VOLUME, []);
-  const log = [...readJson(LOG, []), ...readJson(path.join(STATE, 'outreach-log.json'), [])];
+  const localLog = readJson(LOG, []);
+  const stateLog = readJson(path.join(STATE, 'outreach-log.json'), []);
+  const log = [...localLog, ...stateLog];
   const supp = [...readJson(SUPP, []), ...readJson(path.join(STATE, 'outreach-suppression.json'), [])];
-  const sentEmails = new Set(log.filter(l => l.status === 'sent' && l.to).map(l => norm(l.to)));
-  const sentIds = new Set(log.filter(l => l.status === 'sent').map(l => l.lead_id));
+  // A lead counts as sent only if it has a live 'sent' entry AND no 'void-nodelivery' entry for that lead/template.
+  // Void entries are eligible for resend.
+  const voidKeys = new Set(log.filter(l => l.status === 'void-nodelivery').map(l => `${l.lead_id}|${l.template}`));
+  const sentEmails = new Set(log.filter(l => l.status === 'sent' && l.to && !voidKeys.has(`${l.lead_id}|${l.template}`)).map(l => norm(l.to)));
+  const sentIds = new Set(log.filter(l => l.status === 'sent' && !voidKeys.has(`${l.lead_id}|${l.template}`)).map(l => l.lead_id));
   const suppSet = new Set(supp.map(s => norm(s.email)));
   const queue = new Set(readJson(path.join(STATE, 'master-queue.json'), []).map(l => norm(l.email)));
 
@@ -295,22 +301,33 @@ async function main() {
     seen.add(e);
     eligible.push(l);
   }
+  // Shared Brevo quota (300/day, IST calendar day) + Brevo live credits + own 200/day cap.
+  const todayIst = istDateOf();
+  const clinicSentToday = countSentOnIstDay(localLog, todayIst);
+  const jobsLog = readJson(path.join(ROOT, 'career', 'applications-log.json'), []);
+  const jobsSentToday = countSentOnIstDay(jobsLog, todayIst);
+  const quota = await getBrevoQuota(process.env.BREVO_API_KEY);
+  const credits = quota ? quota.credits : null;
+  const remainingToday = remainingAllowed({ ownSentToday: clinicSentToday, otherSentToday: jobsSentToday, dailyCap, credits });
+
   const filtered = states ? eligible.filter(l => states.includes(String(l.state || '').toUpperCase())) : eligible;
   const batch = filtered.slice(0, limit);
+  const planned = batch.slice(0, remainingToday);
   const et = etParts();
-  const sentToday = log.filter(l => l.status === 'sent' && l.at && l.at.slice(0, 10) === new Date().toISOString().slice(0, 10)).length;
 
   console.log(JSON.stringify({
-    dryRun, volumePool: leads.length, eligible: eligible.length, states, anyHours, planned: batch.length,
-    intervalMin, intervalSec, dailyCap, sentTodayUTC: sentToday, et
+    dryRun, volumePool: leads.length, eligible: eligible.length, states, anyHours, planned: planned.length,
+    intervalMin, intervalSec, dailyCap, sharedCap: SHARED_DAILY_CAP, todayIst,
+    clinicSentToday, jobsSentToday, brevoCredits: credits, remainingToday, et
   }, null, 2));
   if (dryRun) {
-    for (const l of batch.slice(0, 10)) { const c = compose(l); console.log(`[dry-run] ${l.lead_id} <${l.email}> | ${c.variant} | ${c.subject}`); }
+    for (const l of planned.slice(0, 10)) { const c = compose(l); console.log(`[dry-run] ${l.lead_id} <${l.email}> | ${c.variant} | ${c.subject}`); }
     return;
   }
+  if (!planned.length) { appendResult(`DONE sent=0 failed=0 (remainingToday=${remainingToday}, credits=${credits})`); console.log('Nothing to send: quota/shared budget exhausted for today (IST).'); return; }
   let sent = 0, failed = 0, consecutiveApiFails = 0, nextAt = start;
-  for (let i = 0; i < batch.length; i++) {
-    const lead = batch[i];
+  for (let i = 0; i < planned.length; i++) {
+    const lead = planned[i];
     // Business-hours + daily-cap guardrails (protects deliverability and open rates)
     for (;;) {
       const waitMs = nextAt.getTime() - Date.now();
@@ -322,14 +339,6 @@ async function main() {
       if (!anyHours && (['Sat', 'Sun'].includes(t.weekday) || t.hour < 8 || t.hour >= 17)) {
         const win = nextBusinessWindow();
         console.log(`Outside ET business hours (${t.weekday} ${t.hour}:00); resuming at ${win.toISOString()}`);
-        nextAt = win;
-        continue;
-      }
-      if (!anyHours && countSentToday(readJson(LOG, [])) >= dailyCap) {
-        const tomorrow = new Date(Date.now() + 60000);
-        while (tomorrow.toISOString().slice(0, 10) === new Date().toISOString().slice(0, 10)) tomorrow.setMinutes(tomorrow.getMinutes() + 15);
-        const win = nextBusinessWindow(tomorrow);
-        console.log(`Daily cap ${dailyCap} reached; resuming at ${win.toISOString()}`);
         nextAt = win;
         continue;
       }
@@ -359,7 +368,7 @@ async function main() {
       entry.messageId = data.messageId || null;
       appendLog(entry);
       appendResult(`SENT ${lead.lead_id} ${e} messageId=${entry.messageId || ''}`);
-      console.log(`SENT ${++sent}/${batch.length} ${lead.lead_id} ${e}`);
+      console.log(`SENT ${++sent}/${planned.length} ${lead.lead_id} ${e}`);
     } catch (err) {
       entry.status = 'failed';
       entry.error = String(err.message || err).slice(0, 400);
