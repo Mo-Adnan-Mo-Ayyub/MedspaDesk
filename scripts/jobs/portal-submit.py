@@ -83,8 +83,8 @@ async def attempt(page, row, profile):
     html = (await page.content()).lower()
     if 'type="password"' in html or "sign in to apply" in html or "log in to apply" in html:
         return "NEEDS-LOGIN", "login wall detected — submit this one manually (pack ready)"
-    if "g-recaptcha" in html or "h-captcha" in html or "turnstile" in html:
-        return "CAPTCHA-BLOCKED", "captcha present — human solve required in browser"
+    # NOTE: invisible captcha scripts are present on most ATS pages; only a VISIBLE
+    # captcha widget blocks submission (checked after filling, below).
 
     pack_path = CAREER / row.get("pack_file", "")
     letter = cover_letter_from_pack(pack_path) if pack_path.exists() else ""
@@ -124,6 +124,17 @@ async def attempt(page, row, profile):
     if not ("email" in filled and "name" in filled):
         return "FORM-NOT-FOUND", f"no guest form detected (filled={','.join(filled) or 'none'})"
 
+    # Visible captcha check (filled form stays on screen for manual finish if blocked)
+    try:
+        cap = page.locator("iframe[src*='recaptcha'], iframe[src*='hcaptcha'], .h-captcha, .g-recaptcha")
+        n = await cap.count()
+        for i in range(min(n, 3)):
+            bb = await cap.nth(i).bounding_box()
+            if bb and bb["width"] > 10 and bb["height"] > 10:
+                return "CAPTCHA-BLOCKED", f"visible captcha widget (filled={','.join(filled)} resume={uploaded}) — solve manually, form is pre-filled in screenshot"
+    except Exception:
+        pass
+
     btn = page.locator("button[type='submit'], input[type='submit'], button:has-text('Submit'), button:has-text('Apply'), a:has-text('Submit application')").first
     if not await btn.is_visible(timeout=1500):
         return "NO-SUBMIT-BUTTON", f"filled={','.join(filled)} letter={'yes' if has_letter_area else 'no'} resume={uploaded} — manual submit needed"
@@ -149,7 +160,7 @@ async def main_async(limit, headed):
     if LOG.exists():
         with LOG.open(newline="", encoding="utf-8") as f:
             for r in csv.DictReader(f):
-                if r.get("result") in ("SUBMITTED", "SUBMIT-UNCERTAIN"):
+                if r.get("result") not in ("ERROR",):
                     done_urls.add(r.get("url", ""))
     todo = [r for r in rows if r.get("url") not in done_urls][:limit]
     print(f"portal queue ready={len(rows)} attempting={len(todo)}")

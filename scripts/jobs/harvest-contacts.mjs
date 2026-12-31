@@ -94,6 +94,12 @@ const COMPANIES = [
     urls: ['https://devfixr.com/candidates', 'https://devfixr.com'] },
   { company: 'DistantJob', market: 'Europe', role: 'Sr DevOps Engineer', resume: 'eu-remote-devops.pdf',
     urls: ['https://distantjob.com/apply/sr-devops-engineer/', 'https://distantjob.com'] },
+  { company: 'Halian', market: 'UAE', role: 'Cloud & DevOps Engineer', resume: 'uae-devops.pdf',
+    urls: ['https://www.halian.com/professions/cloud-recruitment', 'https://www.halian.com'] },
+  { company: 'Robert Walters UAE', market: 'UAE', role: 'Cloud/DevOps Engineer', resume: 'uae-devops.pdf',
+    urls: ['https://www.robertwalters.ae/expertise/technology/cloud-devops-and-infrastructure-jobs.html', 'https://www.robertwalters.ae'] },
+  { company: 'NES Fircroft', market: 'UAE', role: 'DevOps Engineer', resume: 'uae-devops.pdf',
+    urls: ['https://www.nesfircroft.com'] },
 ];
 
 const JUNK = new Set(['sentry.io','wixpress.com','googleapis.com','gstatic.com','cloudflare.com','facebook.com','instagram.com','linkedin.com','twitter.com','youtube.com','example.com']);

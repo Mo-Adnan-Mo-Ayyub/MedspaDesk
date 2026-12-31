@@ -106,6 +106,78 @@ def main():
     except Exception as e:
         print("Remotive fetch failed:", e)
 
+    # --- ATS-direct boards (public APIs; apply pages are real guest forms) ---
+    ATS_BOARDS = [
+        ("greenhouse", "distantjob"), ("greenhouse", "cyware"), ("greenhouse", "clara"),
+        ("greenhouse", "dropzoneai"), ("greenhouse", "capitaltg"), ("greenhouse", "tomorrow"),
+        ("greenhouse", "infuse"), ("greenhouse", "particle41llc"), ("greenhouse", "fundraiseup"),
+        ("lever", "Zadara"), ("lever", "capitalsolutionsgroup"), ("lever", "lingarogroup"),
+        ("lever", "synergyecp"), ("lever", "h1"), ("lever", "dnb"), ("lever", "odaseva"),
+        ("lever", "innovativesol-2"), ("lever", "innocraft"), ("lever", "infinitepl"),
+        ("ashby", "analog"), ("ashby", "onramp"), ("ashby", "mindrobotics"), ("ashby", "9fin"),
+        ("ashby", "code-metal"), ("ashby", "namespace"), ("ashby", "equal1"), ("ashby", "everops"), ("ashby", "klue"),
+        ("workable", "european-dynamics"), ("workable", "d2b-1"), ("workable", "robustagroup"),
+        ("workable", "batgroup"), ("workable", "lago-1"), ("workable", "pavago"),
+        ("workable", "fpmarkets"), ("workable", "99brightminds"), ("workable", "chooch"),
+    ]
+    SENIOR = re.compile(r"senior|staff|principal|lead|manager|head of", re.I)
+    US_ONLY = re.compile(r"us only|usa only|united states only|u\.s\. only|security clearance|must be eligible to work in the (us|usa|united)", re.I)
+
+    def ats_ok(title, loc):
+        if not re.search(r"devops|cloud|platform|sre|site reliability|infrastructure", title, re.I):
+            return False
+        if SENIOR.search(title):
+            return False
+        if loc and US_ONLY.search(loc):
+            return False
+        return True
+
+    for kind, token in ATS_BOARDS:
+        try:
+            if kind == "greenhouse":
+                jobs = fetch_json(f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs?content=false").get("jobs", [])
+                for j in jobs:
+                    title = j.get("title") or ""
+                    loc = ((j.get("location") or {}).get("name") or "")
+                    url = j.get("absolute_url") or ""
+                    if url and url not in seen and ats_ok(title, loc):
+                        found.append({"portal": f"ATS-Greenhouse:{token}", "company": token, "title": title,
+                                      "location": loc or "Remote", "url": url, "tags": []})
+            elif kind == "lever":
+                jobs = fetch_json(f"https://api.lever.co/v0/postings/{token}?mode=json")
+                for j in jobs if isinstance(jobs, list) else []:
+                    title = j.get("text") or ""
+                    cats = j.get("categories") or {}
+                    loc = cats.get("location") or ""
+                    url = j.get("applyUrl") or j.get("hostedUrl") or ""
+                    if url and url not in seen and ats_ok(title, loc):
+                        found.append({"portal": f"ATS-Lever:{token}", "company": token, "title": title,
+                                      "location": loc or "Remote", "url": url, "tags": []})
+            elif kind == "ashby":
+                import urllib.parse
+                jobs = fetch_json(f"https://api.ashbyhq.com/posting-api/job-board/{urllib.parse.quote(token)}").get("jobs", [])
+                for j in jobs:
+                    title = j.get("title") or ""
+                    loc = j.get("location") or ""
+                    url = j.get("applyUrl") or j.get("jobUrl") or ""
+                    if url and url not in seen and ats_ok(title, loc):
+                        found.append({"portal": f"ATS-Ashby:{token}", "company": token, "title": title,
+                                      "location": loc or "Remote", "url": url, "tags": []})
+            elif kind == "workable":
+                data = fetch_json(f"https://apply.workable.com/api/v1/accounts/{token}/jobs?state=published")
+                for j in (data.get("jobs") or []) if isinstance(data, dict) else []:
+                    title = j.get("title") or ""
+                    loc_obj = j.get("location") or {}
+                    loc = loc_obj.get("country") or loc_obj.get("city") or ""
+                    if j.get("telecommuting"):
+                        loc = (loc + " Remote").strip()
+                    url = j.get("url") or f"https://apply.workable.com/{token}/j/{j.get('shortcode','')}/apply/"
+                    if url and url not in seen and ats_ok(title, loc):
+                        found.append({"portal": f"ATS-Workable:{token}", "company": token, "title": title,
+                                      "location": loc or "Remote", "url": url, "tags": []})
+        except Exception as e:
+            print(f"ATS {kind}:{token} failed:", str(e)[:120])
+
     found = found[:50]
     new_rows = 0
     for f in found:
